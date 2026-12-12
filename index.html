@@ -2348,6 +2348,7 @@ function checkAuthOnBoot(){
   const users=getUsers();
   if(saved&&saved.phone&&users[saved.phone]){
    currentUser={name:users[saved.phone].name,phone:saved.phone};
+    setDoc(doc(db, "users", currentUser.phone), currentUser);
    updateUserUI();return true;
   }
  }catch(e){}
