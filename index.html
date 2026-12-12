@@ -498,8 +498,9 @@ th { background: var(--surface-2); font-weight: 800; color: var(--muted); }
   <div class="auth-card">
     <div style="text-align:center;">
       <span class="brand-badge">STENO1137 • ♦️ ASHISH YADAV ♦️</span>
-      <h1 class="auth-title">Shorthand &amp; Typing Exam Portal V7</h1>
+      <h1 class="auth-title">Shorthand &amp; Typing Exam Portal V7 • Unlimited Cloud</h1>
       <p class="auth-sub">Hindi &amp; English Shorthand • Live Exam Mode • Hard Words Lab • 3-Device Protected</p>
+      <div style="margin:-10px 0 14px;"><span class="badge badge-active" id="authCloudStatus">☁️ Connecting Live Cloud...</span></div>
     </div>
 
     <div class="auth-tabs">
@@ -1416,15 +1417,23 @@ th { background: var(--surface-2); font-weight: 800; color: var(--muted); }
 <script>
 
 /* =====================================================================
-   STENO1137 V7 — ♦️ ASHISH YADAV ♦️
-   Complete Engine: Auth + 3-Device Lock + Language Batch Lock +
-   YouTube/Drive Exam Mode + Hard Words Lab + 6-Layer Anti-Kand Chat +
-   Confetti Coupons + UPI UTR Queue + 100% Invisible Admin Panel
+   STENO1137 V7.2 (UNLIMITED MULTI-COLLECTION CLOUD) — ♦️ ASHISH YADAV ♦️
+   Zero 1 MB Limit: Dedicated Firestore Subcollections for Users, Folders,
+   Tests, Coupons, Payments, Doubts, Chat, Leaderboard & Anti-Cheat!
    ===================================================================== */
 
 const ADMIN_MOBILE = '8318251137';
 const STORE_KEY = 'steno1137_v7_db';
 const FB_CFG_KEY = 'steno1137_v7_fb_cfg';
+const DEFAULT_FIREBASE_CONFIG = {
+  apiKey: "AIzaSyCEOrPkDNhVdW5w4mqbLhCtr1zK2bHperw",
+  authDomain: "steno1137-backend.firebaseapp.com",
+  projectId: "steno1137-backend",
+  storageBucket: "steno1137-backend.firebasestorage.app",
+  messagingSenderId: "470052488741",
+  appId: "1:470052488741:web:35ad05df24eef9d79b61cc",
+  measurementId: "G-Y9NBFQWRZM"
+};
 const DEVICE_KEY = 'steno1137_v7_device_id';
 const SESSION_KEY = 'steno1137_v7_session';
 
@@ -1446,13 +1455,12 @@ function getDeviceLabel() {
   return 'Web Browser';
 }
 
-// Pure-JS + WebCrypto SHA-256 helper (works on both HTTPS & file://)
+// Pure-JS + WebCrypto SHA-256 helper
 async function sha256Hex(str) {
   if (window.crypto && window.crypto.subtle) {
     const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(str));
     return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
   }
-  // Fallback deterministic hash if crypto.subtle unavailable
   let h1 = 0xdeadbeef, h2 = 0x41c6ce57;
   for (let i = 0; i < str.length; i++) {
     const ch = str.charCodeAt(i);
@@ -1471,20 +1479,21 @@ function getDefaultDB() {
       passwordHash: '', // Set securely on first Admin login — NEVER hardcoded on public GitHub!
       chatAdminOnly: false,
       broadcast: '',
+      seeded: false,
       toppers: [
         { name: 'Ashish Yadav (Founder)', wpm: 110, acc: 99.4, badge: '🏆 Steno Master' }
       ]
     },
     users: {},
     folders: [
-      { id: 'fld_demo', name: '🎁 Free Demo Batch', desc: 'Hindi & English 3-Phase Exam Simulation Demo', category: 'demo', adminOnly: false },
-      { id: 'fld_hi_ssc', name: '🇮🇳 SSC Steno Hindi (80/100 WPM)', desc: 'SSC Grade C & D Hindi Shorthand Batch', category: 'hindi_shorthand', adminOnly: false },
-      { id: 'fld_hi_court', name: '⚖️ High Court / Civil Court Hindi', desc: 'Court Matter & Legal Hindi Dictations', category: 'hindi_shorthand', adminOnly: false },
-      { id: 'fld_hi_ramdhari', name: '📘 Ramdhari Gupta Khand 1 & 2', desc: 'Shuddh Hindi Vartani & Standard Practice', category: 'hindi_shorthand', adminOnly: false },
-      { id: 'fld_en_ssc', name: '🇬🇧 SSC Steno English (80/100 WPM)', desc: 'English Shorthand SSC Special Batch', category: 'english_shorthand', adminOnly: false },
-      { id: 'fld_en_kc', name: '📗 Kailash Chandra & Progressive', desc: 'English Shorthand Magazines & Legal', category: 'english_shorthand', adminOnly: false },
-      { id: 'fld_typing', name: '⌨️ Hindi & English Typing Tests', desc: 'Mangal Inscript, Kruti Dev & English Speed Tests', category: 'typing_batch', adminOnly: false },
-      { id: 'fld_admin_draft', name: '🕵️‍♂️ Admin Private Drafts', desc: 'Sirf Admin ko dikhega — Draft & Upcoming Matter', category: 'hindi_shorthand', adminOnly: true }
+      { id: 'fld_demo', name: '🎁 Free Demo Batch', desc: 'Hindi & English 3-Phase Exam Simulation Demo', category: 'demo', adminOnly: false, order: 1 },
+      { id: 'fld_hi_ssc', name: '🇮🇳 SSC Steno Hindi (80/100 WPM)', desc: 'SSC Grade C & D Hindi Shorthand Batch', category: 'hindi_shorthand', adminOnly: false, order: 2 },
+      { id: 'fld_hi_court', name: '⚖️ High Court / Civil Court Hindi', desc: 'Court Matter & Legal Hindi Dictations', category: 'hindi_shorthand', adminOnly: false, order: 3 },
+      { id: 'fld_hi_ramdhari', name: '📘 Ramdhari Gupta Khand 1 & 2', desc: 'Shuddh Hindi Vartani & Standard Practice', category: 'hindi_shorthand', adminOnly: false, order: 4 },
+      { id: 'fld_en_ssc', name: '🇬🇧 SSC Steno English (80/100 WPM)', desc: 'English Shorthand SSC Special Batch', category: 'english_shorthand', adminOnly: false, order: 5 },
+      { id: 'fld_en_kc', name: '📗 Kailash Chandra & Progressive', desc: 'English Shorthand Magazines & Legal', category: 'english_shorthand', adminOnly: false, order: 6 },
+      { id: 'fld_typing', name: '⌨️ Hindi & English Typing Tests', desc: 'Mangal Inscript, Kruti Dev & English Speed Tests', category: 'typing_batch', adminOnly: false, order: 7 },
+      { id: 'fld_admin_draft', name: '🕵️‍♂️ Admin Private Drafts', desc: 'Sirf Admin ko dikhega — Draft & Upcoming Matter', category: 'hindi_shorthand', adminOnly: true, order: 8 }
     ],
     tests: [
       {
@@ -1500,6 +1509,7 @@ function getDefaultDB() {
         scheduleTs: 0,
         lockPassage: true,
         isLiveMock: false,
+        ts: 1700000000002,
         passage: 'सभापति महोदय, आज हम देश के विकास और युवाओं के रोजगार जैसे महत्वपूर्ण विषय पर चर्चा करने के लिए एकत्र हुए हैं। शिक्षा और कौशल विकास किसी भी राष्ट्र की प्रगति की सबसे मजबूत नींव होते हैं। यदि हमारे विद्यार्थी नियमित अभ्यास, अनुशासन और शुद्ध वर्तनी पर ध्यान दें, तो वे किसी भी प्रतियोगी परीक्षा में निश्चित रूप से सफलता प्राप्त कर सकते हैं। सरकार को भी ग्रामीण क्षेत्रों में डिजिटल सुविधाओं और पुस्तकालयों का विस्तार करना चाहिए ताकि प्रत्येक छात्र को समान अवसर मिल सके।'
       },
       {
@@ -1515,16 +1525,17 @@ function getDefaultDB() {
         scheduleTs: 0,
         lockPassage: true,
         isLiveMock: false,
+        ts: 1700000000001,
         passage: 'Mr. Chairman Sir, I rise to support the motion regarding skill development and digital literacy across the country. Consistent daily practice, accuracy, and speed are the three pillars of success in any stenography examination. Every student who works with dedication and honesty will certainly achieve their dream government job.'
       }
     ],
     coupons: [
-      { id: 'cp_welcome', code: 'STENO50', type: 'discount_pct', value: 50, batch: 'combo_all', maxUses: 100, usedBy: [], expiry: '2027-12-31' }
+      { id: 'cp_welcome', code: 'STENO50', type: 'discount_pct', value: 50, batch: 'combo_all', maxUses: 100, usedBy: [], expiry: '2027-12-31', ts: 1700000000001 }
     ],
     payments: [],
     doubts: [],
     chat: [
-      { id: 'c_init', mobile: ADMIN_MOBILE, name: '♦️ ASHISH YADAV (Admin)', text: 'STENO1137 V7 Secure Community Chat mein aapka swagat hai! Sirf padhai aur shorthand se jude sawal puchein. 🔥', ts: Date.now(), isAdmin: true }
+      { id: 'c_init', mobile: ADMIN_MOBILE, name: '👑 ♦️ ASHISH YADAV ♦️ (Admin)', text: 'STENO1137 V7 Unlimited Cloud Chat mein aapka swagat hai! Sirf padhai aur shorthand se jude sawal puchein. 🔥', ts: 1700000000001, isAdmin: true }
     ],
     leaderboard: [],
     antiCheatLogs: []
@@ -1543,6 +1554,7 @@ let keySoundEnabled = true;
 let examBackspaceEnabled = true;
 let tpBackspaceEnabled = true;
 let lastChatSentTs = 0;
+let activeViewName = 'dashboard';
 
 function loadLocalDB() {
   try {
@@ -1556,54 +1568,340 @@ function loadLocalDB() {
   }
 }
 
-function saveDB() {
+function saveLocalCache() {
   try { localStorage.setItem(STORE_KEY, JSON.stringify(DB)); } catch (e) {}
-  syncToFirebase();
 }
 
-/* ==================== FIREBASE V10 COMPAT SYNC ==================== */
-function initFirebaseIfConfigured() {
+/* ==================== MULTI-COLLECTION FIRESTORE ENGINE (UNLIMITED SCALE) ==================== */
+let fbInitialLoaded = false;
+let fbConfigUnsub = null;
+let fbSessionUnsubs = [];
+let fbReadyResolve = null;
+let fbReadyPromise = new Promise(r => { fbReadyResolve = r; });
+
+function getActiveFirebaseConfig() {
   try {
     const raw = localStorage.getItem(FB_CFG_KEY);
-    if (!raw) return;
-    const cfg = JSON.parse(raw);
-    if (!cfg || !cfg.apiKey || !cfg.projectId) return;
-    if (!firebase.apps.length) firebase.initializeApp(cfg);
-    firebaseDb = firebase.firestore();
-    const badge = document.getElementById('fbSyncBadge');
-    if (badge) badge.textContent = '☁️ Firebase Live Connected';
-    // Subscribe to central state doc
-    firebaseDb.collection('steno1137_v7').doc('main').onSnapshot((doc) => {
-      if (doc.exists && doc.data().payload) {
-        const remote = JSON.parse(doc.data().payload);
-        DB = Object.assign(getDefaultDB(), remote);
-        localStorage.setItem(STORE_KEY, JSON.stringify(DB));
-        if (currentUser && DB.users[currentUser.mobile]) {
-          currentUser = DB.users[currentUser.mobile];
-          if (currentUser.blocked && !isAdmin()) {
-            toast('⛔ Admin ne aapka account block kar diya hai!', 'err');
-            handleLogout();
-            return;
-          }
-          refreshAllViews();
-        }
-      }
-    });
-  } catch (e) {
-    console.warn('Firebase init skipped:', e.message);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      if (parsed && parsed.apiKey && parsed.projectId) return parsed;
+    }
+  } catch (e) {}
+  return DEFAULT_FIREBASE_CONFIG;
+}
+
+// Subcollection helper: steno1137_v7/root/<name>
+function fbCol(name) {
+  return firebaseDb.collection('steno1137_v7').doc('root').collection(name);
+}
+function fbConfigDoc() {
+  return firebaseDb.collection('steno1137_v7').doc('config');
+}
+
+function setCloudStatusUI(text, badgeClass) {
+  const b1 = document.getElementById('fbSyncBadge');
+  if (b1) b1.textContent = text;
+  const b2 = document.getElementById('authCloudStatus');
+  if (b2) {
+    b2.textContent = text;
+    if (badgeClass) b2.className = 'badge ' + badgeClass;
   }
 }
 
-let fbSyncTimer = null;
-function syncToFirebase() {
+function handleFirestoreErr(err, ctx) {
+  console.error('Firestore error [' + ctx + ']:', err);
+  const isPerm = err && (err.code === 'permission-denied' || /permission/i.test(err.message || ''));
+  if (isPerm) {
+    setCloudStatusUI('⚠️ Firestore Rules Blocked', 'badge-locked');
+    toast('⚠️ Firestore Rules blocked! Firebase Console -> Firestore -> Rules mein rules Publish karein.', 'err');
+  }
+}
+
+// Atomic Cloud Writers (1 document per entity — NEVER hits 1 MB limit!)
+function cleanUserForCloud(u) {
+  const copy = Object.assign({}, u);
+  delete copy.isAdminVerified;
+  return copy;
+}
+
+function saveConfig() {
+  saveLocalCache();
   if (!firebaseDb) return;
-  clearTimeout(fbSyncTimer);
-  fbSyncTimer = setTimeout(() => {
-    firebaseDb.collection('steno1137_v7').doc('main').set({
-      payload: JSON.stringify(DB),
-      updatedAt: Date.now()
-    }, { merge: true }).catch(() => {});
-  }, 400);
+  fbConfigDoc().set(DB.adminConfig, { merge: true }).catch(e => handleFirestoreErr(e, 'config'));
+}
+
+function saveUser(u) {
+  if (!u || !u.mobile) return;
+  DB.users[u.mobile] = u;
+  saveLocalCache();
+  if (!firebaseDb) return;
+  fbCol('users').doc(u.mobile).set(cleanUserForCloud(u), { merge: true }).catch(e => handleFirestoreErr(e, 'user'));
+}
+
+function saveFolder(f) {
+  saveLocalCache();
+  if (!firebaseDb || !f || !f.id) return;
+  fbCol('folders').doc(f.id).set(f, { merge: true }).catch(e => handleFirestoreErr(e, 'folder'));
+}
+function removeFolder(id, testIdsToRemove) {
+  saveLocalCache();
+  if (!firebaseDb) return;
+  fbCol('folders').doc(id).delete().catch(e => handleFirestoreErr(e, 'delFolder'));
+  (testIdsToRemove || []).forEach(tid => fbCol('tests').doc(tid).delete().catch(() => {}));
+}
+
+function saveTest(t) {
+  saveLocalCache();
+  if (!firebaseDb || !t || !t.id) return;
+  fbCol('tests').doc(t.id).set(t, { merge: true }).catch(e => handleFirestoreErr(e, 'test'));
+}
+function removeTest(id) {
+  saveLocalCache();
+  if (!firebaseDb) return;
+  fbCol('tests').doc(id).delete().catch(e => handleFirestoreErr(e, 'delTest'));
+}
+
+function saveCoupon(c) {
+  saveLocalCache();
+  if (!firebaseDb || !c || !c.id) return;
+  fbCol('coupons').doc(c.id).set(c, { merge: true }).catch(e => handleFirestoreErr(e, 'coupon'));
+}
+function removeCoupon(id) {
+  saveLocalCache();
+  if (!firebaseDb) return;
+  fbCol('coupons').doc(id).delete().catch(e => handleFirestoreErr(e, 'delCoupon'));
+}
+
+function savePayment(p) {
+  saveLocalCache();
+  if (!firebaseDb || !p || !p.id) return;
+  fbCol('payments').doc(p.id).set(p, { merge: true }).catch(e => handleFirestoreErr(e, 'payment'));
+}
+
+function saveDoubt(d) {
+  saveLocalCache();
+  if (!firebaseDb || !d || !d.id) return;
+  fbCol('doubts').doc(d.id).set(d, { merge: true }).catch(e => handleFirestoreErr(e, 'doubt'));
+}
+
+function saveChatMsg(m) {
+  saveLocalCache();
+  if (!firebaseDb || !m || !m.id) return;
+  fbCol('chat').doc(m.id).set(m, { merge: true }).catch(e => handleFirestoreErr(e, 'chat'));
+}
+function removeChatMsg(id) {
+  saveLocalCache();
+  if (!firebaseDb) return;
+  fbCol('chat').doc(id).delete().catch(e => handleFirestoreErr(e, 'delChat'));
+}
+
+function saveLeaderboardEntry(r) {
+  saveLocalCache();
+  if (!firebaseDb || !r || !r.id) return;
+  fbCol('leaderboard').doc(r.id).set(r, { merge: true }).catch(e => handleFirestoreErr(e, 'leaderboard'));
+}
+
+function saveAntiCheatLog(l) {
+  saveLocalCache();
+  if (!firebaseDb || !l || !l.id) return;
+  fbCol('anticheat').doc(l.id).set(l, { merge: true }).catch(e => handleFirestoreErr(e, 'anticheat'));
+}
+
+// Seed default folders + demo tests + STENO50 coupon once into Multi-Collection Cloud
+async function seedMultiCollectionDefaultsIfNeeded() {
+  if (!firebaseDb || DB.adminConfig.seeded) return;
+  try {
+    // Check if legacy single-doc `steno1137_v7/main` exists and migrate it seamlessly!
+    const legacyDoc = await firebaseDb.collection('steno1137_v7').doc('main').get().catch(() => null);
+    let seedSrc = getDefaultDB();
+    if (legacyDoc && legacyDoc.exists && legacyDoc.data().payload) {
+      try { seedSrc = Object.assign(seedSrc, JSON.parse(legacyDoc.data().payload)); } catch (e) {}
+    }
+    const batch = firebaseDb.batch();
+    const cfg = Object.assign({}, seedSrc.adminConfig, DB.adminConfig, { seeded: true });
+    batch.set(fbConfigDoc(), cfg, { merge: true });
+    (seedSrc.folders || []).forEach(f => batch.set(fbCol('folders').doc(f.id), f, { merge: true }));
+    (seedSrc.tests || []).forEach(t => batch.set(fbCol('tests').doc(t.id), t, { merge: true }));
+    (seedSrc.coupons || []).forEach(c => batch.set(fbCol('coupons').doc(c.id), c, { merge: true }));
+    (seedSrc.chat || []).forEach(m => batch.set(fbCol('chat').doc(m.id), m, { merge: true }));
+    Object.values(seedSrc.users || {}).forEach(u => batch.set(fbCol('users').doc(u.mobile), cleanUserForCloud(u), { merge: true }));
+    await batch.commit();
+    DB.adminConfig.seeded = true;
+    saveLocalCache();
+  } catch (e) {
+    console.warn('Seed skipped:', e.message);
+  }
+}
+
+function stopUserCloudListeners() {
+  fbSessionUnsubs.forEach(u => { try { u(); } catch (e) {} });
+  fbSessionUnsubs = [];
+}
+
+function startUserCloudListeners(mobile, adminFlag) {
+  stopUserCloudListeners();
+  if (!firebaseDb) return;
+
+  // 1. Folders (Live for all)
+  fbSessionUnsubs.push(fbCol('folders').onSnapshot(snap => {
+    if (!snap.empty || DB.adminConfig.seeded) {
+      DB.folders = snap.docs.map(d => d.data()).sort((a, b) => (a.order || 99) - (b.order || 99));
+      saveLocalCache();
+      if (activeViewName === 'batches') renderFolders();
+      if (activeViewName === 'admin') renderAdminFoldersDropdownAndList();
+    }
+  }, e => handleFirestoreErr(e, 'folders')));
+
+  // 2. Tests (Live for all)
+  fbSessionUnsubs.push(fbCol('tests').onSnapshot(snap => {
+    if (!snap.empty || DB.adminConfig.seeded) {
+      DB.tests = snap.docs.map(d => d.data()).sort((a, b) => (b.ts || 0) - (a.ts || 0));
+      saveLocalCache();
+      if (activeViewName === 'dashboard') renderDashboard();
+      if (activeViewName === 'batches') { renderFolders(); if (openedFolderId) renderOpenedFolderTests(); }
+    }
+  }, e => handleFirestoreErr(e, 'tests')));
+
+  // 3. Coupons (Live for all)
+  fbSessionUnsubs.push(fbCol('coupons').onSnapshot(snap => {
+    if (!snap.empty || DB.adminConfig.seeded) {
+      DB.coupons = snap.docs.map(d => d.data()).sort((a, b) => (b.ts || 0) - (a.ts || 0));
+      saveLocalCache();
+      if (activeViewName === 'admin') renderAdminPaymentsAndCoupons();
+    }
+  }, e => handleFirestoreErr(e, 'coupons')));
+
+  // 4. Live Group Chat (Latest 80 messages — real-time both sides!)
+  fbSessionUnsubs.push(fbCol('chat').orderBy('ts', 'desc').limit(80).onSnapshot(snap => {
+    if (!snap.empty || DB.adminConfig.seeded) {
+      DB.chat = snap.docs.map(d => d.data()).reverse();
+      saveLocalCache();
+      if (activeViewName === 'chat') renderChat();
+    }
+  }, e => handleFirestoreErr(e, 'chat')));
+
+  // 5. All-India Leaderboard (Latest 150 results)
+  fbSessionUnsubs.push(fbCol('leaderboard').orderBy('ts', 'desc').limit(150).onSnapshot(snap => {
+    DB.leaderboard = snap.docs.map(d => d.data()).sort((a, b) => b.accuracy - a.accuracy || b.wpm - a.wpm);
+    saveLocalCache();
+    if (activeViewName === 'leaderboard') renderLeaderboard();
+  }, e => handleFirestoreErr(e, 'leaderboard')));
+
+  if (adminFlag) {
+    // ADMIN LISTENERS: All users, all payments, all doubts, anti-cheat logs
+    fbSessionUnsubs.push(fbCol('users').onSnapshot(snap => {
+      const map = {};
+      snap.docs.forEach(d => { const u = d.data(); if (u && u.mobile) map[u.mobile] = u; });
+      DB.users = Object.assign(DB.users, map);
+      if (DB.users[ADMIN_MOBILE]) {
+        currentUser = DB.users[ADMIN_MOBILE];
+        currentUser.isAdminVerified = true;
+      }
+      saveLocalCache();
+      if (activeViewName === 'admin') renderAdminOverviewAndUsers();
+    }, e => handleFirestoreErr(e, 'admUsers')));
+
+    fbSessionUnsubs.push(fbCol('payments').onSnapshot(snap => {
+      DB.payments = snap.docs.map(d => d.data()).sort((a, b) => (b.ts || 0) - (a.ts || 0));
+      saveLocalCache();
+      if (activeViewName === 'admin') { renderAdminOverviewCounts(); renderAdminPaymentsAndCoupons(); }
+    }, e => handleFirestoreErr(e, 'admPayments')));
+
+    fbSessionUnsubs.push(fbCol('doubts').onSnapshot(snap => {
+      DB.doubts = snap.docs.map(d => d.data()).sort((a, b) => (b.ts || 0) - (a.ts || 0));
+      saveLocalCache();
+      if (activeViewName === 'admin') { renderAdminOverviewCounts(); renderAdminDoubtsAndLogs(); }
+    }, e => handleFirestoreErr(e, 'admDoubts')));
+
+    fbSessionUnsubs.push(fbCol('anticheat').orderBy('ts', 'desc').limit(50).onSnapshot(snap => {
+      DB.antiCheatLogs = snap.docs.map(d => d.data());
+      saveLocalCache();
+      if (activeViewName === 'admin') renderAdminDoubtsAndLogs();
+    }, e => handleFirestoreErr(e, 'anticheat')));
+  } else {
+    // STUDENT LISTENERS: ONLY their own user doc, own payments & own doubts (Privacy + 95% less quota!)
+    fbSessionUnsubs.push(fbCol('users').doc(mobile).onSnapshot(doc => {
+      if (!doc.exists) return;
+      const fresh = doc.data();
+      DB.users[mobile] = fresh;
+      currentUser = fresh;
+      currentUser.isAdminVerified = false;
+      saveLocalCache();
+      if (currentUser.blocked) {
+        toast('⛔ Admin ne aapka account block kar diya hai!', 'err');
+        handleLogout();
+        return;
+      }
+      // If Admin reset this user's devices remotely, log out cleanly
+      const devId = getDeviceId();
+      if (Array.isArray(currentUser.devices) && currentUser.devices.length === 0) {
+        toast('🔄 Admin ne aapke devices reset kiye hain — dobara login karein!', 'ok');
+        handleLogout();
+        return;
+      }
+      refreshAllViews();
+      if (activeViewName === 'batches') renderFolders();
+      if (activeViewName === 'profile') renderProfile();
+    }, e => handleFirestoreErr(e, 'myUser')));
+
+    fbSessionUnsubs.push(fbCol('payments').where('mobile', '==', mobile).onSnapshot(snap => {
+      DB.payments = snap.docs.map(d => d.data()).sort((a, b) => (b.ts || 0) - (a.ts || 0));
+      saveLocalCache();
+      if (activeViewName === 'plans') renderPlansPage();
+    }, e => handleFirestoreErr(e, 'myPayments')));
+
+    fbSessionUnsubs.push(fbCol('doubts').where('mobile', '==', mobile).onSnapshot(snap => {
+      DB.doubts = snap.docs.map(d => d.data()).sort((a, b) => (b.ts || 0) - (a.ts || 0));
+      saveLocalCache();
+      if (activeViewName === 'doubts') renderMyDoubts();
+    }, e => handleFirestoreErr(e, 'myDoubts')));
+  }
+}
+
+function initFirebaseIfConfigured() {
+  try {
+    const cfg = getActiveFirebaseConfig();
+    if (!cfg || !cfg.apiKey || !cfg.projectId || typeof firebase === 'undefined') {
+      fbInitialLoaded = true;
+      setCloudStatusUI('💾 Offline Local Mode', 'badge-active');
+      if (fbReadyResolve) { fbReadyResolve(false); fbReadyResolve = null; }
+      return;
+    }
+    if (!firebase.apps.length) firebase.initializeApp(cfg);
+    firebaseDb = firebase.firestore();
+
+    const safetyTimer = setTimeout(() => {
+      if (!fbInitialLoaded) {
+        fbInitialLoaded = true;
+        if (fbReadyResolve) { fbReadyResolve(false); fbReadyResolve = null; }
+      }
+    }, 4500);
+
+    if (fbConfigUnsub) { try { fbConfigUnsub(); } catch (e) {} }
+    fbConfigUnsub = fbConfigDoc().onSnapshot(async (doc) => {
+      clearTimeout(safetyTimer);
+      fbInitialLoaded = true;
+      setCloudStatusUI('☁️ Unlimited Cloud Connected (' + cfg.projectId + ')', 'badge-free');
+      if (doc.exists) {
+        DB.adminConfig = Object.assign(getDefaultDB().adminConfig, doc.data());
+        saveLocalCache();
+      } else {
+        await seedMultiCollectionDefaultsIfNeeded();
+      }
+      if (currentUser) refreshAllViews();
+      if (activeViewName === 'chat') renderChat();
+      if (fbReadyResolve) { fbReadyResolve(true); fbReadyResolve = null; }
+    }, (err) => {
+      clearTimeout(safetyTimer);
+      fbInitialLoaded = true;
+      handleFirestoreErr(err, 'init');
+      if (fbReadyResolve) { fbReadyResolve(false); fbReadyResolve = null; }
+    });
+  } catch (e) {
+    fbInitialLoaded = true;
+    setCloudStatusUI('💾 Local Mode Active', 'badge-active');
+    if (fbReadyResolve) { fbReadyResolve(false); fbReadyResolve = null; }
+  }
 }
 
 function saveFirebaseConfig() {
@@ -1613,8 +1911,8 @@ function saveFirebaseConfig() {
     if (!parsed.apiKey || !parsed.projectId) throw new Error('apiKey & projectId zaroori hain');
     localStorage.setItem(FB_CFG_KEY, JSON.stringify(parsed));
     initFirebaseIfConfigured();
-    syncToFirebase();
-    toast('☁️ Firebase Config Saved & Synced!', 'ok');
+    if (currentUser) startUserCloudListeners(currentUser.mobile, isAdmin());
+    toast('☁️ Firebase Config Saved & Connected!', 'ok');
   } catch (e) {
     toast('Invalid JSON config: ' + e.message, 'err');
   }
@@ -1658,24 +1956,18 @@ function toggleLang() {
   toast(uiLang === 'hi' ? 'Hindi UI Mode Active 🇮🇳' : 'English UI Mode Active 🌐', 'ok');
 }
 
-function toggleSidebar() {
-  document.body.classList.toggle('sidebar-hidden');
-}
-
-function enterFocusMode() {
-  document.body.classList.add('sidebar-hidden', 'focus-mode');
-}
+function toggleSidebar() { document.body.classList.toggle('sidebar-hidden'); }
+function enterFocusMode() { document.body.classList.add('sidebar-hidden', 'focus-mode'); }
 function exitFocusMode() {
   document.body.classList.remove('focus-mode');
   if (window.innerWidth > 900) document.body.classList.remove('sidebar-hidden');
 }
-
 function toggleFocusFullscreen() {
   if (!document.fullscreenElement) document.documentElement.requestFullscreen?.().catch(() => {});
   else document.exitFullscreen?.().catch(() => {});
 }
 
-// Mechanical Keyboard Sound (Web Audio API — zero external mp3 needed!)
+// Mechanical Keyboard Sound (Web Audio API)
 let audioCtx = null;
 function playKeyClick() {
   if (!keySoundEnabled) return;
@@ -1775,7 +2067,24 @@ function switchAuthTab(tab) {
   document.getElementById('authRegForm').style.display = tab === 'register' ? 'block' : 'none';
 }
 
+async function fetchUserByMobile(mobile) {
+  if (firebaseDb) {
+    try {
+      const snap = await fbCol('users').doc(mobile).get();
+      if (snap.exists) {
+        const u = snap.data();
+        DB.users[mobile] = u;
+        return u;
+      }
+    } catch (e) {
+      handleFirestoreErr(e, 'fetchUser');
+    }
+  }
+  return DB.users[mobile] || null;
+}
+
 async function handleRegister() {
+  await fbReadyPromise;
   const name = document.getElementById('regName').value.trim();
   const mobile = document.getElementById('regMobile').value.trim();
   const target = document.getElementById('regTarget').value;
@@ -1784,11 +2093,13 @@ async function handleRegister() {
   if (!/^\d{10}$/.test(mobile)) return toast('Valid 10-digit mobile number dalein!', 'err');
   if (mobile === ADMIN_MOBILE) return toast('Admin mobile direct Login tab se login karein!', 'err');
   if (!pass || pass.length < 4) return toast('Password kam se kam 4 characters ka rakhein!', 'err');
-  if (DB.users[mobile]) return toast('Ye number pehle se registered hai! Login karein.', 'err');
+
+  const already = await fetchUserByMobile(mobile);
+  if (already) return toast('Ye number pehle se registered hai! Login karein.', 'err');
 
   const passHash = await sha256Hex(pass);
   const devId = getDeviceId();
-  DB.users[mobile] = {
+  const newUser = {
     mobile, name, target, speedGoal: 100, passHash, dp: '',
     blocked: false, chatBanned: false,
     devices: [{ id: devId, label: getDeviceLabel(), lastSeen: Date.now() }],
@@ -1799,12 +2110,13 @@ async function handleRegister() {
     alerts: [{ id: 'al_w', text: 'STENO1137 V7 mein swagat hai! Demo test try karein aur apna batch unlock karein.', ts: Date.now(), read: false }],
     lastOnline: Date.now()
   };
-  saveDB();
-  loginSuccess(DB.users[mobile], false);
+  saveUser(newUser);
+  loginSuccess(newUser, false);
   toast('🎉 Account Ban Gaya! Swagat hai ' + name, 'ok');
 }
 
 async function handleLogin() {
+  await fbReadyPromise;
   const mobile = document.getElementById('loginMobile').value.trim();
   const pass = document.getElementById('loginPass').value;
   if (!/^\d{10}$/.test(mobile)) return toast('10-digit mobile number dalein!', 'err');
@@ -1818,13 +2130,13 @@ async function handleLogin() {
     if (!pass) return toast('Master Admin Password dalein!', 'err');
     const h = await sha256Hex(pass);
     if (h !== DB.adminConfig.passwordHash) return toast('❌ Galat Master Admin Password!', 'err');
-    ensureAdminUserRecord();
+    await ensureAdminUserRecord();
     loginSuccess(DB.users[ADMIN_MOBILE], true);
     toast('👑 Welcome Boss — ♦️ ASHISH YADAV ♦️', 'ok');
     return;
   }
 
-  const user = DB.users[mobile];
+  const user = await fetchUserByMobile(mobile);
   if (!user) return toast('Account nahi mila! Pehle New Student tab se register karein.', 'err');
   if (user.blocked) return toast('⛔ Aapka account Admin dwara BLOCK kiya gaya hai! Contact: 8318251137', 'err');
   const passHash = await sha256Hex(pass);
@@ -1844,7 +2156,7 @@ async function handleLogin() {
     existing.lastSeen = Date.now();
   }
   user.lastOnline = Date.now();
-  saveDB();
+  saveUser(user);
   loginSuccess(user, false);
 }
 
@@ -1854,16 +2166,18 @@ async function completeAdminSetup() {
   if (!p1 || p1.length < 6) return toast('Master Password kam se kam 6 characters ka rakhein!', 'err');
   if (p1 !== p2) return toast('Dono password match nahi kar rahe!', 'err');
   DB.adminConfig.passwordHash = await sha256Hex(p1);
-  ensureAdminUserRecord();
-  saveDB();
+  await ensureAdminUserRecord();
+  saveConfig();
+  await seedMultiCollectionDefaultsIfNeeded();
   closeModal('adminSetupModal');
   loginSuccess(DB.users[ADMIN_MOBILE], true);
   toast('🛡️ Master Admin Password Securely Locked! Welcome Ashish Sir 👑', 'ok');
 }
 
-function ensureAdminUserRecord() {
-  if (!DB.users[ADMIN_MOBILE]) {
-    DB.users[ADMIN_MOBILE] = {
+async function ensureAdminUserRecord() {
+  const existing = await fetchUserByMobile(ADMIN_MOBILE);
+  if (!existing) {
+    const adm = {
       mobile: ADMIN_MOBILE, name: '♦️ ASHISH YADAV ♦️', target: 'Admin Founder', speedGoal: 120,
       passHash: '', dp: '', blocked: false, chatBanned: false,
       devices: [{ id: getDeviceId(), label: getDeviceLabel(), lastSeen: Date.now() }],
@@ -1871,6 +2185,7 @@ function ensureAdminUserRecord() {
       demoUsed: false, demoExpiry: 0, streak: 99, lastPracticeDate: new Date().toISOString().slice(0, 10),
       hardWords: [], bookmarks: [], history: [], alerts: [], lastOnline: Date.now()
     };
+    saveUser(adm);
   }
 }
 
@@ -1882,11 +2197,13 @@ function loginSuccess(user, adminFlag) {
   document.getElementById('authScreen').style.display = 'none';
   document.getElementById('appShell').style.display = 'block';
   if (window.innerWidth <= 900) document.body.classList.add('sidebar-hidden');
+  startUserCloudListeners(user.mobile, !!adminFlag);
   refreshAllViews();
   navigate('dashboard');
 }
 
 function handleLogout() {
+  stopUserCloudListeners();
   stopTtsDictation();
   clearInterval(examTimerInt);
   clearInterval(tpTimerInt);
@@ -1900,6 +2217,7 @@ function handleLogout() {
 /* ==================== NAVIGATION ==================== */
 function navigate(viewName) {
   if (viewName === 'admin' && !isAdmin()) return toast('⛔ Access Denied!', 'err');
+  activeViewName = viewName;
   document.querySelectorAll('.section-view').forEach(s => s.classList.remove('active'));
   const target = document.getElementById('view-' + viewName);
   if (target) target.classList.add('active');
@@ -1927,14 +2245,12 @@ function navigate(viewName) {
 
 function refreshAllViews() {
   if (!currentUser) return;
-  // Sidebar Avatar & Info
   const sideAv = document.getElementById('sideAvatar');
   if (currentUser.dp) sideAv.innerHTML = `<img src="${currentUser.dp}" style="width:100%;height:100%;border-radius:50%;object-fit:cover;">`;
   else sideAv.textContent = (currentUser.name || 'S')[0].toUpperCase();
   document.getElementById('sideName').textContent = currentUser.name;
   document.getElementById('sideRole').textContent = isAdmin() ? '👑 Admin Founder' : `Streak: ${currentUser.streak || 1}🔥`;
 
-  // Broadcast bar
   const bbar = document.getElementById('broadcastBar');
   if (DB.adminConfig.broadcast) {
     document.getElementById('broadcastText').textContent = '📢 ' + DB.adminConfig.broadcast;
@@ -1943,13 +2259,12 @@ function refreshAllViews() {
     bbar.style.display = 'none';
   }
 
-  // Alert bell badge
   const unread = (currentUser.alerts || []).filter(a => !a.read).length;
   const ab = document.getElementById('alertBadge');
   ab.style.display = unread ? 'inline' : 'none';
   ab.textContent = unread;
   renderAlertsModal();
-  renderDashboard();
+  if (activeViewName === 'dashboard') renderDashboard();
 }
 
 function closeBroadcast() { document.getElementById('broadcastBar').style.display = 'none'; }
@@ -1976,7 +2291,7 @@ function activateFree5MinDemo() {
   if (currentUser.demoUsed) return toast('Aap apna 5-Minute Free Batch Demo pehle use kar chuke hain!', 'err');
   currentUser.demoUsed = true;
   currentUser.demoExpiry = Date.now() + 5 * 60 * 1000;
-  saveDB();
+  saveUser(currentUser);
   toast('⏱️ 5-Minute All-Batch Preview Demo Activated! Jaldi explore karein!', 'ok');
   refreshAllViews();
   renderFolders();
@@ -1991,7 +2306,6 @@ function renderDashboard() {
   document.getElementById('statTestsCount').textContent = `${(currentUser.history || []).length} | ${currentUser.streak || 1}🔥`;
   document.getElementById('statHardCount').textContent = (currentUser.hardWords || []).filter(w => !w.mastered).length;
 
-  // Live & Upcoming Scheduled Tests
   const now = Date.now();
   const visibleTests = DB.tests.filter(t => {
     const f = DB.folders.find(x => x.id === t.folderId);
@@ -2007,7 +2321,6 @@ function renderDashboard() {
     liveEl.innerHTML = visibleTests.map(t => renderTestRowHtml(t)).join('');
   }
 
-  // Toppers of the week
   const topEl = document.getElementById('dashToppersGrid');
   const toppers = DB.adminConfig.toppers || [];
   topEl.innerHTML = toppers.map((tp, idx) => `
@@ -2032,7 +2345,7 @@ function filterFolders(cat, btn) {
 function renderFolders() {
   const grid = document.getElementById('foldersGrid');
   const list = DB.folders.filter(f => {
-    if (f.adminOnly && !isAdmin()) return false; // 100% INVISIBLE TO USERS
+    if (f.adminOnly && !isAdmin()) return false;
     if (activeFolderFilter === 'all') return true;
     if (activeFolderFilter === 'admin_draft') return f.adminOnly;
     return f.category === activeFolderFilter && !f.adminOnly;
@@ -2128,7 +2441,7 @@ function renderTestRowHtml(t) {
   `;
 }
 
-// Global 1-second countdown updater for scheduled exams
+// Global 1-second countdown updater
 setInterval(() => {
   const els = document.querySelectorAll('.live-countdown');
   const now = Date.now();
@@ -2136,9 +2449,9 @@ setInterval(() => {
     const ts = Number(el.dataset.ts);
     const diff = ts - now;
     if (diff <= 0) {
-      el.textContent = '🔴 LIVE NOW! Refresh';
+      el.textContent = '🔴 LIVE NOW!';
       if (openedFolderId) renderOpenedFolderTests();
-      renderDashboard();
+      if (activeViewName === 'dashboard') renderDashboard();
       return;
     }
     const d = Math.floor(diff / 86400000);
@@ -2154,7 +2467,7 @@ function toggleBookmark(testId) {
   const idx = currentUser.bookmarks.indexOf(testId);
   if (idx >= 0) currentUser.bookmarks.splice(idx, 1);
   else currentUser.bookmarks.push(testId);
-  saveDB();
+  saveUser(currentUser);
   if (openedFolderId) renderOpenedFolderTests();
   toast(idx >= 0 ? 'Bookmark removed' : '⭐ Test Bookmarked!', 'ok');
 }
@@ -2163,17 +2476,14 @@ function toggleBookmark(testId) {
 function parseSmartMediaUrl(url) {
   if (!url) return null;
   url = url.trim();
-  // YouTube
   const ytMatch = url.match(/(?:youtube\.com\/(?:watch\?v=|embed\/|live\/|shorts\/)|youtu\.be\/)([A-Za-z0-9_-]{11})/);
   if (ytMatch) {
     return { type: 'youtube', embed: `https://www.youtube.com/embed/${ytMatch[1]}?rel=0&modestbranding=1` };
   }
-  // Google Drive
   const gdMatch = url.match(/drive\.google\.com\/(?:file\/d\/|open\?id=|uc\?id=)([A-Za-z0-9_-]+)/);
   if (gdMatch) {
     return { type: 'gdrive', embed: `https://drive.google.com/file/d/${gdMatch[1]}/preview` };
   }
-  // Direct Audio MP3/WAV
   if (/\.(mp3|wav|ogg|m4a)(\?.*)?$/i.test(url)) {
     return { type: 'audio', embed: url };
   }
@@ -2206,12 +2516,12 @@ function launchExam(testId) {
   antiCheatWarnings = 0;
   examInLiveTranscription = false;
   document.getElementById('antiCheatBadge').textContent = '🛡️ Clean (0/3)';
+  document.getElementById('antiCheatBadge').className = 'badge badge-free';
   document.getElementById('examHeaderTitle').textContent = t.title;
   document.getElementById('examLangIndicator').textContent = t.lang + ' • ' + t.wpm + ' WPM';
   document.getElementById('examTextarea').value = '';
   document.getElementById('examWordCount').textContent = '0';
 
-  // Render Smart Media Embed (YouTube or Google Drive)
   const mWrap = document.getElementById('examMediaContainer');
   const media = parseSmartMediaUrl(t.mediaUrl);
   if (media) {
@@ -2224,10 +2534,8 @@ function launchExam(testId) {
     mWrap.innerHTML = `<div style="padding:14px;background:var(--surface-2);border-radius:12px;margin-bottom:10px;font-size:13px;color:var(--muted);">🎙️ Neeche <b>Play AI Voice Dictation</b> button dabayein — built-in Hindi/English Voice Dictation chalega!</div>`;
   }
 
-  // Optional Google Drive Outline PDF (hidden if locked till submit)
   const pdfWrap = document.getElementById('examDrivePdfExtra');
   if (t.drivePdf && !t.lockPassage) {
-    const g = parseSmartMediaUrl(t.drivePdf);
     pdfWrap.innerHTML = `<a class="btn btn-sm btn-success" href="${t.drivePdf}" target="_blank">📄 Open Outline / PDF (Google Drive)</a>`;
   } else if (t.drivePdf && t.lockPassage) {
     pdfWrap.innerHTML = `<span class="badge badge-locked">🔒 Outline PDF Submit ke baad unlock hoga (Zero Cheating)</span>`;
@@ -2291,7 +2599,6 @@ function exitExamWorkspace() {
   navigate('batches');
 }
 
-// Built-in Web Speech TTS Dictation
 function playTtsDictation() {
   if (!activeExamTest || !('speechSynthesis' in window)) return toast('Speech engine available nahi hai.', 'err');
   window.speechSynthesis.cancel();
@@ -2305,7 +2612,6 @@ function playTtsDictation() {
 function pauseTtsDictation() { window.speechSynthesis?.pause(); document.getElementById('ttsStatus').textContent = '⏸️ Paused'; }
 function stopTtsDictation() { window.speechSynthesis?.cancel(); const s = document.getElementById('ttsStatus'); if (s) s.textContent = 'Stopped'; }
 
-// Exam Hall Ambient Sound
 function toggleExamHallSound() {
   const btn = document.getElementById('hallNoiseBtn');
   if (hallSoundOsc) {
@@ -2332,7 +2638,6 @@ function toggleExamHallSound() {
 }
 function stopExamHallSound() { if (hallSoundOsc) { try { hallSoundOsc.stop(); } catch (e) {} hallSoundOsc = null; } }
 
-// Exam Textarea Controls + Inscript Keymap + Anti-Cheat Copy/Paste
 const INSCRIPT_MAP = {
   'a':'ो','b':'व','c':'म','d':'्','e':'ा','f':'ि','g':'ु','h':'प','i':'ग','j':'र',
   'k':'क','l':'त','m':'स','n':'ल','o':'द','p':'ज','q':'ौ','r':'ी','s':'े','t':'ू',
@@ -2389,7 +2694,6 @@ function changeExamFontSize(delta) {
   ta.style.fontSize = Math.min(30, Math.max(13, curr + delta)) + 'px';
 }
 
-// Anti-Cheat Tab Switch Detection
 document.addEventListener('visibilitychange', () => {
   if (document.hidden && examInLiveTranscription && !isAdmin()) {
     registerAntiCheat('Tab Switch / App Minimized');
@@ -2401,12 +2705,14 @@ function registerAntiCheat(reason) {
   const badge = document.getElementById('antiCheatBadge');
   badge.textContent = `🚨 Warning (${antiCheatWarnings}/3)`;
   badge.className = 'badge badge-locked';
-  DB.antiCheatLogs.unshift({
+  const log = {
+    id: 'ac_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
     mobile: currentUser.mobile, name: currentUser.name,
     test: activeExamTest ? activeExamTest.title : 'Exam',
     reason, warnings: antiCheatWarnings, ts: Date.now()
-  });
-  saveDB();
+  };
+  DB.antiCheatLogs.unshift(log);
+  saveAntiCheatLog(log);
   toast(`🚨 ANTI-CHEAT WARNING ${antiCheatWarnings}/3: ${reason}!`, 'err');
   if (antiCheatWarnings >= 3) {
     toast('⛔ 3 Anti-Cheat Warnings! Exam Auto-Submitted & Flagged to Admin!', 'err');
@@ -2414,7 +2720,6 @@ function registerAntiCheat(reason) {
   }
 }
 
-// Authentic Stenography Scoring (1.0 Full Mistake, 0.5 Half Mistake)
 function stripPunct(w) { return w.replace(/[.,।?!;:"'()\-]/g, '').toLowerCase(); }
 
 function submitExamTranscription(autoFlag) {
@@ -2429,7 +2734,6 @@ function submitExamTranscription(autoFlag) {
   lastResultMistakeWords = [];
   const diffParts = [];
 
-  // LCS-lite sliding alignment
   let i = 0, j = 0;
   while (i < origWords.length || j < typedWords.length) {
     const o = origWords[i], t = typedWords[j];
@@ -2482,26 +2786,29 @@ function submitExamTranscription(autoFlag) {
     ${activeExamTest.drivePdf ? `<div style="margin-top:10px;"><a class="btn btn-sm btn-success" href="${activeExamTest.drivePdf}" target="_blank">📄 Outline PDF Now Unlocked!</a></div>` : ''}
   `;
 
-  // Update User History, Streak & All-India Leaderboard
   const today = new Date().toISOString().slice(0, 10);
   if (currentUser.lastPracticeDate !== today) {
     currentUser.streak = (currentUser.streak || 0) + 1;
     currentUser.lastPracticeDate = today;
   }
+  const recId = 'res_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6);
   const rec = {
-    id: 'res_' + Date.now(), date: today, testId: activeExamTest.id, testTitle: activeExamTest.title,
+    id: recId, date: today, testId: activeExamTest.id, testTitle: activeExamTest.title,
     wpm: netWpm, accuracy: Number(accuracy.toFixed(2)), mistakes: Number(totalMistakes.toFixed(1)),
     remark: ''
   };
   currentUser.history = currentUser.history || [];
   currentUser.history.unshift(rec);
-  DB.leaderboard.push({
-    mobile: currentUser.mobile, name: currentUser.name, testTitle: activeExamTest.title,
+  if (currentUser.history.length > 80) currentUser.history = currentUser.history.slice(0, 80);
+  saveUser(currentUser);
+
+  const lbEntry = {
+    id: recId, mobile: currentUser.mobile, name: currentUser.name, testTitle: activeExamTest.title,
     wpm: netWpm, accuracy: Number(accuracy.toFixed(2)), mistakes: Number(totalMistakes.toFixed(1)), ts: Date.now()
-  });
+  };
+  DB.leaderboard.push(lbEntry);
   DB.leaderboard.sort((a, b) => b.accuracy - a.accuracy || b.wpm - a.wpm);
-  DB.leaderboard = DB.leaderboard.slice(0, 100);
-  saveDB();
+  saveLeaderboardEntry(lbEntry);
 
   showExamPhase(4);
   if (accuracy >= 93) launchConfetti();
@@ -2514,11 +2821,11 @@ function saveResultMistakesToHardWords() {
   let added = 0;
   unique.forEach(word => {
     if (!currentUser.hardWords.some(x => x.word === word)) {
-      currentUser.hardWords.unshift({ id: 'hw_' + Date.now() + Math.random(), word, note: 'From: ' + activeExamTest.title, lang: activeExamTest.lang, mastered: false });
+      currentUser.hardWords.unshift({ id: 'hw_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6), word, note: 'From: ' + activeExamTest.title, lang: activeExamTest.lang, mastered: false });
       added++;
     }
   });
-  saveDB();
+  saveUser(currentUser);
   toast(`🧠 ${added} Kathin Shabd aapke Hard Words Lab mein save ho gaye!`, 'ok');
 }
 
@@ -2542,7 +2849,6 @@ function initTypingPassage() {
   const langKey = document.getElementById('tpLang').value;
   const diff = document.getElementById('tpDiff').value;
   const baseText = langKey === 'english' ? TYPING_BANKS.english[diff] : TYPING_BANKS.hindi[diff];
-  // Repeat 4x initially and auto-extend infinitely when user nears end!
   tpWords = (baseText + ' ' + baseText + ' ' + baseText + ' ' + baseText).split(/\s+/);
   document.getElementById('tpInput').classList.toggle('font-kruti', langKey === 'hindi_kruti');
   resetTypingTest();
@@ -2563,7 +2869,6 @@ function resetTypingTest() {
 function renderTypingHighlight() {
   const typed = document.getElementById('tpInput').value.split(/\s+/);
   const idx = Math.max(0, typed.length - 1);
-  // Infinite auto-extend so passage NEVER runs out!
   if (idx > tpWords.length - 25) {
     const langKey = document.getElementById('tpLang').value;
     const diff = document.getElementById('tpDiff').value;
@@ -2637,7 +2942,7 @@ function addHardWordManual() {
   currentUser.hardWords.unshift({ id: 'hw_' + Date.now(), word: w, note, lang, mastered: false });
   document.getElementById('hwWordInput').value = '';
   document.getElementById('hwNoteInput').value = '';
-  saveDB();
+  saveUser(currentUser);
   renderHardWords(currentHwFilter);
   toast('🧠 Hard Word Saved!', 'ok');
 }
@@ -2675,11 +2980,11 @@ function renderHardWords(filter, btn) {
 
 function toggleHardWordMastered(id) {
   const item = (currentUser.hardWords || []).find(x => x.id === id);
-  if (item) { item.mastered = !item.mastered; saveDB(); renderHardWords(currentHwFilter); }
+  if (item) { item.mastered = !item.mastered; saveUser(currentUser); renderHardWords(currentHwFilter); }
 }
 function deleteHardWord(id) {
   currentUser.hardWords = (currentUser.hardWords || []).filter(x => x.id !== id);
-  saveDB(); renderHardWords(currentHwFilter);
+  saveUser(currentUser); renderHardWords(currentHwFilter);
 }
 
 function startHardWordsDrill(reps) {
@@ -2738,7 +3043,7 @@ function renderLeaderboard() {
     tb.innerHTML = `<tr><td colspan="6" style="text-align:center;color:var(--muted);">Abhi koi exam result submit nahi hua hai. Pehla topper baniye! 🏆</td></tr>`;
     return;
   }
-  tb.innerHTML = DB.leaderboard.map((r, i) => `
+  tb.innerHTML = DB.leaderboard.slice(0, 100).map((r, i) => `
     <tr>
       <td><b>${i === 0 ? '🥇' : i === 1 ? '🥈' : i === 2 ? '🥉' : '#' + (i + 1)}</b></td>
       <td><b>${escapeHtml(r.name)}</b></td>
@@ -2750,7 +3055,7 @@ function renderLeaderboard() {
   `).join('');
 }
 
-/* ==================== GROUP CHAT (6-LAYER ANTI-KAND SHIELD) ==================== */
+/* ==================== GROUP CHAT (6-LAYER ANTI-KAND SHIELD + REAL-TIME) ==================== */
 const BAD_WORDS_REGEX = /\b(madarchod|bhenchod|behenchod|bhosdike|bhosda|chutiya|chutiye|gandu|gaandu|harami|haramkhor|kamina|kamine|lund|chut|randi|saala|sala|kutte|kamina|fuck|fucking|bitch|asshole|bastard|dick|pussy|porn|sex|xxx)\b|मादरचोद|बहनचोद|भोसड़ी|चूतिया|गांडू|हरामी|रंडी|लंड/i;
 const LINK_PROMO_REGEX = /(https?:\/\/|www\.|t\.me\/|telegram|wa\.me\/|youtu\.be|youtube\.com|instagram\.com|\.com|\.in|\.net|@\w{3,}|\b\d{10}\b)/i;
 
@@ -2761,7 +3066,7 @@ function renderChat() {
   const btn = document.getElementById('chatLockToggleBtn');
   if (btn) btn.textContent = locked ? '🔒 Only-Admin: ON' : '🔓 Only-Admin: OFF';
 
-  box.innerHTML = (DB.chat || []).slice(-60).map(m => {
+  box.innerHTML = (DB.chat || []).slice(-80).map(m => {
     const mine = m.mobile === currentUser.mobile;
     return `
       <div class="chat-msg ${mine ? 'mine' : ''} ${m.isAdmin ? 'admin-msg' : ''}">
@@ -2788,40 +3093,39 @@ function sendChatMessage() {
   if (!isAdmin()) {
     if (DB.adminConfig.chatAdminOnly) return toast('🔇 Chat abhi Only-Admin mode mein locked hai!', 'err');
     if (currentUser.chatBanned) return toast('🔨 Aapko Admin ne Group Chat se ban kiya hua hai!', 'err');
-    // Layer 1: Bad-word filter
     if (BAD_WORDS_REGEX.test(txt)) return toast('🚫 ANTI-KAND SHIELD: Abusive language strictly blocked!', 'err');
-    // Layer 2: Link / Promotion blocker
     if (LINK_PROMO_REGEX.test(txt)) return toast('🔗 ANTI-KAND SHIELD: Links, phone numbers & promotion sirf Admin bhej sakte hain!', 'err');
-    // Layer 3: 5-second slow mode
     const diff = Date.now() - lastChatSentTs;
     if (diff < 5000) return toast(`⏱️ Slow Mode: ${Math.ceil((5000 - diff) / 1000)} second ruk kar bhejein!`, 'err');
   }
   lastChatSentTs = Date.now();
-  DB.chat.push({
-    id: 'msg_' + Date.now(), mobile: currentUser.mobile,
+  const msg = {
+    id: 'msg_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+    mobile: currentUser.mobile,
     name: isAdmin() ? '👑 ♦️ ASHISH YADAV ♦️ (Admin)' : currentUser.name,
     text: txt, ts: Date.now(), isAdmin: isAdmin()
-  });
-  if (DB.chat.length > 150) DB.chat = DB.chat.slice(-150);
+  };
+  DB.chat.push(msg);
+  if (DB.chat.length > 100) DB.chat = DB.chat.slice(-100);
   inp.value = '';
-  saveDB();
+  saveChatMsg(msg);
   renderChat();
 }
 
 function toggleChatAdminOnly() {
   DB.adminConfig.chatAdminOnly = !DB.adminConfig.chatAdminOnly;
-  saveDB(); renderChat();
+  saveConfig(); renderChat();
   toast(DB.adminConfig.chatAdminOnly ? '🔒 Group Chat Locked (Only Admin)' : '🔓 Group Chat Unlocked for Students', 'ok');
 }
 function adminDeleteChat(id) {
   DB.chat = DB.chat.filter(m => m.id !== id);
-  saveDB(); renderChat();
+  removeChatMsg(id); renderChat();
   toast('🗑️ Message Deleted!', 'ok');
 }
 function adminBanChatUser(mobile) {
   if (DB.users[mobile]) {
     DB.users[mobile].chatBanned = true;
-    saveDB();
+    saveUser(DB.users[mobile]);
     toast('🔨 User banned from Group Chat!', 'ok');
   }
 }
@@ -2831,12 +3135,14 @@ function submitDoubt() {
   const type = document.getElementById('doubtType').value;
   const text = document.getElementById('doubtText').value.trim();
   if (!text) return toast('Apna doubt ya demand likhein!', 'err');
-  DB.doubts.unshift({
-    id: 'dbt_' + Date.now(), mobile: currentUser.mobile, name: currentUser.name,
+  const dbt = {
+    id: 'dbt_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+    mobile: currentUser.mobile, name: currentUser.name,
     type, text, reply: '', ts: Date.now()
-  });
+  };
+  DB.doubts.unshift(dbt);
   document.getElementById('doubtText').value = '';
-  saveDB(); renderMyDoubts();
+  saveDoubt(dbt); renderMyDoubts();
   toast('📩 Doubt / Demand Ashish Sir ko bhej diya gaya!', 'ok');
 }
 
@@ -2873,8 +3179,7 @@ function getComputedPlanPrice() {
 }
 
 function updatePlanPriceDisplay() {
-  const price = getComputedPlanPrice();
-  document.getElementById('payAmountDisplay').textContent = '₹' + price;
+  document.getElementById('payAmountDisplay').textContent = '₹' + getComputedPlanPrice();
 }
 
 function renderPlansPage() {
@@ -2910,9 +3215,10 @@ function redeemCoupon() {
   if (cp.usedBy.length >= cp.maxUses) return toast('😔 Is coupon ki usage limit poori ho chuki hai!', 'err');
 
   cp.usedBy.push(currentUser.mobile);
+  saveCoupon(cp);
   if (cp.type === 'free_days') {
     grantBatchDaysToUser(currentUser, cp.batch, Number(cp.value));
-    saveDB();
+    saveUser(currentUser);
     closeModal('couponModal');
     launchConfetti();
     toast(`🎉 CONGRATULATIONS! ${cp.value} Days (${cp.batch.replace('_',' ')}) Auto-Unlocked! 🔥`, 'ok');
@@ -2920,7 +3226,6 @@ function redeemCoupon() {
     renderFolders();
   } else {
     appliedDiscountCoupon = cp;
-    saveDB();
     closeModal('couponModal');
     launchConfetti();
     const banner = document.getElementById('activeDiscountBanner');
@@ -2938,12 +3243,14 @@ function submitUpiPayment() {
   const batch = document.getElementById('payBatchSelect').value;
   const days = Number(document.getElementById('payDurationSelect').value);
   const amount = getComputedPlanPrice();
-  DB.payments.unshift({
-    id: 'pay_' + Date.now(), mobile: currentUser.mobile, name: currentUser.name,
+  const payObj = {
+    id: 'pay_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+    mobile: currentUser.mobile, name: currentUser.name,
     batch, days, amount, utr, status: 'pending', ts: Date.now()
-  });
+  };
+  DB.payments.unshift(payObj);
   document.getElementById('payUtrInput').value = '';
-  saveDB(); renderPlansPage();
+  savePayment(payObj); renderPlansPage();
   toast('✅ UTR Submitted! Admin verify karte hi aapka batch unlock ho jayega.', 'ok');
 }
 
@@ -3014,7 +3321,7 @@ function handleDpUpload(ev) {
       const sx = (img.width - minSide) / 2, sy = (img.height - minSide) / 2;
       ctx.drawImage(img, sx, sy, minSide, minSide, 0, 0, 180, 180);
       currentUser.dp = c.toDataURL('image/jpeg', 0.72);
-      saveDB(); refreshAllViews(); renderProfile();
+      saveUser(currentUser); refreshAllViews(); renderProfile();
       toast('📸 Profile DP Updated!', 'ok');
     };
     img.src = e.target.result;
@@ -3031,7 +3338,7 @@ async function saveUserProfile() {
   currentUser.target = target;
   currentUser.speedGoal = goal;
   if (np && np.length >= 4 && !isAdmin()) currentUser.passHash = await sha256Hex(np);
-  saveDB(); refreshAllViews(); renderProfile();
+  saveUser(currentUser); refreshAllViews(); renderProfile();
   toast('💾 Profile Saved!', 'ok');
 }
 
@@ -3046,7 +3353,7 @@ function renderAlertsModal() {
 }
 function markAlertsRead() {
   (currentUser.alerts || []).forEach(a => a.read = true);
-  saveDB(); refreshAllViews();
+  saveUser(currentUser); refreshAllViews();
 }
 
 /* ==================== ADMIN COMMAND CENTER (100% ADMIN-ONLY) ==================== */
@@ -3058,7 +3365,7 @@ function switchAdminTab(name) {
   renderAdminAll();
 }
 
-function renderAdminAll() {
+function renderAdminOverviewCounts() {
   if (!isAdmin()) return;
   const usersArr = Object.values(DB.users).filter(u => u.mobile !== ADMIN_MOBILE);
   const now = Date.now();
@@ -3067,18 +3374,18 @@ function renderAdminAll() {
   document.getElementById('admPendingPays').textContent = DB.payments.filter(p => p.status === 'pending').length;
   document.getElementById('admPendingDoubts').textContent = DB.doubts.filter(d => !d.reply).length;
 
-  // Expiring in 3 days
   const expEl = document.getElementById('admExpiringList');
-  const soon = usersArr.filter(u => {
-    const vals = Object.values(u.access || {});
-    return vals.some(ts => ts > now && ts < now + 3 * 86400000);
-  });
+  const soon = usersArr.filter(u => Object.values(u.access || {}).some(ts => ts > now && ts < now + 3 * 86400000));
   expEl.innerHTML = soon.length ? soon.map(u => `<div style="padding:6px 0;border-bottom:1px solid var(--border);font-size:13px;">⏳ <b>${escapeHtml(u.name)}</b> (${u.mobile})</div>`).join('') :
     `<p style="color:var(--muted);font-size:13px;">Agle 3 din mein koi pass expire nahi ho raha.</p>`;
+}
 
-  // Publisher Folder Dropdown & Folder Manager
+function renderAdminFoldersDropdownAndList() {
+  if (!isAdmin()) return;
   const sel = document.getElementById('pubFolderSelect');
+  const prevVal = sel.value;
   sel.innerHTML = DB.folders.map(f => `<option value="${f.id}">${f.adminOnly ? '🕵️‍♂️ [DRAFT] ' : ''}${escapeHtml(f.name)}</option>`).join('');
+  if (prevVal && DB.folders.some(f => f.id === prevVal)) sel.value = prevVal;
 
   document.getElementById('admFoldersManagerList').innerHTML = DB.folders.map(f => `
     <div style="display:flex;justify-content:space-between;align-items:center;padding:8px;background:var(--surface-2);border-radius:10px;margin-bottom:8px;gap:8px;flex-wrap:wrap;">
@@ -3092,7 +3399,19 @@ function renderAdminAll() {
       </div>
     </div>
   `).join('');
+}
 
+function renderAdminOverviewAndUsers() {
+  renderAdminOverviewCounts();
+  renderAdminUsers();
+}
+
+function renderAdminAll() {
+  if (!isAdmin()) return;
+  renderAdminOverviewCounts();
+  renderAdminFoldersDropdownAndList();
+  const fbInp = document.getElementById('admFirebaseConfigInput');
+  if (fbInp && !fbInp.value.trim()) fbInp.value = JSON.stringify(getActiveFirebaseConfig(), null, 2);
   renderAdminUsers();
   renderAdminPaymentsAndCoupons();
   renderAdminDoubtsAndLogs();
@@ -3102,16 +3421,15 @@ function sendBroadcastNotice() {
   const txt = document.getElementById('admBroadcastInput').value.trim();
   if (!txt) return toast('Notice message likhein!', 'err');
   DB.adminConfig.broadcast = txt;
-  saveDB(); refreshAllViews();
+  saveConfig(); refreshAllViews();
   toast('📢 Live Notice Sabhi Users ko Bhej Diya Gaya!', 'ok');
 }
 function clearBroadcastNotice() {
   DB.adminConfig.broadcast = '';
-  saveDB(); refreshAllViews();
+  saveConfig(); refreshAllViews();
   toast('Notice cleared.', 'ok');
 }
 
-// Folder CRUD (Admin Only)
 function openFolderModal(editId) {
   if (!isAdmin()) return;
   document.getElementById('editFolderId').value = editId || '';
@@ -3142,23 +3460,26 @@ function saveFolderModal() {
   const category = document.getElementById('fldCategory').value;
   const adminOnly = document.getElementById('fldAdminOnly').checked;
   if (!name) return toast('Folder name zaroori hai!', 'err');
+  let fObj;
   if (id) {
-    const f = DB.folders.find(x => x.id === id);
-    if (f) Object.assign(f, { name, desc, category, adminOnly });
+    fObj = DB.folders.find(x => x.id === id);
+    if (fObj) Object.assign(fObj, { name, desc, category, adminOnly });
   } else {
-    DB.folders.push({ id: 'fld_' + Date.now(), name, desc, category, adminOnly });
+    fObj = { id: 'fld_' + Date.now(), name, desc, category, adminOnly, order: DB.folders.length + 1 };
+    DB.folders.push(fObj);
   }
-  saveDB(); closeModal('folderModal'); renderFolders(); renderAdminAll();
-  toast('📁 Folder Saved!', 'ok');
+  saveFolder(fObj); closeModal('folderModal'); renderFolders(); renderAdminFoldersDropdownAndList();
+  toast('📁 Folder Saved to Cloud!', 'ok');
 }
 
 function deleteFolderById(id) {
   if (!isAdmin()) return;
   if (!confirm('Is folder aur iske andar ke sabhi tests delete karein?')) return;
+  const testIds = DB.tests.filter(t => t.folderId === id).map(t => t.id);
   DB.folders = DB.folders.filter(f => f.id !== id);
   DB.tests = DB.tests.filter(t => t.folderId !== id);
   if (openedFolderId === id) closeFolderView();
-  saveDB(); renderFolders(); renderAdminAll();
+  removeFolder(id, testIds); renderFolders(); renderAdminFoldersDropdownAndList();
   toast('🗑️ Folder Deleted!', 'ok');
 }
 
@@ -3193,29 +3514,29 @@ function publishNewExamTest() {
   const isLiveMock = document.getElementById('pubIsLiveMock').checked;
 
   if (!folderId || !title || !passage) return toast('Folder, Title aur Original Text Passage zaroori hai!', 'err');
-  DB.tests.unshift({
+  const testObj = {
     id: 'tst_' + Date.now(), folderId, title, lang, wpm, dictMin, typeMin,
-    mediaUrl, drivePdf, scheduleTs, lockPassage, isLiveMock, passage
-  });
+    mediaUrl, drivePdf, scheduleTs, lockPassage, isLiveMock, passage, ts: Date.now()
+  };
+  DB.tests.unshift(testObj);
   document.getElementById('pubTitle').value = '';
   document.getElementById('pubMediaUrl').value = '';
   document.getElementById('pubDrivePdf').value = '';
   document.getElementById('pubPassage').value = '';
-  saveDB(); renderAdminAll(); renderDashboard();
-  toast('🚀 Exam Test Published! Sabhi eligible students ke Exam Mode mein live ho gaya!', 'ok');
+  saveTest(testObj); renderDashboard();
+  toast('🚀 Exam Test Published Live to All Eligible Students!', 'ok');
 }
 
 function deleteTest(id) {
   if (!isAdmin()) return;
   if (!confirm('Is test ko delete karein?')) return;
   DB.tests = DB.tests.filter(t => t.id !== id);
-  saveDB();
+  removeTest(id);
   if (openedFolderId) renderOpenedFolderTests();
   renderDashboard();
   toast('🗑️ Test Deleted!', 'ok');
 }
 
-// Users, 3-Device Reset & Language-Wise Access Control
 function renderAdminUsers() {
   const q = (document.getElementById('admUserSearch')?.value || '').toLowerCase();
   const list = Object.values(DB.users).filter(u => u.mobile !== ADMIN_MOBILE && (u.name.toLowerCase().includes(q) || u.mobile.includes(q)));
@@ -3256,13 +3577,13 @@ function renderAdminUsers() {
 function admResetDevices(mobile) {
   if (!DB.users[mobile]) return;
   DB.users[mobile].devices = [];
-  saveDB(); renderAdminUsers();
+  saveUser(DB.users[mobile]); renderAdminUsers();
   toast('🔄 User Devices Reset to 0/3!', 'ok');
 }
 function admToggleBlock(mobile) {
   if (!DB.users[mobile]) return;
   DB.users[mobile].blocked = !DB.users[mobile].blocked;
-  saveDB(); renderAdminUsers();
+  saveUser(DB.users[mobile]); renderAdminUsers();
   toast(DB.users[mobile].blocked ? '🚫 User Blocked!' : '🔓 User Unblocked!', 'ok');
 }
 function admGrantBatch(mobile, batch, days) {
@@ -3271,14 +3592,14 @@ function admGrantBatch(mobile, batch, days) {
   grantBatchDaysToUser(u, batch, days);
   u.alerts = u.alerts || [];
   u.alerts.unshift({ id: 'al_' + Date.now(), text: `🎉 Admin ne aapka ${batch.replace('_',' ')} batch (${days >= 3650 ? 'Lifetime' : days + ' Days'}) unlock kar diya!`, ts: Date.now(), read: false });
-  saveDB(); renderAdminUsers();
+  saveUser(u); renderAdminUsers();
   toast(`✅ ${batch} Unlocked for ${u.name}!`, 'ok');
 }
 function admRevokeAll(mobile) {
   const u = DB.users[mobile];
   if (!u) return;
   u.access = { hindi_shorthand: 0, english_shorthand: 0, typing_batch: 0 };
-  saveDB(); renderAdminUsers();
+  saveUser(u); renderAdminUsers();
   toast('🔒 All Paid Batches Locked for ' + u.name, 'ok');
 }
 function admSendAlert(mobile) {
@@ -3288,7 +3609,7 @@ function admSendAlert(mobile) {
   u.alerts = u.alerts || [];
   u.alerts.unshift({ id: 'al_' + Date.now(), text: '👑 Ashish Sir: ' + msg, ts: Date.now(), read: false });
   if (u.history && u.history[0]) u.history[0].remark = msg;
-  saveDB();
+  saveUser(u);
   toast('🔔 Personal Alert Sent!', 'ok');
 }
 function admPinTopper(mobile) {
@@ -3297,11 +3618,10 @@ function admPinTopper(mobile) {
   DB.adminConfig.toppers = DB.adminConfig.toppers || [];
   DB.adminConfig.toppers.unshift({ name: u.name, wpm: latest.wpm, acc: latest.accuracy, badge: '🌟 Topper of the Week' });
   DB.adminConfig.toppers = DB.adminConfig.toppers.slice(0, 3);
-  saveDB(); renderDashboard();
+  saveConfig(); renderDashboard();
   toast('🌟 Pinned to Toppers of the Week!', 'ok');
 }
 
-// Payments & Coupons Admin
 function renderAdminPaymentsAndCoupons() {
   const pel = document.getElementById('admPaymentsList');
   pel.innerHTML = DB.payments.length ? DB.payments.map(p => `
@@ -3332,24 +3652,26 @@ function renderAdminPaymentsAndCoupons() {
   `).join('');
 }
 
-function admApprovePayment(payId) {
+async function admApprovePayment(payId) {
   const p = DB.payments.find(x => x.id === payId);
   if (!p) return;
   p.status = 'approved';
-  const u = DB.users[p.mobile];
+  savePayment(p);
+  const u = await fetchUserByMobile(p.mobile);
   if (u) {
     grantBatchDaysToUser(u, p.batch, p.days);
     u.alerts = u.alerts || [];
     u.alerts.unshift({ id: 'al_' + Date.now(), text: `✅ Payment UTR ${p.utr} Approved! Aapka ${p.batch.replace('_',' ')} batch unlock ho gaya hai.`, ts: Date.now(), read: false });
+    saveUser(u);
   }
-  saveDB(); renderAdminAll();
+  renderAdminAll();
   toast('✅ Payment Approved & Batch Unlocked!', 'ok');
 }
 function admRejectPayment(payId) {
   const p = DB.payments.find(x => x.id === payId);
   if (!p) return;
   p.status = 'rejected';
-  saveDB(); renderAdminAll();
+  savePayment(p); renderAdminAll();
   toast('❌ Payment Rejected.', 'err');
 }
 
@@ -3361,9 +3683,10 @@ function createCoupon() {
   const maxUses = Number(document.getElementById('cpMaxUses').value) || 50;
   const expiry = document.getElementById('cpExpiry').value;
   if (!code) return toast('Coupon code likhein!', 'err');
-  DB.coupons.unshift({ id: 'cp_' + Date.now(), code, type, value, batch, maxUses, usedBy: [], expiry });
+  const cp = { id: 'cp_' + Date.now(), code, type, value, batch, maxUses, usedBy: [], expiry, ts: Date.now() };
+  DB.coupons.unshift(cp);
   document.getElementById('cpCode').value = '';
-  saveDB(); renderAdminPaymentsAndCoupons();
+  saveCoupon(cp); renderAdminPaymentsAndCoupons();
   toast('🎟️ Coupon ' + code + ' Created!', 'ok');
 }
 
@@ -3373,17 +3696,17 @@ function generateOneTimeCode() {
   const tag = batch === 'hindi_shorthand' ? 'HI' : batch === 'english_shorthand' ? 'EN' : batch === 'typing_batch' ? 'TP' : 'ALL';
   const rand = Math.floor(1000 + Math.random() * 9000);
   const code = `AY-${tag}-${days}D-${rand}`;
-  DB.coupons.unshift({ id: 'cp_' + Date.now(), code, type: 'free_days', value: days, batch, maxUses: 1, usedBy: [], expiry: '' });
-  saveDB(); renderAdminPaymentsAndCoupons();
+  const cp = { id: 'cp_' + Date.now(), code, type: 'free_days', value: days, batch, maxUses: 1, usedBy: [], expiry: '', ts: Date.now() };
+  DB.coupons.unshift(cp);
+  saveCoupon(cp); renderAdminPaymentsAndCoupons();
   copyText(code);
   toast(`⚡ One-Time Pass Code Generated & Copied: ${code}`, 'ok');
 }
 function deleteCoupon(id) {
   DB.coupons = DB.coupons.filter(c => c.id !== id);
-  saveDB(); renderAdminPaymentsAndCoupons();
+  removeCoupon(id); renderAdminPaymentsAndCoupons();
 }
 
-// Doubts, Anti-Cheat, Master Password Change & CSV Export
 function renderAdminDoubtsAndLogs() {
   const del = document.getElementById('admDoubtsList');
   del.innerHTML = DB.doubts.length ? DB.doubts.map(d => `
@@ -3396,24 +3719,26 @@ function renderAdminDoubtsAndLogs() {
   `).join('') : `<p style="color:var(--muted);font-size:13px;">No pending doubts.</p>`;
 
   const acl = document.getElementById('admAntiCheatList');
-  acl.innerHTML = DB.antiCheatLogs.length ? DB.antiCheatLogs.slice(0, 20).map(l => `
+  acl.innerHTML = DB.antiCheatLogs.length ? DB.antiCheatLogs.slice(0, 25).map(l => `
     <div style="font-size:12.5px;padding:7px;background:rgba(220,38,38,0.1);border-radius:8px;margin-bottom:6px;">
       🚨 <b>${escapeHtml(l.name)}</b> (${l.mobile}) — ${escapeHtml(l.reason)} (${l.warnings}/3) in <i>${escapeHtml(l.test)}</i>
     </div>
   `).join('') : `<p style="color:var(--muted);font-size:13px;">Zero cheating alerts! 🛡️</p>`;
 }
 
-function admReplyDoubt(id) {
+async function admReplyDoubt(id) {
   const d = DB.doubts.find(x => x.id === id);
   const ans = prompt('Reply to ' + d.name + ':');
   if (!ans) return;
   d.reply = ans;
-  const u = DB.users[d.mobile];
+  saveDoubt(d);
+  const u = await fetchUserByMobile(d.mobile);
   if (u) {
     u.alerts = u.alerts || [];
     u.alerts.unshift({ id: 'al_' + Date.now(), text: `💬 Ashish Sir ne aapke doubt ka jawab diya: "${ans}"`, ts: Date.now(), read: false });
+    saveUser(u);
   }
-  saveDB(); renderAdminDoubtsAndLogs();
+  renderAdminDoubtsAndLogs();
   toast('✅ Reply Sent!', 'ok');
 }
 
@@ -3422,7 +3747,7 @@ async function changeAdminMasterPassword() {
   if (!np || np.length < 6) return toast('Minimum 6 characters ka password dalein!', 'err');
   DB.adminConfig.passwordHash = await sha256Hex(np);
   document.getElementById('admNewMasterPass').value = '';
-  saveDB();
+  saveConfig();
   toast('🔐 Master Admin Password Successfully Updated!', 'ok');
 }
 
@@ -3449,19 +3774,21 @@ function escapeHtml(s) {
 }
 
 /* ==================== BOOTSTRAP ON LOAD ==================== */
-(function boot() {
+(async function boot() {
   setTheme(localStorage.getItem('steno_theme') || 'tricolor');
   setAccent(localStorage.getItem('steno_accent') || 'tomato');
   initFirebaseIfConfigured();
+  await fbReadyPromise;
   const savedSess = localStorage.getItem(SESSION_KEY);
   if (savedSess) {
     try {
       const s = JSON.parse(savedSess);
       if (s.mobile === ADMIN_MOBILE && s.isAdmin && DB.adminConfig.passwordHash) {
-        ensureAdminUserRecord();
+        await ensureAdminUserRecord();
         loginSuccess(DB.users[ADMIN_MOBILE], true);
-      } else if (DB.users[s.mobile] && !DB.users[s.mobile].blocked) {
-        loginSuccess(DB.users[s.mobile], false);
+      } else if (s.mobile) {
+        const u = await fetchUserByMobile(s.mobile);
+        if (u && !u.blocked) loginSuccess(u, false);
       }
     } catch (e) {}
   }
