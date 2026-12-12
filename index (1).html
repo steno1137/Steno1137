@@ -1,0 +1,3472 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+  <title>STENO1137 • ♦️ ASHISH YADAV ♦️ — Shorthand &amp; Typing Portal V7</title>
+  <meta name="description" content="STENO1137 V7 by Ashish Yadav — Hindi &amp; English Shorthand, Live YouTube Exam Mode, Mangal Inscript &amp; Kruti Dev Unlimited Typing Studio, Hard Words Lab.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@500;700;800;900&display=swap" rel="stylesheet">
+  <!-- Firebase v10.14.1 Compat CDN -->
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+  <style>
+:root {
+  --bg: #f4f7fb;
+  --surface: #ffffff;
+  --surface-2: #eef2f8;
+  --text: #132033;
+  --muted: #5b6b82;
+  --border: #d9e2ef;
+  --accent: #ff6347;
+  --accent-2: #1e3a8a;
+  --accent-soft: rgba(255, 99, 71, 0.12);
+  --success: #16a34a;
+  --danger: #dc2626;
+  --warning: #d97706;
+  --sidebar-w: 272px;
+  --radius: 14px;
+  --shadow: 0 8px 28px rgba(15, 23, 42, 0.08);
+  --topbar-bg: linear-gradient(90deg, #ff9933 0%, #ffffff 50%, #138808 100%);
+  --topbar-text: #0f172a;
+}
+
+body.theme-navy {
+  --bg: #0b162c;
+  --surface: #122240;
+  --surface-2: #192d54;
+  --text: #edf4ff;
+  --muted: #9eb4d6;
+  --border: #253d6e;
+  --topbar-bg: linear-gradient(90deg, #0f2042 0%, #1d3a73 100%);
+  --topbar-text: #ffffff;
+}
+
+body.theme-emerald {
+  --bg: #eef7f3;
+  --surface: #ffffff;
+  --surface-2: #e0f2ea;
+  --text: #0d2b20;
+  --muted: #3e6858;
+  --border: #bfe3d3;
+  --topbar-bg: linear-gradient(90deg, #065f46 0%, #059669 100%);
+  --topbar-text: #ffffff;
+}
+
+body.theme-dark {
+  --bg: #0c0e14;
+  --surface: #151923;
+  --surface-2: #1e2433;
+  --text: #f3f6fc;
+  --muted: #9aa4b8;
+  --border: #2a3245;
+  --topbar-bg: linear-gradient(90deg, #161b29 0%, #232b40 100%);
+  --topbar-text: #ffffff;
+}
+
+body.accent-lavender { --accent: #b57edc; --accent-soft: rgba(181,126,220,0.16); }
+body.accent-chartreuse { --accent: #8cb814; --accent-soft: rgba(167,209,41,0.18); }
+body.accent-tomato { --accent: #ff6347; --accent-soft: rgba(255,99,71,0.15); }
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body {
+  font-family: 'Plus Jakarta Sans', 'Noto Sans Devanagari', system-ui, -apple-system, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  overflow-x: hidden;
+  transition: background 0.25s ease, color 0.25s ease;
+}
+
+/* Eye-care warm filter overlay */
+#eyeCareOverlay {
+  position: fixed; inset: 0; pointer-events: none; z-index: 9990;
+  background: rgba(255, 196, 107, 0);
+  transition: background 0.2s;
+}
+
+/* Smooth 60 FPS Bubbles Canvas */
+#bubblesCanvas {
+  position: fixed; inset: 0; width: 100%; height: 100%;
+  pointer-events: none; z-index: 0; opacity: 0.55;
+}
+#confettiCanvas {
+  position: fixed; inset: 0; width: 100%; height: 100%;
+  pointer-events: none; z-index: 9999; display: none;
+}
+
+/* Strict Admin-Only Visibility */
+.admin-only { display: none !important; }
+body.is-admin .admin-only { display: initial !important; }
+body.is-admin .admin-only.flex-admin { display: flex !important; }
+body.is-admin .admin-only.block-admin { display: block !important; }
+body.is-admin .admin-only.inline-flex-admin { display: inline-flex !important; }
+
+/* Quotes Marquee */
+.marquee-bar {
+  position: relative; z-index: 20;
+  background: #111827; color: #f8fafc;
+  font-size: 12.5px; padding: 5px 12px;
+  overflow: hidden; white-space: nowrap;
+  border-bottom: 2px solid var(--accent);
+}
+.marquee-track {
+  display: inline-block; padding-left: 100%;
+  animation: marqueeAnim 32s linear infinite;
+}
+.marquee-bar:hover .marquee-track { animation-play-state: paused; }
+@keyframes marqueeAnim {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-100%); }
+}
+
+/* Broadcast Banner */
+#broadcastBar {
+  display: none; position: relative; z-index: 21;
+  background: linear-gradient(90deg, #dc2626, #ea580c);
+  color: #fff; padding: 8px 14px; font-size: 13px; font-weight: 700;
+  align-items: center; justify-content: space-between; gap: 10px;
+}
+
+/* Auth Screen */
+#authScreen {
+  position: relative; z-index: 30;
+  min-height: calc(100vh - 30px);
+  display: flex; align-items: center; justify-content: center;
+  padding: 20px;
+}
+.auth-card {
+  width: 100%; max-width: 440px;
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 20px; padding: 28px 24px;
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(12px);
+}
+.brand-badge {
+  display: inline-flex; align-items: center; gap: 6px;
+  background: var(--accent-soft); color: var(--accent);
+  border: 1px solid var(--accent); border-radius: 999px;
+  padding: 5px 14px; font-weight: 800; font-size: 12.5px;
+  letter-spacing: 0.4px;
+}
+.auth-title { font-size: 22px; font-weight: 900; margin-top: 12px; line-height: 1.25; }
+.auth-sub { font-size: 13px; color: var(--muted); margin-top: 4px; margin-bottom: 18px; }
+.auth-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 16px; }
+.auth-tab {
+  padding: 10px; border-radius: 10px; border: 1px solid var(--border);
+  background: var(--surface-2); color: var(--text); font-weight: 700; cursor: pointer;
+}
+.auth-tab.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+/* App Shell & Auto-Hide Sidebar */
+#appShell {
+  display: none; position: relative; z-index: 10;
+  min-height: calc(100vh - 30px);
+}
+.topbar {
+  position: sticky; top: 0; z-index: 50;
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  padding: 10px 14px;
+  background: var(--topbar-bg); color: var(--topbar-text);
+  border-bottom: 1px solid var(--border);
+  box-shadow: 0 3px 14px rgba(0,0,0,0.08);
+}
+.topbar-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.brand-logo-text {
+  font-weight: 900; font-size: 15px; letter-spacing: 0.3px;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  background: rgba(255,255,255,0.88); color: #0f172a;
+  padding: 4px 10px; border-radius: 999px;
+  border: 1.5px solid var(--accent);
+}
+.topbar-actions { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+
+.layout-body {
+  display: flex; min-height: calc(100vh - 86px); position: relative;
+}
+
+/* Sidebar */
+.sidebar {
+  width: var(--sidebar-w); flex-shrink: 0;
+  background: var(--surface); border-right: 1px solid var(--border);
+  padding: 14px 10px;
+  display: flex; flex-direction: column; gap: 6px;
+  transition: transform 0.28s cubic-bezier(.4,0,.2,1), width 0.28s ease, padding 0.28s ease;
+  z-index: 45;
+}
+body.sidebar-hidden .sidebar {
+  width: 0; padding: 0; overflow: hidden; border-right: none;
+  transform: translateX(-100%);
+}
+
+/* Floating Unhide Button in Focus / Hidden Sidebar Mode */
+#floatingMenuBtn {
+  position: fixed; left: 10px; bottom: 16px; z-index: 60;
+  width: 44px; height: 44px; border-radius: 50%;
+  background: var(--accent); color: #fff; border: 2px solid #fff;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.28);
+  font-size: 18px; cursor: pointer; display: none;
+  align-items: center; justify-content: center;
+  opacity: 0.85; transition: transform 0.2s, opacity 0.2s;
+}
+#floatingMenuBtn:hover { opacity: 1; transform: scale(1.08); }
+body.sidebar-hidden #floatingMenuBtn { display: flex; }
+body.focus-mode .topbar { display: none; }
+body.focus-mode .marquee-bar { display: none; }
+
+@media (max-width: 900px) {
+  .sidebar {
+    position: fixed; top: 54px; left: 0; bottom: 0;
+    width: 270px !important; max-width: 82vw;
+    box-shadow: 12px 0 32px rgba(0,0,0,0.28);
+    transform: translateX(0);
+    overflow-y: auto;
+  }
+  body.sidebar-hidden .sidebar {
+    transform: translateX(-105%);
+    padding: 14px 10px;
+  }
+}
+
+.nav-item {
+  display: flex; align-items: center; gap: 10px;
+  padding: 10px 12px; border-radius: 11px;
+  color: var(--text); font-weight: 700; font-size: 13.5px;
+  cursor: pointer; border: 1px solid transparent;
+  background: transparent; text-align: left; width: 100%;
+  transition: all 0.18s;
+}
+.nav-item:hover { background: var(--surface-2); }
+.nav-item.active {
+  background: var(--accent); color: #fff;
+  box-shadow: 0 4px 14px var(--accent-soft);
+}
+.nav-section-label {
+  font-size: 11px; font-weight: 800; text-transform: uppercase;
+  color: var(--muted); padding: 8px 12px 2px; letter-spacing: 0.6px;
+}
+
+.main-content {
+  flex: 1; min-width: 0; padding: 18px;
+  max-width: 100%;
+}
+body.focus-mode .main-content {
+  padding: 10px 14px;
+}
+
+/* Common UI Components */
+.section-view { display: none; animation: fadeIn 0.22s ease; }
+.section-view.active { display: block; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+
+.card {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 16px;
+  box-shadow: var(--shadow); margin-bottom: 16px;
+}
+.card-header {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 10px; flex-wrap: wrap; margin-bottom: 12px;
+}
+.card-title { font-size: 16px; font-weight: 800; display: flex; align-items: center; gap: 8px; }
+
+.grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
+.grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; }
+.grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(165px, 1fr)); gap: 12px; }
+
+.stat-card {
+  background: var(--surface-2); border: 1px solid var(--border);
+  border-radius: 13px; padding: 14px;
+  display: flex; flex-direction: column; gap: 4px;
+}
+.stat-val { font-size: 24px; font-weight: 900; color: var(--accent); }
+.stat-lbl { font-size: 12px; color: var(--muted); font-weight: 700; }
+
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  padding: 9px 14px; border-radius: 10px; font-weight: 700; font-size: 13px;
+  border: 1px solid var(--border); background: var(--surface-2); color: var(--text);
+  cursor: pointer; transition: all 0.16s; text-decoration: none;
+}
+.btn:hover { filter: brightness(0.96); transform: translateY(-1px); }
+.btn-primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+.btn-success { background: var(--success); color: #fff; border-color: var(--success); }
+.btn-danger { background: var(--danger); color: #fff; border-color: var(--danger); }
+.btn-warning { background: var(--warning); color: #fff; border-color: var(--warning); }
+.btn-sm { padding: 6px 10px; font-size: 12px; border-radius: 8px; }
+.btn-icon { width: 34px; height: 34px; padding: 0; border-radius: 9px; }
+
+.input, select, textarea {
+  width: 100%; padding: 10px 12px; border-radius: 10px;
+  border: 1.5px solid var(--border); background: var(--surface-2);
+  color: var(--text); font-family: inherit; font-size: 13.5px;
+  outline: none; transition: border-color 0.2s;
+}
+.input:focus, select:focus, textarea:focus { border-color: var(--accent); background: var(--surface); }
+.form-group { margin-bottom: 12px; }
+.form-label { display: block; font-size: 12.5px; font-weight: 700; margin-bottom: 5px; color: var(--muted); }
+
+.badge {
+  display: inline-flex; align-items: center; gap: 4px;
+  padding: 3px 9px; border-radius: 999px; font-size: 11px; font-weight: 800;
+}
+.badge-free { background: rgba(22,163,74,0.14); color: #15803d; }
+.badge-locked { background: rgba(220,38,38,0.14); color: #dc2626; }
+.badge-active { background: rgba(37,99,235,0.14); color: #1d4ed8; }
+.badge-hindi { background: rgba(255,99,71,0.15); color: #c2410c; }
+.badge-english { background: rgba(124,58,237,0.15); color: #6d28d9; }
+.badge-typing { background: rgba(14,165,233,0.15); color: #0369a1; }
+.badge-admin { background: #111827; color: #facc15; }
+
+/* Batch & Folder Cards */
+.folder-card {
+  position: relative; background: var(--surface); border: 1.5px solid var(--border);
+  border-radius: 14px; padding: 15px; cursor: pointer;
+  transition: transform 0.18s, border-color 0.18s;
+  display: flex; flex-direction: column; gap: 8px;
+}
+.folder-card:hover { transform: translateY(-2px); border-color: var(--accent); }
+.folder-card.locked-card { opacity: 0.92; border-style: dashed; }
+.folder-card.admin-draft { border: 2px dashed #eab308; background: rgba(234,179,8,0.06); }
+
+/* Test Item Row */
+.test-card {
+  background: var(--surface-2); border: 1px solid var(--border);
+  border-radius: 12px; padding: 13px 14px;
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 12px; flex-wrap: wrap; margin-bottom: 10px;
+}
+.countdown-pill {
+  background: #111827; color: #facc15; padding: 4px 10px;
+  border-radius: 8px; font-family: monospace; font-weight: 800; font-size: 12.5px;
+}
+
+/* Sticky Exam Workspace */
+.sticky-exam-bar {
+  position: sticky; top: 0; z-index: 40;
+  background: var(--surface); border: 1.5px solid var(--accent);
+  border-radius: 12px; padding: 10px 14px;
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 10px; flex-wrap: wrap; margin-bottom: 12px;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.12);
+}
+.timer-big {
+  font-family: monospace; font-size: 22px; font-weight: 900;
+  color: var(--accent); background: var(--accent-soft);
+  padding: 4px 12px; border-radius: 9px;
+}
+.exam-textarea {
+  width: 100%; min-height: 360px; padding: 16px;
+  font-size: 18px; line-height: 1.75;
+  border-radius: 14px; border: 2px solid var(--border);
+  background: var(--surface); color: var(--text);
+  resize: vertical;
+}
+.exam-textarea:focus { border-color: var(--accent); outline: none; }
+
+/* Media Embed Container */
+.media-frame-wrap {
+  position: relative; width: 100%; padding-top: 56.25%;
+  border-radius: 12px; overflow: hidden; background: #000;
+  border: 1px solid var(--border); margin-bottom: 12px;
+}
+.media-frame-wrap iframe {
+  position: absolute; inset: 0; width: 100%; height: 100%; border: 0;
+}
+
+/* Diff Colors */
+.diff-box {
+  line-height: 2; font-size: 16px; padding: 14px;
+  background: var(--surface-2); border-radius: 12px;
+  border: 1px solid var(--border); max-height: 320px; overflow-y: auto;
+}
+.w-ok { color: var(--success); }
+.w-wrong { background: rgba(220,38,38,0.18); color: #dc2626; padding: 1px 4px; border-radius: 4px; text-decoration: line-through; }
+.w-miss { background: rgba(220,38,38,0.22); color: #b91c1c; padding: 1px 5px; border-radius: 4px; font-weight: 700; }
+.w-extra { background: rgba(234,88,12,0.2); color: #c2410c; padding: 1px 5px; border-radius: 4px; }
+.w-half { background: rgba(37,99,235,0.18); color: #1d4ed8; padding: 1px 5px; border-radius: 4px; border-bottom: 2px dotted #2563eb; }
+
+/* Chat Box */
+.chat-messages {
+  height: 360px; overflow-y: auto; padding: 12px;
+  background: var(--surface-2); border-radius: 12px;
+  border: 1px solid var(--border); margin-bottom: 10px;
+  display: flex; flex-direction: column; gap: 9px;
+}
+.chat-msg {
+  max-width: 85%; padding: 9px 12px; border-radius: 12px;
+  background: var(--surface); border: 1px solid var(--border);
+  align-self: flex-start;
+}
+.chat-msg.mine { align-self: flex-end; background: var(--accent-soft); border-color: var(--accent); }
+.chat-msg.admin-msg { border: 2px solid #eab308; background: rgba(234,179,8,0.12); }
+
+/* Avatar / DP */
+.avatar {
+  width: 42px; height: 42px; border-radius: 50%; object-fit: cover;
+  border: 2px solid var(--accent); background: var(--surface-2);
+  display: inline-flex; align-items: center; justify-content: center;
+  font-weight: 800; color: var(--accent); flex-shrink: 0;
+}
+.avatar-lg { width: 88px; height: 88px; font-size: 30px; }
+
+/* Tabs */
+.tab-bar { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
+.tab-btn {
+  padding: 8px 14px; border-radius: 10px; border: 1px solid var(--border);
+  background: var(--surface-2); color: var(--text); font-weight: 700;
+  font-size: 13px; cursor: pointer;
+}
+.tab-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+/* Modals & Toasts */
+.modal-backdrop {
+  position: fixed; inset: 0; z-index: 200;
+  background: rgba(10, 15, 28, 0.68); backdrop-filter: blur(5px);
+  display: none; align-items: center; justify-content: center; padding: 16px;
+}
+.modal-backdrop.open { display: flex; }
+.modal-box {
+  width: 100%; max-width: 520px; max-height: 90vh; overflow-y: auto;
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 18px; padding: 22px; box-shadow: 0 24px 60px rgba(0,0,0,0.35);
+}
+#toastWrap {
+  position: fixed; right: 14px; bottom: 16px; z-index: 9995;
+  display: flex; flex-direction: column; gap: 8px; max-width: 340px;
+}
+.toast {
+  background: #111827; color: #fff; padding: 11px 15px;
+  border-radius: 11px; font-size: 13px; font-weight: 700;
+  box-shadow: 0 10px 26px rgba(0,0,0,0.3);
+  border-left: 4px solid var(--accent);
+  animation: fadeIn 0.2s ease;
+}
+.toast.ok { border-left-color: #22c55e; }
+.toast.err { border-left-color: #ef4444; }
+
+/* Table */
+.table-wrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 13px; }
+th, td { padding: 9px 10px; border-bottom: 1px solid var(--border); text-align: left; }
+th { background: var(--surface-2); font-weight: 800; color: var(--muted); }
+
+/* Typing Highlight */
+.typing-passage {
+  font-size: 19px; line-height: 1.9; padding: 14px;
+  background: var(--surface-2); border-radius: 12px;
+  border: 1px solid var(--border); margin-bottom: 12px;
+  max-height: 190px; overflow-y: auto; user-select: none;
+}
+.tp-done { color: var(--success); }
+.tp-curr { background: var(--accent); color: #fff; padding: 2px 6px; border-radius: 5px; }
+.tp-err { color: var(--danger); text-decoration: underline; }
+
+/* Kruti Dev hint */
+.font-kruti { font-family: 'Kruti Dev 010', 'Noto Sans Devanagari', sans-serif; }
+
+/* Print A4 Result & Hard Words */
+@media print {
+  .topbar, .sidebar, .marquee-bar, #floatingMenuBtn, .no-print, #bubblesCanvas { display: none !important; }
+  .main-content { padding: 0 !important; }
+  .card { box-shadow: none !important; border: 1px solid #999 !important; }
+}
+</style>
+</head>
+<body class="accent-tomato">
+
+<canvas id="bubblesCanvas"></canvas>
+<canvas id="confettiCanvas"></canvas>
+<div id="eyeCareOverlay"></div>
+<div id="toastWrap"></div>
+
+<!-- Top Quotes Marquee -->
+<div class="marquee-bar">
+  <div class="marquee-track">
+    ♦️ STENO1137 • ASHISH YADAV ♦️ — "मेहनत इतनी खामोशी से करो कि सफलता शोर मचा दे!" 🔥 | 🎯 रोज़ 2 डिक्टेशन लिखें, शुद्ध वर्तनी सुधारें और 100+ WPM हासिल करें! | 🏆 SSC Steno • High Court • APS • Civil Court • BSF ASI Exam Portal | 📞 Admin Support / UPI: 8318251137@sbi
+  </div>
+</div>
+
+<!-- Admin Live Broadcast Bar -->
+<div id="broadcastBar">
+  <span id="broadcastText">📢 Live Notice</span>
+  <button class="btn btn-sm" style="background:rgba(255,255,255,0.2);color:#fff;border:none;" onclick="closeBroadcast()">✕</button>
+</div>
+
+<!-- ==================== AUTH SCREEN ==================== -->
+<div id="authScreen">
+  <div class="auth-card">
+    <div style="text-align:center;">
+      <span class="brand-badge">STENO1137 • ♦️ ASHISH YADAV ♦️</span>
+      <h1 class="auth-title">Shorthand &amp; Typing Exam Portal V7</h1>
+      <p class="auth-sub">Hindi &amp; English Shorthand • Live Exam Mode • Hard Words Lab • 3-Device Protected</p>
+    </div>
+
+    <div class="auth-tabs">
+      <button class="auth-tab active" id="tabLoginBtn" onclick="switchAuthTab('login')">🔐 Login</button>
+      <button class="auth-tab" id="tabRegBtn" onclick="switchAuthTab('register')">📝 New Student</button>
+    </div>
+
+    <div id="authLoginForm">
+      <div class="form-group">
+        <label class="form-label">Mobile Number (10 Digits)</label>
+        <input class="input" id="loginMobile" type="tel" maxlength="10" placeholder="e.g. 9876543210">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Password</label>
+        <input class="input" id="loginPass" type="password" placeholder="Apna password dalein">
+      </div>
+      <button class="btn btn-primary" style="width:100%;padding:11px;" onclick="handleLogin()">🚀 Login Karein</button>
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-top:12px;font-size:12.5px;">
+        <a href="https://wa.me/918318251137?text=Namaste%20Ashish%20Sir%2C%20mujhe%20STENO1137%20ka%20password%20ya%20device%20reset%20karwana%20hai." target="_blank" style="color:var(--accent);font-weight:700;text-decoration:none;">💬 Forgot Password? (WhatsApp)</a>
+        <span style="color:var(--muted);">Max 3 Devices 🔒</span>
+      </div>
+    </div>
+
+    <div id="authRegForm" style="display:none;">
+      <div class="form-group">
+        <label class="form-label">Poora Naam (Mandatory) *</label>
+        <input class="input" id="regName" type="text" placeholder="Apna shuddh naam likhein">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Mobile Number (10 Digits) *</label>
+        <input class="input" id="regMobile" type="tel" maxlength="10" placeholder="10-digit mobile number">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Target Exam</label>
+        <select class="input" id="regTarget">
+          <option value="SSC Steno Grade C & D">SSC Steno Grade C &amp; D</option>
+          <option value="High Court / Civil Court">High Court / Civil Court</option>
+          <option value="APS / UPSSSC Steno">APS / UPSSSC Steno</option>
+          <option value="BSF / CRPF / CISF ASI">BSF / CRPF / CISF ASI</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Create Password *</label>
+        <input class="input" id="regPass" type="password" placeholder="Minimum 4 characters">
+      </div>
+      <button class="btn btn-success" style="width:100%;padding:11px;" onclick="handleRegister()">✅ Account Banayein</button>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== MAIN APP SHELL ==================== -->
+<div id="appShell">
+  <!-- Topbar -->
+  <header class="topbar">
+    <div class="topbar-left">
+      <button class="btn btn-icon" style="background:rgba(255,255,255,0.9);color:#0f172a;" onclick="toggleSidebar()" title="Hide/Show Menu">☰</button>
+      <div class="brand-logo-text">STENO1137 • ♦️ ASHISH YADAV ♦️</div>
+    </div>
+    <div class="topbar-actions">
+      <button class="btn btn-sm" style="background:rgba(255,255,255,0.9);color:#0f172a;" onclick="toggleLang()" id="langToggleBtn">🌐 EN/HI</button>
+      <button class="btn btn-sm" style="background:rgba(255,255,255,0.9);color:#0f172a;" onclick="toggleBubbles()" id="bubbleToggleBtn">🫧 ON</button>
+      <button class="btn btn-sm" style="background:rgba(255,255,255,0.9);color:#0f172a;position:relative;" onclick="openModal('alertsModal')">
+        🔔 <span id="alertBadge" style="display:none;background:#dc2626;color:#fff;border-radius:999px;padding:1px 5px;font-size:10px;">0</span>
+      </button>
+      <button class="btn btn-sm" style="background:rgba(255,255,255,0.9);color:#0f172a;" onclick="openModal('themeModal')">🎨</button>
+      <button class="btn btn-sm btn-danger" onclick="handleLogout()">🚪</button>
+    </div>
+  </header>
+
+  <div class="layout-body">
+    <!-- Left Sidebar (Auto-hides in Exam/Typing) -->
+    <aside class="sidebar" id="mainSidebar">
+      <div style="display:flex;align-items:center;gap:10px;padding:8px 10px;background:var(--surface-2);border-radius:12px;margin-bottom:6px;cursor:pointer;" onclick="navigate('profile')">
+        <div id="sideAvatar" class="avatar">A</div>
+        <div style="min-width:0;flex:1;">
+          <div id="sideName" style="font-weight:800;font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Student</div>
+          <div id="sideRole" style="font-size:11px;color:var(--muted);">Streak: 0🔥</div>
+        </div>
+      </div>
+
+      <div class="nav-section-label">Main Portal</div>
+      <button class="nav-item active" data-view="dashboard" onclick="navigate('dashboard')">🏠 Dashboard &amp; Live Exams</button>
+      <button class="nav-item" data-view="batches" onclick="navigate('batches')">📂 Batches &amp; Folders</button>
+      <button class="nav-item" data-view="typing" onclick="navigate('typing')">⌨️ Unlimited Typing Studio</button>
+      <button class="nav-item" data-view="hardwords" onclick="navigate('hardwords')">🧠 My Hard Words Lab</button>
+      <button class="nav-item" data-view="leaderboard" onclick="navigate('leaderboard')">🏆 All-India Rank &amp; Toppers</button>
+
+      <div class="nav-section-label">Community &amp; Account</div>
+      <button class="nav-item" data-view="chat" onclick="navigate('chat')">💬 Secure Group Chat</button>
+      <button class="nav-item" data-view="doubts" onclick="navigate('doubts')">🙋 Doubt &amp; Demand Box</button>
+      <button class="nav-item" data-view="plans" onclick="navigate('plans')">💳 Unlock Batch / Coupon</button>
+      <button class="nav-item" data-view="profile" onclick="navigate('profile')">👤 My Profile &amp; Results</button>
+
+      <!-- 100% INVISIBLE TO NORMAL USERS -->
+      <div class="nav-section-label admin-only block-admin" style="color:#d97706;">👑 Admin Control</div>
+      <button class="nav-item admin-only flex-admin" data-view="admin" style="border:1.5px solid #eab308;" onclick="navigate('admin')">🛡️ Admin Command Center</button>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="main-content">
+
+      <!-- 1. DASHBOARD VIEW -->
+      <section class="section-view active" id="view-dashboard">
+        <div class="card" style="background:linear-gradient(135deg, var(--accent-soft), var(--surface));border-color:var(--accent);">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">
+            <div>
+              <h2 id="dashWelcome" style="font-size:20px;font-weight:900;">Namaste, Student! 🔥</h2>
+              <p style="font-size:13px;color:var(--muted);margin-top:3px;">Roz dictation likhein, hard words drill karein aur selection pakka karein.</p>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button class="btn btn-primary" onclick="navigate('batches')">📂 Open Batches</button>
+              <button class="btn btn-success" onclick="navigate('typing')">⌨️ Free Typing</button>
+              <button class="btn btn-warning" onclick="openModal('couponModal')">🎟️ Apply Coupon</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Active Pass Badges -->
+        <div class="grid-4" style="margin-bottom:16px;">
+          <div class="stat-card">
+            <span class="stat-lbl">Hindi Shorthand Batch</span>
+            <span class="stat-val" id="statHindiPass" style="font-size:15px;">🔒 Locked</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-lbl">English Shorthand Batch</span>
+            <span class="stat-val" id="statEnglishPass" style="font-size:15px;">🔒 Locked</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-lbl">Tests Completed / Streak</span>
+            <span class="stat-val" id="statTestsCount">0 | 1🔥</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-lbl">Saved Hard Words</span>
+            <span class="stat-val" id="statHardCount">0</span>
+          </div>
+        </div>
+
+        <!-- Scheduled Live Exam Countdown Banner -->
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">🎬 Live &amp; Upcoming Exam Mode Tests</div>
+            <button class="btn btn-sm btn-primary admin-only inline-flex-admin" onclick="navigate('admin');switchAdminTab('publish')">➕ Publish YouTube Exam</button>
+          </div>
+          <div id="dashLiveExamsList"></div>
+        </div>
+
+        <!-- Toppers of the Week -->
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">🌟 Star Performers — Toppers of the Week</div>
+            <button class="btn btn-sm" onclick="navigate('leaderboard')">Full Rank List →</button>
+          </div>
+          <div class="grid-3" id="dashToppersGrid"></div>
+        </div>
+      </section>
+
+      <!-- 2. BATCHES & FOLDERS VIEW -->
+      <section class="section-view" id="view-batches">
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">📂 Batches &amp; Shorthand Folders</div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button class="btn btn-sm btn-warning" onclick="openModal('couponModal')">🎟️ Apply Coupon</button>
+              <button class="btn btn-sm btn-primary admin-only inline-flex-admin" onclick="openFolderModal()">➕ New Folder (Admin)</button>
+            </div>
+          </div>
+
+          <div class="tab-bar">
+            <button class="tab-btn active" onclick="filterFolders('all', this)">All Batches</button>
+            <button class="tab-btn" onclick="filterFolders('demo', this)">🎁 Free Demo</button>
+            <button class="tab-btn" onclick="filterFolders('hindi_shorthand', this)">🇮🇳 Hindi Shorthand</button>
+            <button class="tab-btn" onclick="filterFolders('english_shorthand', this)">🇬🇧 English Shorthand</button>
+            <button class="tab-btn" onclick="filterFolders('typing_batch', this)">⌨️ Typing Batch</button>
+            <button class="tab-btn admin-only inline-flex-admin" style="border-color:#eab308;color:#b45309;" onclick="filterFolders('admin_draft', this)">🔒 Admin Private Drafts</button>
+          </div>
+
+          <div id="foldersGrid" class="grid-3"></div>
+        </div>
+
+        <!-- Opened Folder Content -->
+        <div class="card" id="folderContentCard" style="display:none;">
+          <div class="card-header">
+            <div>
+              <button class="btn btn-sm" onclick="closeFolderView()">← Back to Folders</button>
+              <span id="openFolderTitle" style="font-weight:900;font-size:17px;margin-left:10px;">Folder</span>
+              <span id="openFolderBadge" class="badge badge-free" style="margin-left:6px;"></span>
+            </div>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;">
+              <button class="btn btn-sm btn-primary admin-only inline-flex-admin" onclick="openQuickPublishForFolder()">➕ Add YouTube / Drive Test</button>
+              <button class="btn btn-sm btn-warning admin-only inline-flex-admin" onclick="editCurrentFolder()">✏️ Rename/Edit</button>
+              <button class="btn btn-sm btn-danger admin-only inline-flex-admin" onclick="deleteCurrentFolder()">🗑️ Delete Folder</button>
+            </div>
+          </div>
+          <div id="folderTestsList"></div>
+        </div>
+      </section>
+
+      <!-- 3. LIVE EXAM & DICTATION WORKSPACE (AUTO-HIDES SIDEBAR!) -->
+      <section class="section-view" id="view-exam">
+        <div class="sticky-exam-bar">
+          <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+            <button class="btn btn-sm" onclick="exitExamWorkspace()">← Exit</button>
+            <strong id="examHeaderTitle" style="font-size:14.5px;">Live Shorthand Exam</strong>
+            <span id="examPhaseBadge" class="badge badge-active">Phase 1: Dictation</span>
+            <span id="antiCheatBadge" class="badge badge-free">🛡️ Clean (0/3)</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+            <div class="timer-big" id="examTimerDisplay">05:00</div>
+            <button class="btn btn-sm" onclick="toggleFocusFullscreen()">⛶ Full</button>
+            <button class="btn btn-sm" id="examSoundBtn" onclick="toggleKeySound()">🔊 Key: ON</button>
+            <button class="btn btn-sm" id="examBackspaceBtn" onclick="toggleExamBackspace()">⌫ Backspace: ON</button>
+            <label style="font-size:11.5px;display:inline-flex;align-items:center;gap:4px;">👁️
+              <input type="range" min="0" max="45" value="0" style="width:65px;" oninput="setEyeCare(this.value)">
+            </label>
+          </div>
+        </div>
+
+        <!-- Phase 1: Dictation / Media Player -->
+        <div class="card" id="examPhase1Box">
+          <div class="card-header">
+            <div class="card-title">🎧 Phase 1: Dictation Player (YouTube / Google Drive / Smart TTS)</div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button class="btn btn-sm" id="hallNoiseBtn" onclick="toggleExamHallSound()">🏛️ Hall Sound: OFF</button>
+              <button class="btn btn-sm btn-warning" onclick="startReadingPhase()">Skip to Reading Phase →</button>
+              <button class="btn btn-sm btn-primary" onclick="startTranscriptionPhase()">Direct Start Typing ⌨️</button>
+            </div>
+          </div>
+          <div id="examMediaContainer"></div>
+          <div id="examTtsControls" style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:10px;padding:12px;background:var(--surface-2);border-radius:12px;">
+            <button class="btn btn-primary" onclick="playTtsDictation()">▶️ Play AI Voice Dictation</button>
+            <button class="btn btn-warning" onclick="pauseTtsDictation()">⏸️ Pause</button>
+            <button class="btn btn-danger" onclick="stopTtsDictation()">⏹️ Stop</button>
+            <label style="font-size:12.5px;font-weight:700;">Speed (WPM):
+              <select id="ttsWpmSelect" style="width:auto;padding:5px 8px;margin-left:4px;">
+                <option value="0.72">60 WPM</option>
+                <option value="0.92" selected>80 WPM</option>
+                <option value="1.12">100 WPM</option>
+                <option value="1.32">120 WPM</option>
+              </select>
+            </label>
+            <span id="ttsStatus" style="font-size:12.5px;color:var(--muted);font-weight:700;">Ready</span>
+          </div>
+          <div id="examDrivePdfExtra" style="margin-top:10px;"></div>
+        </div>
+
+        <!-- Phase 2: 10-Min Reading Time -->
+        <div class="card" id="examPhase2Box" style="display:none;text-align:center;padding:30px;">
+          <h2>📖 Phase 2: Shorthand Notebook Reading Time</h2>
+          <p style="color:var(--muted);margin:8px 0 18px;">Apni shorthand copy dhyan se padh lein. Time khatam hote hi Typing Workspace apne aap khul jayega.</p>
+          <button class="btn btn-primary" onclick="startTranscriptionPhase()">⌨️ Start Transcription Now</button>
+        </div>
+
+        <!-- Phase 3: Blank Full-Screen Transcription Workspace -->
+        <div class="card" id="examPhase3Box" style="display:none;">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
+            <div>
+              <span class="badge badge-hindi" id="examLangIndicator">Hindi</span>
+              <span style="font-size:13px;font-weight:700;margin-left:8px;">Words Typed: <b id="examWordCount">0</b></span>
+            </div>
+            <div style="display:flex;gap:8px;align-items:center;">
+              <label style="font-size:12px;">Keyboard:
+                <select id="examKeyLayout" style="width:auto;padding:4px 8px;">
+                  <option value="normal">System / Default</option>
+                  <option value="inscript">Hindi Mangal Inscript (Built-in)</option>
+                  <option value="kruti">Kruti Dev Mode</option>
+                </select>
+              </label>
+              <button class="btn btn-sm" onclick="changeExamFontSize(2)">A+</button>
+              <button class="btn btn-sm" onclick="changeExamFontSize(-2)">A-</button>
+              <button class="btn btn-success" onclick="submitExamTranscription(false)">✅ Final Submit &amp; Check Result</button>
+            </div>
+          </div>
+          <textarea id="examTextarea" class="exam-textarea" placeholder="Yahan apna transcription type karein... (Auto-hide menu active — 100% distraction-free focus mode)" spellcheck="false" autocomplete="off"></textarea>
+        </div>
+
+        <!-- Phase 4: Official Result Card & Error Diff -->
+        <div class="card" id="examResultBox" style="display:none;">
+          <div style="text-align:center;border-bottom:2px solid var(--accent);padding-bottom:12px;margin-bottom:14px;">
+            <span class="brand-badge">OFFICIAL RESULT CARD • STENO1137 • ♦️ ASHISH YADAV ♦️</span>
+            <h2 id="resTestTitle" style="margin-top:8px;">Test Result</h2>
+            <p id="resStudentMeta" style="font-size:13px;color:var(--muted);"></p>
+          </div>
+          <div class="grid-4" style="margin-bottom:14px;">
+            <div class="stat-card"><span class="stat-lbl">Accuracy %</span><span class="stat-val" id="resAccuracy">0%</span></div>
+            <div class="stat-card"><span class="stat-lbl">Net WPM</span><span class="stat-val" id="resWpm">0</span></div>
+            <div class="stat-card"><span class="stat-lbl">Total Mistakes (1.0 / 0.5)</span><span class="stat-val" id="resMistakes" style="color:var(--danger);">0</span></div>
+            <div class="stat-card"><span class="stat-lbl">Status / Grade</span><span class="stat-val" id="resGrade">PASS</span></div>
+          </div>
+          <div id="resBreakdown" style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;"></div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px;" class="no-print">
+            <button class="btn btn-primary" onclick="saveResultMistakesToHardWords()">🧠 Save All Mistakes to Hard Words Lab</button>
+            <button class="btn btn-success" onclick="window.print()">🖨️ Print / Save A4 PDF Result</button>
+            <button class="btn" onclick="navigate('batches')">📂 Back to Batches</button>
+          </div>
+          <div class="grid-2">
+            <div>
+              <h4 style="margin-bottom:6px;">📄 Color-Coded Comparison (Original vs Typed)</h4>
+              <div id="resDiffHtml" class="diff-box"></div>
+              <div style="font-size:11.5px;color:var(--muted);margin-top:6px;">
+                <span class="w-ok">Green = Sahi</span> | <span class="w-miss">Red = Missing/Wrong (1.0)</span> | <span class="w-extra">Orange = Extra (1.0)</span> | <span class="w-half">Blue = Matra/Punctuation Half (0.5)</span>
+              </div>
+            </div>
+            <div>
+              <h4 style="margin-bottom:6px;">📌 Original Passage &amp; Admin Remark</h4>
+              <div id="resOriginalBox" class="diff-box"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. UNLIMITED TYPING STUDIO (AUTO-HIDES SIDEBAR!) -->
+      <section class="section-view" id="view-typing">
+        <div class="sticky-exam-bar">
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+            <button class="btn btn-sm" onclick="leaveTypingStudio()">← Menu</button>
+            <strong>⌨️ Unlimited Typing Studio</strong>
+            <select id="tpLang" style="width:auto;padding:5px 8px;" onchange="initTypingPassage()">
+              <option value="hindi">Hindi (Mangal Inscript)</option>
+              <option value="hindi_kruti">Hindi (Kruti Dev)</option>
+              <option value="english">English Typing</option>
+            </select>
+            <select id="tpDiff" style="width:auto;padding:5px 8px;" onchange="initTypingPassage()">
+              <option value="easy">Easy</option>
+              <option value="medium" selected>Medium</option>
+              <option value="hard">Hard / Court</option>
+            </select>
+            <select id="tpDuration" style="width:auto;padding:5px 8px;" onchange="resetTypingTest()">
+              <option value="300">5 Min</option>
+              <option value="600">10 Min</option>
+              <option value="900">15 Min</option>
+              <option value="0">Unlimited ∞</option>
+            </select>
+          </div>
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+            <div class="timer-big" id="tpTimer">05:00</div>
+            <span class="badge badge-active" id="tpLiveWpm">0 WPM</span>
+            <span class="badge badge-free" id="tpLiveAcc">100%</span>
+            <button class="btn btn-sm" id="tpBsBtn" onclick="toggleTpBackspace()">⌫ ON</button>
+            <button class="btn btn-sm" onclick="toggleKeySound()">🔊 Key</button>
+            <button class="btn btn-sm btn-warning" onclick="resetTypingTest()">🔄 Reset</button>
+          </div>
+        </div>
+        <div class="card">
+          <div id="tpPassageBox" class="typing-passage"></div>
+          <textarea id="tpInput" class="exam-textarea" style="min-height:220px;" placeholder="Type karna shuru karte hi timer apne aap chal padega... (Passage kabhi khatam nahi hoga — Unlimited Auto-Extend!)" spellcheck="false"></textarea>
+        </div>
+      </section>
+
+      <!-- 5. HARD WORDS VAULT & PRACTICE LAB -->
+      <section class="section-view" id="view-hardwords">
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">🧠 My Personal Hard Words Vault &amp; Practice Lab</div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button class="btn btn-sm btn-primary" onclick="startHardWordsDrill(5)">⌨️ 5x Repeat Drill</button>
+              <button class="btn btn-sm btn-warning" onclick="startHardWordsDrill(10)">🔥 10x Drill</button>
+              <button class="btn btn-sm btn-success" onclick="playHardWordsAudio()">🔊 Audio Dictation</button>
+              <button class="btn btn-sm" onclick="window.print()">🖨️ Print Revision Sheet</button>
+            </div>
+          </div>
+
+          <div class="grid-3 no-print" style="margin-bottom:14px;">
+            <input class="input" id="hwWordInput" placeholder="Naya kathin shabd (e.g. संवैधानिकता / Notwithstanding)">
+            <input class="input" id="hwNoteInput" placeholder="Outline hint / shuddh vartani note (optional)">
+            <div style="display:flex;gap:8px;">
+              <select class="input" id="hwLangInput" style="width:110px;">
+                <option value="Hindi">Hindi</option>
+                <option value="English">English</option>
+              </select>
+              <button class="btn btn-primary" onclick="addHardWordManual()" style="white-space:nowrap;">➕ Add</button>
+            </div>
+          </div>
+
+          <!-- Active Repeat Drill Area -->
+          <div id="hwDrillBox" style="display:none;background:var(--accent-soft);border:2px solid var(--accent);border-radius:14px;padding:14px;margin-bottom:14px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+              <strong id="hwDrillTarget" style="font-size:20px;color:var(--accent);">Word</strong>
+              <div>
+                <span class="badge badge-active" id="hwDrillProgress">0 / 5</span>
+                <button class="btn btn-sm btn-danger" onclick="document.getElementById('hwDrillBox').style.display='none'">Close</button>
+              </div>
+            </div>
+            <input class="input" id="hwDrillInput" style="font-size:18px;" placeholder="Upar wala shabd baar-baar type karein aur Space/Enter dabayein...">
+          </div>
+
+          <div class="tab-bar no-print">
+            <button class="tab-btn active" onclick="renderHardWords('pending', this)">⏳ Pending Practice</button>
+            <button class="tab-btn" onclick="renderHardWords('mastered', this)">✅ Mastered</button>
+            <button class="tab-btn" onclick="renderHardWords('all', this)">📋 All Words</button>
+          </div>
+
+          <div id="hardWordsList" class="grid-3"></div>
+        </div>
+      </section>
+
+      <!-- 6. ALL-INDIA LEADERBOARD & TOPPERS -->
+      <section class="section-view" id="view-leaderboard">
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">🏆 All-India Live Mock Rank List &amp; Toppers</div>
+            <span class="badge badge-active">Auto-Ranked by Accuracy &amp; Net WPM</span>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Rank</th><th>Student</th><th>Test Name</th><th>WPM</th><th>Accuracy</th><th>Mistakes</th></tr></thead>
+              <tbody id="leaderboardTbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- 7. SECURE GROUP CHAT (6-LAYER ANTI-KAND SHIELD) -->
+      <section class="section-view" id="view-chat">
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">💬 STENO1137 Secure Community Chat 🛡️</div>
+            <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+              <span class="badge badge-free">Anti-Abuse + No-Link + 5s Slow Mode</span>
+              <button class="btn btn-sm btn-warning admin-only inline-flex-admin" id="chatLockToggleBtn" onclick="toggleChatAdminOnly()">🔓 Only-Admin: OFF</button>
+            </div>
+          </div>
+          <div id="chatLockedNotice" style="display:none;background:rgba(220,38,38,0.14);color:#dc2626;padding:8px 12px;border-radius:10px;font-weight:700;font-size:13px;margin-bottom:10px;">
+            🔇 Group Chat abhi sirf Admin Announcements ke liye locked hai.
+          </div>
+          <div class="chat-messages" id="chatMessagesBox"></div>
+          <div style="display:flex;gap:8px;">
+            <input class="input" id="chatInput" maxlength="300" placeholder="Clean message likhein... (No links, no abusive words, 5s cooldown)" onkeydown="if(event.key==='Enter')sendChatMessage()">
+            <button class="btn btn-primary" id="chatSendBtn" onclick="sendChatMessage()">Send 🚀</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 8. DOUBT & DICTATION DEMAND BOX -->
+      <section class="section-view" id="view-doubts">
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-title" style="margin-bottom:12px;">🙋 Ask Doubt / Request Next Dictation</div>
+            <div class="form-group">
+              <label class="form-label">Type</label>
+              <select class="input" id="doubtType">
+                <option value="Doubt">❓ Shorthand / Vartani Doubt</option>
+                <option value="Demand">🎙️ New Dictation Demand (Topic + WPM)</option>
+                <option value="Feedback">💡 App Feedback</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Message / Topic Details</label>
+              <textarea class="input" id="doubtText" rows="3" placeholder="Jaise: Sir Ramdhari Khand 2 90 WPM upload kar dijiye, ya kisi shabd ki shuddh vartani puchhein..."></textarea>
+            </div>
+            <button class="btn btn-primary" onclick="submitDoubt()">📩 Send to Ashish Sir</button>
+          </div>
+
+          <div class="card">
+            <div class="card-title" style="margin-bottom:12px;">📬 My Doubts &amp; Sir's Replies</div>
+            <div id="myDoubtsList"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 9. PLANS, COUPON & UPI UTR PAYMENT -->
+      <section class="section-view" id="view-plans">
+        <div class="card" style="border:2px solid var(--accent);">
+          <div class="card-header">
+            <div class="card-title">🎟️ Have a Coupon or One-Time Pass Code?</div>
+            <button class="btn btn-warning" onclick="openModal('couponModal')">🎉 Apply Coupon / Code</button>
+          </div>
+          <p style="font-size:13px;color:var(--muted);">One-Time Pass Code ya Free Bonus Coupon dalte hi aapka selected batch <b>turant auto-unlock</b> ho jayega! Discount coupon se UPI fee seedha kam hogi.</p>
+          <div id="activeDiscountBanner" style="display:none;margin-top:10px;padding:10px;background:rgba(22,163,74,0.14);color:#15803d;border-radius:10px;font-weight:800;"></div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-title" style="margin-bottom:12px;">💳 Step 1: Select Batch &amp; Pay via UPI</div>
+            <div class="form-group">
+              <label class="form-label">Kaunsa Batch Unlock Karna Hai?</label>
+              <select class="input" id="payBatchSelect" onchange="updatePlanPriceDisplay()">
+                <option value="hindi_shorthand">🇮🇳 Hindi Shorthand Batch Only</option>
+                <option value="english_shorthand">🇬🇧 English Shorthand Batch Only</option>
+                <option value="typing_batch">⌨️ Typing Mastery Batch Only</option>
+                <option value="combo_all">🔥 ALL-ACCESS COMBO (Hindi + English + Typing)</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Duration Plan</label>
+              <select class="input" id="payDurationSelect" onchange="updatePlanPriceDisplay()">
+                <option value="7">7 Days Trial Pass</option>
+                <option value="30" selected>30 Days Monthly Pass</option>
+                <option value="90">90 Days Quarterly Pass</option>
+                <option value="3650">Lifetime VIP Pass</option>
+              </select>
+            </div>
+            <div style="background:var(--surface-2);padding:14px;border-radius:12px;border:1.5px dashed var(--accent);margin-bottom:12px;">
+              <div style="font-size:12.5px;color:var(--muted);">Payable Amount:</div>
+              <div id="payAmountDisplay" style="font-size:28px;font-weight:900;color:var(--accent);">₹149</div>
+              <div style="margin-top:8px;font-size:13.5px;font-weight:800;">UPI ID: <span style="color:var(--success);">8318251137@sbi</span>
+                <button class="btn btn-sm" style="margin-left:8px;" onclick="copyText('8318251137@sbi')">📋 Copy UPI</button>
+              </div>
+              <div style="font-size:12px;color:var(--muted);margin-top:4px;">PhonePe / Google Pay / Paytm kisi se bhi pay karein.</div>
+            </div>
+            <button class="btn btn-success" style="width:100%;" onclick="activateFree5MinDemo()">⏱️ Try 5-Min Free Batch Demo First</button>
+          </div>
+
+          <div class="card">
+            <div class="card-title" style="margin-bottom:12px;">✅ Step 2: Submit 12-Digit UTR for Approval</div>
+            <div class="form-group">
+              <label class="form-label">12-Digit UPI UTR / Reference Number *</label>
+              <input class="input" id="payUtrInput" maxlength="16" placeholder="e.g. 434719283746">
+            </div>
+            <button class="btn btn-primary" style="width:100%;padding:11px;" onclick="submitUpiPayment()">🚀 Submit Payment for Approval</button>
+            <button class="btn" style="width:100%;margin-top:8px;" onclick="sendWhatsappPaymentReceipt()">📱 1-Tap WhatsApp Receipt to Ashish Sir</button>
+            <div id="myPaymentHistory" style="margin-top:14px;"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 10. RICH USER PROFILE -->
+      <section class="section-view" id="view-profile">
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-title" style="margin-bottom:14px;">👤 My Profile &amp; Custom DP</div>
+            <div style="display:flex;align-items:center;gap:16px;margin-bottom:16px;">
+              <div id="profileAvatarWrap" class="avatar avatar-lg">A</div>
+              <div>
+                <h3 id="profileNameHead">Student</h3>
+                <div id="profileMobileHead" style="font-size:13px;color:var(--muted);"></div>
+                <div id="profileBadgeHead" style="margin-top:6px;"></div>
+                <label class="btn btn-sm btn-primary" style="margin-top:8px;cursor:pointer;">
+                  📸 Upload New DP
+                  <input type="file" accept="image/*" style="display:none;" onchange="handleDpUpload(event)">
+                </label>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Full Name</label>
+              <input class="input" id="profNameInput">
+            </div>
+            <div class="grid-2">
+              <div class="form-group">
+                <label class="form-label">Target Exam</label>
+                <input class="input" id="profTargetInput" placeholder="SSC Steno / High Court">
+              </div>
+              <div class="form-group">
+                <label class="form-label">Target Speed (WPM)</label>
+                <input class="input" id="profSpeedGoal" type="number" value="100">
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label">New Password (leave blank to keep current)</label>
+              <input class="input" id="profNewPass" type="password" placeholder="Change password">
+            </div>
+            <button class="btn btn-primary" onclick="saveUserProfile()">💾 Save Profile Changes</button>
+          </div>
+
+          <div class="card">
+            <div class="card-title" style="margin-bottom:12px;">🎫 Active Passes, Devices &amp; Bookmarks</div>
+            <div id="profPassesBox" style="margin-bottom:14px;"></div>
+            <div id="profDevicesBox" style="margin-bottom:14px;"></div>
+            <h4 style="margin-bottom:8px;">⭐ Bookmarked Dictations</h4>
+            <div id="profBookmarksBox"></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title" style="margin-bottom:12px;">📊 My Recent Test History</div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Date</th><th>Test</th><th>WPM</th><th>Accuracy</th><th>Mistakes</th><th>Admin Remark</th></tr></thead>
+              <tbody id="profHistoryTbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- 11. ADMIN COMMAND CENTER (100% INVISIBLE TO NORMAL USERS!) -->
+      <section class="section-view admin-only block-admin" id="view-admin">
+        <div class="card" style="border:2px solid #eab308;background:linear-gradient(135deg, rgba(234,179,8,0.12), var(--surface));">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+            <div>
+              <h2 style="font-weight:900;">👑 Admin Command Center — ♦️ ASHISH YADAV ♦️</h2>
+              <p style="font-size:12.5px;color:var(--muted);">Full Control: Folders • YouTube/Drive Exam Mode • 3-Device Reset • Hindi/English Batch Access • Coupons • Security</p>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <span class="badge badge-admin" id="fbSyncBadge">💾 Local + Cloud Ready</span>
+              <button class="btn btn-sm btn-success" onclick="exportUsersCsv()">📥 Export All Users CSV</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="tab-bar">
+          <button class="tab-btn active" id="atab-overview" onclick="switchAdminTab('overview')">📊 Overview &amp; Broadcast</button>
+          <button class="tab-btn" id="atab-publish" onclick="switchAdminTab('publish')">🎬 YouTube / Drive Exam Publisher</button>
+          <button class="tab-btn" id="atab-users" onclick="switchAdminTab('users')">👥 Users &amp; 3-Device Control</button>
+          <button class="tab-btn" id="atab-payments" onclick="switchAdminTab('payments')">💳 UPI UTR &amp; Coupons</button>
+          <button class="tab-btn" id="atab-security" onclick="switchAdminTab('security')">🛡️ Doubts, Anti-Cheat &amp; Config</button>
+        </div>
+
+        <!-- Admin Tab 1: Overview & Broadcast -->
+        <div class="admin-panel-tab" id="adminTab-overview">
+          <div class="grid-4" style="margin-bottom:14px;">
+            <div class="stat-card"><span class="stat-lbl">Total Registered Users</span><span class="stat-val" id="admTotalUsers">0</span></div>
+            <div class="stat-card"><span class="stat-lbl">Active Online (10m)</span><span class="stat-val" id="admOnlineUsers" style="color:var(--success);">1</span></div>
+            <div class="stat-card"><span class="stat-lbl">Pending UPI Payments</span><span class="stat-val" id="admPendingPays" style="color:var(--warning);">0</span></div>
+            <div class="stat-card"><span class="stat-lbl">Pending Doubts</span><span class="stat-val" id="admPendingDoubts" style="color:var(--danger);">0</span></div>
+          </div>
+
+          <div class="grid-2">
+            <div class="card">
+              <div class="card-title" style="margin-bottom:10px;">📢 Send Live Broadcast Notice to All Users</div>
+              <textarea class="input" id="admBroadcastInput" rows="2" placeholder="e.g. Aaj raat 8 baje 100 WPM All-India Live Mock Test hai!"></textarea>
+              <div style="display:flex;gap:8px;margin-top:10px;">
+                <button class="btn btn-primary" onclick="sendBroadcastNotice()">🚀 Broadcast Now</button>
+                <button class="btn btn-danger" onclick="clearBroadcastNotice()">🗑️ Clear Notice</button>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-title" style="margin-bottom:10px;">⏳ Passes Expiring in Next 3 Days</div>
+              <div id="admExpiringList"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Admin Tab 2: Quick YouTube / Google Drive Exam Publisher & Folder Manager -->
+        <div class="admin-panel-tab" id="adminTab-publish" style="display:none;">
+          <div class="grid-2">
+            <div class="card">
+              <div class="card-title" style="margin-bottom:12px;">🎬 Quick Exam Publisher (YouTube + Text -> Exam Mode)</div>
+              <div class="form-group">
+                <label class="form-label">Select Folder *</label>
+                <select class="input" id="pubFolderSelect"></select>
+              </div>
+              <div class="grid-2">
+                <div class="form-group">
+                  <label class="form-label">Test Title *</label>
+                  <input class="input" id="pubTitle" placeholder="e.g. SSC Hindi Test #01 (80 WPM)">
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Language &amp; WPM</label>
+                  <div style="display:flex;gap:6px;">
+                    <select class="input" id="pubLang"><option value="Hindi">Hindi</option><option value="English">English</option></select>
+                    <input class="input" id="pubWpm" type="number" value="80" style="width:90px;">
+                  </div>
+                </div>
+              </div>
+              <div class="form-group">
+                <label class="form-label">YouTube Video Link OR Google Drive Audio/Video Link</label>
+                <input class="input" id="pubMediaUrl" placeholder="https://youtu.be/... OR https://drive.google.com/file/d/.../view">
+              </div>
+              <div class="form-group">
+                <label class="form-label">Google Drive Outline / PDF Link (Optional)</label>
+                <input class="input" id="pubDrivePdf" placeholder="https://drive.google.com/file/d/.../view">
+              </div>
+              <div class="grid-3">
+                <div class="form-group">
+                  <label class="form-label">Dictation (Min)</label>
+                  <input class="input" id="pubDictMin" type="number" value="5">
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Typing (Min)</label>
+                  <input class="input" id="pubTypeMin" type="number" value="35">
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Countdown Schedule</label>
+                  <input class="input" id="pubSchedule" type="datetime-local">
+                </div>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Original Text Passage * (Paste karein ya .txt file upload karein)</label>
+                <input type="file" accept=".txt" style="margin-bottom:6px;font-size:12px;" onchange="loadTxtIntoPublisher(event)">
+                <textarea class="input" id="pubPassage" rows="5" placeholder="Yahan original shuddh Hindi/English passage paste karein..."></textarea>
+              </div>
+              <div style="display:flex;gap:14px;flex-wrap:wrap;margin-bottom:12px;font-size:12.5px;font-weight:700;">
+                <label><input type="checkbox" id="pubLockPassage" checked> 🔒 Lock Original Text till Submit</label>
+                <label><input type="checkbox" id="pubIsLiveMock"> 🏆 All-India Live Mock Test</label>
+              </div>
+              <button class="btn btn-primary" style="width:100%;padding:11px;" onclick="publishNewExamTest()">🚀 Publish Direct to Exam Mode</button>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <div class="card-title">📁 Admin Folder Manager (Full Control)</div>
+                <button class="btn btn-sm btn-primary" onclick="openFolderModal()">➕ Add Folder</button>
+              </div>
+              <div id="admFoldersManagerList"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Admin Tab 3: Users, 3-Device Reset & Language-Wise Batch Access -->
+        <div class="admin-panel-tab" id="adminTab-users" style="display:none;">
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title">👥 All Registered Users — Batch Access &amp; 3-Device Control</div>
+              <input class="input" id="admUserSearch" style="width:240px;" placeholder="🔍 Search name or mobile..." oninput="renderAdminUsers()">
+            </div>
+            <div id="admUsersList"></div>
+          </div>
+        </div>
+
+        <!-- Admin Tab 4: UPI Payments & Coupons -->
+        <div class="admin-panel-tab" id="adminTab-payments" style="display:none;">
+          <div class="grid-2">
+            <div class="card">
+              <div class="card-title" style="margin-bottom:12px;">💳 Pending UPI UTR Approval Queue</div>
+              <div id="admPaymentsList"></div>
+            </div>
+
+            <div class="card">
+              <div class="card-title" style="margin-bottom:12px;">🎟️ Coupon &amp; One-Time Code Generator</div>
+              <div class="grid-2">
+                <div class="form-group">
+                  <label class="form-label">Coupon Code (UPPERCASE)</label>
+                  <input class="input" id="cpCode" placeholder="e.g. ASHISHFREE or STENO50">
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Coupon Type</label>
+                  <select class="input" id="cpType">
+                    <option value="free_days">🎁 Free Bonus Days (Auto-Unlock)</option>
+                    <option value="discount_pct">💸 Fee Discount (%)</option>
+                    <option value="discount_flat">💰 Flat Discount (₹)</option>
+                  </select>
+                </div>
+              </div>
+              <div class="grid-3">
+                <div class="form-group">
+                  <label class="form-label">Value (Days / % / ₹)</label>
+                  <input class="input" id="cpValue" type="number" value="7">
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Batch Scope</label>
+                  <select class="input" id="cpBatch">
+                    <option value="hindi_shorthand">Hindi Shorthand</option>
+                    <option value="english_shorthand">English Shorthand</option>
+                    <option value="typing_batch">Typing Batch</option>
+                    <option value="combo_all">All-Access Combo</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Max Uses</label>
+                  <input class="input" id="cpMaxUses" type="number" value="50">
+                </div>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Expiry Date (Optional)</label>
+                <input class="input" id="cpExpiry" type="date">
+              </div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px;">
+                <button class="btn btn-primary" onclick="createCoupon()">✨ Create Coupon</button>
+                <button class="btn btn-success" onclick="generateOneTimeCode()">⚡ 1-Click Unique Pass Code</button>
+              </div>
+              <div id="admCouponsList"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Admin Tab 5: Doubts, Anti-Cheat, Toppers & Master Password / Firebase Config -->
+        <div class="admin-panel-tab" id="adminTab-security" style="display:none;">
+          <div class="grid-2">
+            <div class="card">
+              <div class="card-title" style="margin-bottom:10px;">🙋 Student Doubts &amp; Dictation Demands</div>
+              <div id="admDoubtsList"></div>
+            </div>
+            <div class="card">
+              <div class="card-title" style="margin-bottom:10px;">🚨 Exam Anti-Cheat Warning Logs</div>
+              <div id="admAntiCheatList"></div>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="card">
+              <div class="card-title" style="margin-bottom:10px;">🔐 Change Master Admin Password</div>
+              <p style="font-size:12px;color:var(--muted);margin-bottom:10px;">Password SHA-256 encrypted save hota hai — public GitHub code mein kabhi leak nahi hota!</p>
+              <input class="input" id="admNewMasterPass" type="password" placeholder="Enter new master admin password" style="margin-bottom:8px;">
+              <button class="btn btn-danger" onclick="changeAdminMasterPassword()">🔑 Update Master Password</button>
+            </div>
+
+            <div class="card">
+              <div class="card-title" style="margin-bottom:10px;">☁️ Firebase Live Cloud Config (steno1137-backend)</div>
+              <p style="font-size:12px;color:var(--muted);margin-bottom:8px;">Firebase Console -> Project Settings -> Web App config JSON paste karein real-time multi-user sync ke liye:</p>
+              <textarea class="input" id="admFirebaseConfigInput" rows="4" placeholder='{"apiKey":"...","authDomain":"steno1137-backend.firebaseapp.com","projectId":"steno1137-backend","appId":"..."}'></textarea>
+              <button class="btn btn-primary" style="margin-top:8px;" onclick="saveFirebaseConfig()">☁️ Save &amp; Connect Firebase</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+</div>
+
+<!-- Floating Unhide Sidebar Button -->
+<button id="floatingMenuBtn" onclick="toggleSidebar()" title="Show/Hide Menu">☰</button>
+
+<!-- ==================== MODALS ==================== -->
+
+<!-- First-Time Admin Secure Password Setup Modal -->
+<div class="modal-backdrop" id="adminSetupModal">
+  <div class="modal-box">
+    <h3 style="margin-bottom:6px;">🔐 First-Time Secure Admin Setup</h3>
+    <p style="font-size:13px;color:var(--muted);margin-bottom:14px;">Public GitHub security ke liye aapka Master Admin Password code mein hardcode nahi kiya gaya hai. Abhi apna Master Password set karein (ye encrypted save ho jayega):</p>
+    <div class="form-group">
+      <label class="form-label">Set Master Admin Password *</label>
+      <input class="input" id="setupAdmPass1" type="password" placeholder="Apna Master Password dalein">
+    </div>
+    <div class="form-group">
+      <label class="form-label">Confirm Master Password *</label>
+      <input class="input" id="setupAdmPass2" type="password" placeholder="Dobara dalein">
+    </div>
+    <div style="display:flex;gap:8px;justify-content:flex-end;">
+      <button class="btn" onclick="closeModal('adminSetupModal')">Cancel</button>
+      <button class="btn btn-primary" onclick="completeAdminSetup()">🛡️ Lock &amp; Enter Admin</button>
+    </div>
+  </div>
+</div>
+
+<!-- Coupon Modal -->
+<div class="modal-backdrop" id="couponModal">
+  <div class="modal-box">
+    <h3 style="margin-bottom:6px;">🎉 Apply Coupon / One-Time Pass Code</h3>
+    <p style="font-size:13px;color:var(--muted);margin-bottom:12px;">Coupon ya Pass Code dalein aur turant Bonus Days ya Discount payein!</p>
+    <input class="input" id="couponApplyInput" style="text-transform:uppercase;font-weight:800;font-size:16px;text-align:center;" placeholder="ENTER CODE HERE">
+    <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:14px;">
+      <button class="btn" onclick="closeModal('couponModal')">Close</button>
+      <button class="btn btn-primary" onclick="redeemCoupon()">🚀 Apply &amp; Unlock!</button>
+    </div>
+  </div>
+</div>
+
+<!-- Locked Batch Modal -->
+<div class="modal-backdrop" id="lockedBatchModal">
+  <div class="modal-box" style="text-align:center;">
+    <div style="font-size:42px;margin-bottom:8px;">🔒</div>
+    <h3 id="lockedModalTitle">Batch Locked!</h3>
+    <p id="lockedModalMsg" style="font-size:13.5px;color:var(--muted);margin:8px 0 16px;">Ye batch abhi locked hai. Unlock karne ke liye Coupon dalein, 5-Min Demo try karein, ya UPI se pass lein.</p>
+    <div style="display:flex;flex-direction:column;gap:8px;">
+      <button class="btn btn-warning" onclick="closeModal('lockedBatchModal');openModal('couponModal')">🎟️ Apply Coupon / Pass Code</button>
+      <button class="btn btn-success" onclick="activateFree5MinDemo();closeModal('lockedBatchModal')">⏱️ Start 5-Min Free Demo</button>
+      <button class="btn btn-primary" onclick="closeModal('lockedBatchModal');navigate('plans')">💳 Unlock via UPI (8318251137@sbi)</button>
+      <button class="btn" onclick="closeModal('lockedBatchModal')">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<!-- Folder Create/Edit Modal (Admin Only) -->
+<div class="modal-backdrop" id="folderModal">
+  <div class="modal-box">
+    <h3 id="folderModalHeading" style="margin-bottom:12px;">📁 Create New Folder</h3>
+    <input type="hidden" id="editFolderId">
+    <div class="form-group">
+      <label class="form-label">Folder Name *</label>
+      <input class="input" id="fldName" placeholder="e.g. SSC Steno Hindi 100 WPM">
+    </div>
+    <div class="form-group">
+      <label class="form-label">Description</label>
+      <input class="input" id="fldDesc" placeholder="Short description">
+    </div>
+    <div class="form-group">
+      <label class="form-label">Batch Category (Language Lock)</label>
+      <select class="input" id="fldCategory">
+        <option value="hindi_shorthand">🇮🇳 Hindi Shorthand (Locked)</option>
+        <option value="english_shorthand">🇬🇧 English Shorthand (Locked)</option>
+        <option value="typing_batch">⌨️ Typing Batch (Locked)</option>
+        <option value="demo">🎁 Free Demo (Unlocked for All)</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label style="font-size:13px;font-weight:700;"><input type="checkbox" id="fldAdminOnly"> 🕵️‍♂️ Private Admin-Only Draft Folder (Users ko bilkul nahi dikhega)</label>
+    </div>
+    <div style="display:flex;gap:8px;justify-content:flex-end;">
+      <button class="btn" onclick="closeModal('folderModal')">Cancel</button>
+      <button class="btn btn-primary" onclick="saveFolderModal()">💾 Save Folder</button>
+    </div>
+  </div>
+</div>
+
+<!-- Theme & Eye-Care Modal -->
+<div class="modal-backdrop" id="themeModal">
+  <div class="modal-box">
+    <h3 style="margin-bottom:12px;">🎨 Themes, Signature Colours &amp; Eye-Care</h3>
+    <div class="form-label">4 Base Themes</div>
+    <div class="grid-2" style="margin-bottom:14px;">
+      <button class="btn" onclick="setTheme('tricolor')">🇮🇳 Tricolour</button>
+      <button class="btn" onclick="setTheme('navy')">🌌 Blueprint Navy</button>
+      <button class="btn" onclick="setTheme('emerald')">🌿 Emerald</button>
+      <button class="btn" onclick="setTheme('dark')">🌙 Dark Mode</button>
+    </div>
+    <div class="form-label">Ashish Signature Accents</div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px;">
+      <button class="btn" style="background:#b57edc;color:#fff;" onclick="setAccent('lavender')">💜 Lavender</button>
+      <button class="btn" style="background:#8cb814;color:#fff;" onclick="setAccent('chartreuse')">💚 Chartreuse</button>
+      <button class="btn" style="background:#ff6347;color:#fff;" onclick="setAccent('tomato')">🍅 Tomato Red</button>
+    </div>
+    <div class="form-group">
+      <label class="form-label">👁️ Eye-Care Warm Filter Intensity</label>
+      <input type="range" min="0" max="45" value="0" style="width:100%;" oninput="setEyeCare(this.value)">
+    </div>
+    <button class="btn btn-primary" style="width:100%;" onclick="closeModal('themeModal')">Done</button>
+  </div>
+</div>
+
+<!-- Personal Alerts Modal -->
+<div class="modal-backdrop" id="alertsModal">
+  <div class="modal-box">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+      <h3>🔔 Personal Alerts &amp; Notices</h3>
+      <button class="btn btn-sm" onclick="markAlertsRead()">Mark Read</button>
+    </div>
+    <div id="alertsListBox"></div>
+    <button class="btn btn-primary" style="width:100%;margin-top:12px;" onclick="closeModal('alertsModal')">Close</button>
+  </div>
+</div>
+
+<script>
+
+/* =====================================================================
+   STENO1137 V7 — ♦️ ASHISH YADAV ♦️
+   Complete Engine: Auth + 3-Device Lock + Language Batch Lock +
+   YouTube/Drive Exam Mode + Hard Words Lab + 6-Layer Anti-Kand Chat +
+   Confetti Coupons + UPI UTR Queue + 100% Invisible Admin Panel
+   ===================================================================== */
+
+const ADMIN_MOBILE = '8318251137';
+const STORE_KEY = 'steno1137_v7_db';
+const FB_CFG_KEY = 'steno1137_v7_fb_cfg';
+const DEVICE_KEY = 'steno1137_v7_device_id';
+const SESSION_KEY = 'steno1137_v7_session';
+
+// Ensure unique persistent Device ID per browser
+function getDeviceId() {
+  let id = localStorage.getItem(DEVICE_KEY);
+  if (!id) {
+    id = 'DEV-' + Math.random().toString(36).slice(2, 10).toUpperCase() + '-' + Date.now().toString(36).toUpperCase();
+    localStorage.setItem(DEVICE_KEY, id);
+  }
+  return id;
+}
+function getDeviceLabel() {
+  const ua = navigator.userAgent;
+  if (/Android/i.test(ua)) return 'Android Phone';
+  if (/iPhone|iPad/i.test(ua)) return 'iPhone/iPad';
+  if (/Windows/i.test(ua)) return 'Windows PC';
+  if (/Mac/i.test(ua)) return 'Mac';
+  return 'Web Browser';
+}
+
+// Pure-JS + WebCrypto SHA-256 helper (works on both HTTPS & file://)
+async function sha256Hex(str) {
+  if (window.crypto && window.crypto.subtle) {
+    const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(str));
+    return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
+  }
+  // Fallback deterministic hash if crypto.subtle unavailable
+  let h1 = 0xdeadbeef, h2 = 0x41c6ce57;
+  for (let i = 0; i < str.length; i++) {
+    const ch = str.charCodeAt(i);
+    h1 = Math.imul(h1 ^ ch, 2654435761);
+    h2 = Math.imul(h2 ^ ch, 1597334677);
+  }
+  h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507) ^ Math.imul(h2 ^ (h2 >>> 13), 3266489909);
+  h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507) ^ Math.imul(h1 ^ (h1 >>> 13), 3266489909);
+  return (4294967296 * (2097151 & h2) + (h1 >>> 0)).toString(16);
+}
+
+// Default Clean State — ALL paid folders empty, ONLY Demo has sample tests!
+function getDefaultDB() {
+  return {
+    adminConfig: {
+      passwordHash: '', // Set securely on first Admin login — NEVER hardcoded on public GitHub!
+      chatAdminOnly: false,
+      broadcast: '',
+      toppers: [
+        { name: 'Ashish Yadav (Founder)', wpm: 110, acc: 99.4, badge: '🏆 Steno Master' }
+      ]
+    },
+    users: {},
+    folders: [
+      { id: 'fld_demo', name: '🎁 Free Demo Batch', desc: 'Hindi & English 3-Phase Exam Simulation Demo', category: 'demo', adminOnly: false },
+      { id: 'fld_hi_ssc', name: '🇮🇳 SSC Steno Hindi (80/100 WPM)', desc: 'SSC Grade C & D Hindi Shorthand Batch', category: 'hindi_shorthand', adminOnly: false },
+      { id: 'fld_hi_court', name: '⚖️ High Court / Civil Court Hindi', desc: 'Court Matter & Legal Hindi Dictations', category: 'hindi_shorthand', adminOnly: false },
+      { id: 'fld_hi_ramdhari', name: '📘 Ramdhari Gupta Khand 1 & 2', desc: 'Shuddh Hindi Vartani & Standard Practice', category: 'hindi_shorthand', adminOnly: false },
+      { id: 'fld_en_ssc', name: '🇬🇧 SSC Steno English (80/100 WPM)', desc: 'English Shorthand SSC Special Batch', category: 'english_shorthand', adminOnly: false },
+      { id: 'fld_en_kc', name: '📗 Kailash Chandra & Progressive', desc: 'English Shorthand Magazines & Legal', category: 'english_shorthand', adminOnly: false },
+      { id: 'fld_typing', name: '⌨️ Hindi & English Typing Tests', desc: 'Mangal Inscript, Kruti Dev & English Speed Tests', category: 'typing_batch', adminOnly: false },
+      { id: 'fld_admin_draft', name: '🕵️‍♂️ Admin Private Drafts', desc: 'Sirf Admin ko dikhega — Draft & Upcoming Matter', category: 'hindi_shorthand', adminOnly: true }
+    ],
+    tests: [
+      {
+        id: 'tst_demo_hi',
+        folderId: 'fld_demo',
+        title: 'Demo Hindi Shorthand Test (80 WPM)',
+        lang: 'Hindi',
+        wpm: 80,
+        dictMin: 3,
+        typeMin: 20,
+        mediaUrl: '',
+        drivePdf: '',
+        scheduleTs: 0,
+        lockPassage: true,
+        isLiveMock: false,
+        passage: 'सभापति महोदय, आज हम देश के विकास और युवाओं के रोजगार जैसे महत्वपूर्ण विषय पर चर्चा करने के लिए एकत्र हुए हैं। शिक्षा और कौशल विकास किसी भी राष्ट्र की प्रगति की सबसे मजबूत नींव होते हैं। यदि हमारे विद्यार्थी नियमित अभ्यास, अनुशासन और शुद्ध वर्तनी पर ध्यान दें, तो वे किसी भी प्रतियोगी परीक्षा में निश्चित रूप से सफलता प्राप्त कर सकते हैं। सरकार को भी ग्रामीण क्षेत्रों में डिजिटल सुविधाओं और पुस्तकालयों का विस्तार करना चाहिए ताकि प्रत्येक छात्र को समान अवसर मिल सके।'
+      },
+      {
+        id: 'tst_demo_en',
+        folderId: 'fld_demo',
+        title: 'Demo English Shorthand Test (80 WPM)',
+        lang: 'English',
+        wpm: 80,
+        dictMin: 3,
+        typeMin: 20,
+        mediaUrl: '',
+        drivePdf: '',
+        scheduleTs: 0,
+        lockPassage: true,
+        isLiveMock: false,
+        passage: 'Mr. Chairman Sir, I rise to support the motion regarding skill development and digital literacy across the country. Consistent daily practice, accuracy, and speed are the three pillars of success in any stenography examination. Every student who works with dedication and honesty will certainly achieve their dream government job.'
+      }
+    ],
+    coupons: [
+      { id: 'cp_welcome', code: 'STENO50', type: 'discount_pct', value: 50, batch: 'combo_all', maxUses: 100, usedBy: [], expiry: '2027-12-31' }
+    ],
+    payments: [],
+    doubts: [],
+    chat: [
+      { id: 'c_init', mobile: ADMIN_MOBILE, name: '♦️ ASHISH YADAV (Admin)', text: 'STENO1137 V7 Secure Community Chat mein aapka swagat hai! Sirf padhai aur shorthand se jude sawal puchein. 🔥', ts: Date.now(), isAdmin: true }
+    ],
+    leaderboard: [],
+    antiCheatLogs: []
+  };
+}
+
+let DB = loadLocalDB();
+let currentUser = null;
+let firebaseDb = null;
+let activeFolderFilter = 'all';
+let openedFolderId = null;
+let appliedDiscountCoupon = null;
+let uiLang = 'en';
+let bubblesEnabled = true;
+let keySoundEnabled = true;
+let examBackspaceEnabled = true;
+let tpBackspaceEnabled = true;
+let lastChatSentTs = 0;
+
+function loadLocalDB() {
+  try {
+    const raw = localStorage.getItem(STORE_KEY);
+    if (!raw) return getDefaultDB();
+    const parsed = JSON.parse(raw);
+    const def = getDefaultDB();
+    return Object.assign(def, parsed, { adminConfig: Object.assign(def.adminConfig, parsed.adminConfig || {}) });
+  } catch (e) {
+    return getDefaultDB();
+  }
+}
+
+function saveDB() {
+  try { localStorage.setItem(STORE_KEY, JSON.stringify(DB)); } catch (e) {}
+  syncToFirebase();
+}
+
+/* ==================== FIREBASE V10 COMPAT SYNC ==================== */
+function initFirebaseIfConfigured() {
+  try {
+    const raw = localStorage.getItem(FB_CFG_KEY);
+    if (!raw) return;
+    const cfg = JSON.parse(raw);
+    if (!cfg || !cfg.apiKey || !cfg.projectId) return;
+    if (!firebase.apps.length) firebase.initializeApp(cfg);
+    firebaseDb = firebase.firestore();
+    const badge = document.getElementById('fbSyncBadge');
+    if (badge) badge.textContent = '☁️ Firebase Live Connected';
+    // Subscribe to central state doc
+    firebaseDb.collection('steno1137_v7').doc('main').onSnapshot((doc) => {
+      if (doc.exists && doc.data().payload) {
+        const remote = JSON.parse(doc.data().payload);
+        DB = Object.assign(getDefaultDB(), remote);
+        localStorage.setItem(STORE_KEY, JSON.stringify(DB));
+        if (currentUser && DB.users[currentUser.mobile]) {
+          currentUser = DB.users[currentUser.mobile];
+          if (currentUser.blocked && !isAdmin()) {
+            toast('⛔ Admin ne aapka account block kar diya hai!', 'err');
+            handleLogout();
+            return;
+          }
+          refreshAllViews();
+        }
+      }
+    });
+  } catch (e) {
+    console.warn('Firebase init skipped:', e.message);
+  }
+}
+
+let fbSyncTimer = null;
+function syncToFirebase() {
+  if (!firebaseDb) return;
+  clearTimeout(fbSyncTimer);
+  fbSyncTimer = setTimeout(() => {
+    firebaseDb.collection('steno1137_v7').doc('main').set({
+      payload: JSON.stringify(DB),
+      updatedAt: Date.now()
+    }, { merge: true }).catch(() => {});
+  }, 400);
+}
+
+function saveFirebaseConfig() {
+  const txt = document.getElementById('admFirebaseConfigInput').value.trim();
+  try {
+    const parsed = JSON.parse(txt);
+    if (!parsed.apiKey || !parsed.projectId) throw new Error('apiKey & projectId zaroori hain');
+    localStorage.setItem(FB_CFG_KEY, JSON.stringify(parsed));
+    initFirebaseIfConfigured();
+    syncToFirebase();
+    toast('☁️ Firebase Config Saved & Synced!', 'ok');
+  } catch (e) {
+    toast('Invalid JSON config: ' + e.message, 'err');
+  }
+}
+
+/* ==================== UI HELPERS, TOASTS & CONFETTI ==================== */
+function toast(msg, type = 'info') {
+  const wrap = document.getElementById('toastWrap');
+  const el = document.createElement('div');
+  el.className = 'toast ' + (type === 'ok' ? 'ok' : type === 'err' ? 'err' : '');
+  el.textContent = msg;
+  wrap.appendChild(el);
+  setTimeout(() => el.remove(), 3600);
+}
+
+function openModal(id) { document.getElementById(id).classList.add('open'); }
+function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+function isAdmin() { return currentUser && currentUser.mobile === ADMIN_MOBILE && currentUser.isAdminVerified; }
+
+function copyText(txt) {
+  navigator.clipboard?.writeText(txt).then(() => toast('Copied: ' + txt, 'ok')).catch(() => toast(txt, 'ok'));
+}
+
+function setTheme(t) {
+  document.body.classList.remove('theme-navy', 'theme-emerald', 'theme-dark');
+  if (t !== 'tricolor') document.body.classList.add('theme-' + t);
+  localStorage.setItem('steno_theme', t);
+}
+function setAccent(a) {
+  document.body.classList.remove('accent-lavender', 'accent-chartreuse', 'accent-tomato');
+  document.body.classList.add('accent-' + a);
+  localStorage.setItem('steno_accent', a);
+}
+function setEyeCare(val) {
+  document.getElementById('eyeCareOverlay').style.background = `rgba(255, 186, 82, ${val / 100})`;
+}
+
+function toggleLang() {
+  uiLang = uiLang === 'en' ? 'hi' : 'en';
+  document.getElementById('langToggleBtn').textContent = uiLang === 'en' ? '🌐 EN/HI' : '🌐 हिंदी';
+  toast(uiLang === 'hi' ? 'Hindi UI Mode Active 🇮🇳' : 'English UI Mode Active 🌐', 'ok');
+}
+
+function toggleSidebar() {
+  document.body.classList.toggle('sidebar-hidden');
+}
+
+function enterFocusMode() {
+  document.body.classList.add('sidebar-hidden', 'focus-mode');
+}
+function exitFocusMode() {
+  document.body.classList.remove('focus-mode');
+  if (window.innerWidth > 900) document.body.classList.remove('sidebar-hidden');
+}
+
+function toggleFocusFullscreen() {
+  if (!document.fullscreenElement) document.documentElement.requestFullscreen?.().catch(() => {});
+  else document.exitFullscreen?.().catch(() => {});
+}
+
+// Mechanical Keyboard Sound (Web Audio API — zero external mp3 needed!)
+let audioCtx = null;
+function playKeyClick() {
+  if (!keySoundEnabled) return;
+  try {
+    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.type = 'triangle';
+    osc.frequency.setValueAtTime(520 + Math.random() * 140, audioCtx.currentTime);
+    gain.gain.setValueAtTime(0.06, audioCtx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.035);
+    osc.connect(gain); gain.connect(audioCtx.destination);
+    osc.start(); osc.stop(audioCtx.currentTime + 0.038);
+  } catch (e) {}
+}
+function toggleKeySound() {
+  keySoundEnabled = !keySoundEnabled;
+  const b = document.getElementById('examSoundBtn');
+  if (b) b.textContent = keySoundEnabled ? '🔊 Key: ON' : '🔇 Key: OFF';
+  toast(keySoundEnabled ? 'Keyboard Sound ON ⌨️' : 'Keyboard Sound OFF 🔇');
+}
+
+// Confetti Celebration Blast!
+function launchConfetti() {
+  const c = document.getElementById('confettiCanvas');
+  c.style.display = 'block';
+  c.width = window.innerWidth; c.height = window.innerHeight;
+  const ctx = c.getContext('2d');
+  const colors = ['#b57edc', '#a7d129', '#ff6347', '#facc15', '#38bdf8', '#22c55e'];
+  const pieces = Array.from({ length: 130 }, () => ({
+    x: Math.random() * c.width, y: -20 - Math.random() * 200,
+    w: 7 + Math.random() * 7, h: 10 + Math.random() * 8,
+    vx: (Math.random() - 0.5) * 6, vy: 3 + Math.random() * 5,
+    rot: Math.random() * 360, vr: (Math.random() - 0.5) * 12,
+    color: colors[Math.floor(Math.random() * colors.length)]
+  }));
+  let frames = 0;
+  function step() {
+    ctx.clearRect(0, 0, c.width, c.height);
+    pieces.forEach(p => {
+      p.x += p.vx; p.y += p.vy; p.rot += p.vr;
+      ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.rot * Math.PI / 180);
+      ctx.fillStyle = p.color; ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+      ctx.restore();
+    });
+    frames++;
+    if (frames < 150) requestAnimationFrame(step);
+    else c.style.display = 'none';
+  }
+  step();
+}
+
+/* ==================== 60 FPS SMOOTH BUBBLES CANVAS ==================== */
+(function initBubbles() {
+  const canvas = document.getElementById('bubblesCanvas');
+  const ctx = canvas.getContext('2d');
+  let W, H, mouse = { x: -999, y: -999 };
+  const palette = ['rgba(181,126,220,0.38)', 'rgba(167,209,41,0.34)', 'rgba(255,99,71,0.34)', 'rgba(56,189,248,0.28)'];
+  function resize() { W = canvas.width = window.innerWidth; H = canvas.height = window.innerHeight; }
+  resize(); window.addEventListener('resize', resize);
+  const bubbles = Array.from({ length: 24 }, () => ({
+    x: Math.random() * window.innerWidth, y: Math.random() * window.innerHeight,
+    r: 10 + Math.random() * 26, vx: (Math.random() - 0.5) * 0.6, vy: -0.35 - Math.random() * 0.6,
+    col: palette[Math.floor(Math.random() * palette.length)]
+  }));
+  window.addEventListener('mousemove', e => { mouse.x = e.clientX; mouse.y = e.clientY; });
+  window.addEventListener('touchmove', e => { if (e.touches[0]) { mouse.x = e.touches[0].clientX; mouse.y = e.touches[0].clientY; } }, { passive: true });
+  window.addEventListener('scroll', () => { bubbles.forEach(b => b.y -= 1.2); }, { passive: true });
+  function loop() {
+    ctx.clearRect(0, 0, W, H);
+    if (bubblesEnabled) {
+      bubbles.forEach(b => {
+        const dx = b.x - mouse.x, dy = b.y - mouse.y, dist = Math.hypot(dx, dy);
+        if (dist < 110 && dist > 1) { b.x += (dx / dist) * 1.8; b.y += (dy / dist) * 1.8; }
+        b.x += b.vx; b.y += b.vy;
+        if (b.y < -40) { b.y = H + 40; b.x = Math.random() * W; }
+        if (b.x < -40) b.x = W + 40;
+        if (b.x > W + 40) b.x = -40;
+        ctx.beginPath(); ctx.arc(b.x, b.y, b.r, 0, Math.PI * 2);
+        ctx.fillStyle = b.col; ctx.fill();
+      });
+    }
+    requestAnimationFrame(loop);
+  }
+  loop();
+})();
+function toggleBubbles() {
+  bubblesEnabled = !bubblesEnabled;
+  document.getElementById('bubbleToggleBtn').textContent = bubblesEnabled ? '🫧 ON' : '🫧 OFF';
+}
+
+/* ==================== AUTH + STRICT 3-DEVICE LOCK + ADMIN SETUP ==================== */
+function switchAuthTab(tab) {
+  document.getElementById('tabLoginBtn').classList.toggle('active', tab === 'login');
+  document.getElementById('tabRegBtn').classList.toggle('active', tab === 'register');
+  document.getElementById('authLoginForm').style.display = tab === 'login' ? 'block' : 'none';
+  document.getElementById('authRegForm').style.display = tab === 'register' ? 'block' : 'none';
+}
+
+async function handleRegister() {
+  const name = document.getElementById('regName').value.trim();
+  const mobile = document.getElementById('regMobile').value.trim();
+  const target = document.getElementById('regTarget').value;
+  const pass = document.getElementById('regPass').value;
+  if (!name || name.length < 2) return toast('Apna poora naam likhein!', 'err');
+  if (!/^\d{10}$/.test(mobile)) return toast('Valid 10-digit mobile number dalein!', 'err');
+  if (mobile === ADMIN_MOBILE) return toast('Admin mobile direct Login tab se login karein!', 'err');
+  if (!pass || pass.length < 4) return toast('Password kam se kam 4 characters ka rakhein!', 'err');
+  if (DB.users[mobile]) return toast('Ye number pehle se registered hai! Login karein.', 'err');
+
+  const passHash = await sha256Hex(pass);
+  const devId = getDeviceId();
+  DB.users[mobile] = {
+    mobile, name, target, speedGoal: 100, passHash, dp: '',
+    blocked: false, chatBanned: false,
+    devices: [{ id: devId, label: getDeviceLabel(), lastSeen: Date.now() }],
+    access: { hindi_shorthand: 0, english_shorthand: 0, typing_batch: 0 },
+    demoUsed: false, demoExpiry: 0,
+    streak: 1, lastPracticeDate: new Date().toISOString().slice(0, 10),
+    hardWords: [], bookmarks: [], history: [],
+    alerts: [{ id: 'al_w', text: 'STENO1137 V7 mein swagat hai! Demo test try karein aur apna batch unlock karein.', ts: Date.now(), read: false }],
+    lastOnline: Date.now()
+  };
+  saveDB();
+  loginSuccess(DB.users[mobile], false);
+  toast('🎉 Account Ban Gaya! Swagat hai ' + name, 'ok');
+}
+
+async function handleLogin() {
+  const mobile = document.getElementById('loginMobile').value.trim();
+  const pass = document.getElementById('loginPass').value;
+  if (!/^\d{10}$/.test(mobile)) return toast('10-digit mobile number dalein!', 'err');
+
+  // Admin Login Path (100% Secure — NO hardcoded password in HTML!)
+  if (mobile === ADMIN_MOBILE) {
+    if (!DB.adminConfig.passwordHash) {
+      openModal('adminSetupModal');
+      return;
+    }
+    if (!pass) return toast('Master Admin Password dalein!', 'err');
+    const h = await sha256Hex(pass);
+    if (h !== DB.adminConfig.passwordHash) return toast('❌ Galat Master Admin Password!', 'err');
+    ensureAdminUserRecord();
+    loginSuccess(DB.users[ADMIN_MOBILE], true);
+    toast('👑 Welcome Boss — ♦️ ASHISH YADAV ♦️', 'ok');
+    return;
+  }
+
+  const user = DB.users[mobile];
+  if (!user) return toast('Account nahi mila! Pehle New Student tab se register karein.', 'err');
+  if (user.blocked) return toast('⛔ Aapka account Admin dwara BLOCK kiya gaya hai! Contact: 8318251137', 'err');
+  const passHash = await sha256Hex(pass);
+  if (user.passHash !== passHash) return toast('❌ Galat Password!', 'err');
+
+  // Strict 3-Device Check
+  const devId = getDeviceId();
+  user.devices = user.devices || [];
+  const existing = user.devices.find(d => d.id === devId);
+  if (!existing) {
+    if (user.devices.length >= 3) {
+      toast('🔒 3-Device Limit Reached! Admin (8318251137) se device reset karwayein.', 'err');
+      return;
+    }
+    user.devices.push({ id: devId, label: getDeviceLabel(), lastSeen: Date.now() });
+  } else {
+    existing.lastSeen = Date.now();
+  }
+  user.lastOnline = Date.now();
+  saveDB();
+  loginSuccess(user, false);
+}
+
+async function completeAdminSetup() {
+  const p1 = document.getElementById('setupAdmPass1').value;
+  const p2 = document.getElementById('setupAdmPass2').value;
+  if (!p1 || p1.length < 6) return toast('Master Password kam se kam 6 characters ka rakhein!', 'err');
+  if (p1 !== p2) return toast('Dono password match nahi kar rahe!', 'err');
+  DB.adminConfig.passwordHash = await sha256Hex(p1);
+  ensureAdminUserRecord();
+  saveDB();
+  closeModal('adminSetupModal');
+  loginSuccess(DB.users[ADMIN_MOBILE], true);
+  toast('🛡️ Master Admin Password Securely Locked! Welcome Ashish Sir 👑', 'ok');
+}
+
+function ensureAdminUserRecord() {
+  if (!DB.users[ADMIN_MOBILE]) {
+    DB.users[ADMIN_MOBILE] = {
+      mobile: ADMIN_MOBILE, name: '♦️ ASHISH YADAV ♦️', target: 'Admin Founder', speedGoal: 120,
+      passHash: '', dp: '', blocked: false, chatBanned: false,
+      devices: [{ id: getDeviceId(), label: getDeviceLabel(), lastSeen: Date.now() }],
+      access: { hindi_shorthand: 9999999999999, english_shorthand: 9999999999999, typing_batch: 9999999999999 },
+      demoUsed: false, demoExpiry: 0, streak: 99, lastPracticeDate: new Date().toISOString().slice(0, 10),
+      hardWords: [], bookmarks: [], history: [], alerts: [], lastOnline: Date.now()
+    };
+  }
+}
+
+function loginSuccess(user, adminFlag) {
+  currentUser = user;
+  currentUser.isAdminVerified = !!adminFlag;
+  localStorage.setItem(SESSION_KEY, JSON.stringify({ mobile: user.mobile, isAdmin: !!adminFlag }));
+  document.body.classList.toggle('is-admin', !!adminFlag);
+  document.getElementById('authScreen').style.display = 'none';
+  document.getElementById('appShell').style.display = 'block';
+  if (window.innerWidth <= 900) document.body.classList.add('sidebar-hidden');
+  refreshAllViews();
+  navigate('dashboard');
+}
+
+function handleLogout() {
+  stopTtsDictation();
+  clearInterval(examTimerInt);
+  clearInterval(tpTimerInt);
+  localStorage.removeItem(SESSION_KEY);
+  currentUser = null;
+  document.body.classList.remove('is-admin', 'focus-mode', 'sidebar-hidden');
+  document.getElementById('appShell').style.display = 'none';
+  document.getElementById('authScreen').style.display = 'flex';
+}
+
+/* ==================== NAVIGATION ==================== */
+function navigate(viewName) {
+  if (viewName === 'admin' && !isAdmin()) return toast('⛔ Access Denied!', 'err');
+  document.querySelectorAll('.section-view').forEach(s => s.classList.remove('active'));
+  const target = document.getElementById('view-' + viewName);
+  if (target) target.classList.add('active');
+  document.querySelectorAll('.nav-item').forEach(b => b.classList.toggle('active', b.dataset.view === viewName));
+
+  // Auto-hide left menu in Typing Studio & Live Exam for 100% blank full-screen focus!
+  if (viewName === 'exam' || viewName === 'typing') {
+    enterFocusMode();
+    if (viewName === 'typing') initTypingPassage();
+  } else {
+    exitFocusMode();
+    if (window.innerWidth <= 900) document.body.classList.add('sidebar-hidden');
+  }
+
+  if (viewName === 'dashboard') renderDashboard();
+  if (viewName === 'batches') renderFolders();
+  if (viewName === 'hardwords') renderHardWords('pending');
+  if (viewName === 'leaderboard') renderLeaderboard();
+  if (viewName === 'chat') renderChat();
+  if (viewName === 'doubts') renderMyDoubts();
+  if (viewName === 'plans') renderPlansPage();
+  if (viewName === 'profile') renderProfile();
+  if (viewName === 'admin') renderAdminAll();
+}
+
+function refreshAllViews() {
+  if (!currentUser) return;
+  // Sidebar Avatar & Info
+  const sideAv = document.getElementById('sideAvatar');
+  if (currentUser.dp) sideAv.innerHTML = `<img src="${currentUser.dp}" style="width:100%;height:100%;border-radius:50%;object-fit:cover;">`;
+  else sideAv.textContent = (currentUser.name || 'S')[0].toUpperCase();
+  document.getElementById('sideName').textContent = currentUser.name;
+  document.getElementById('sideRole').textContent = isAdmin() ? '👑 Admin Founder' : `Streak: ${currentUser.streak || 1}🔥`;
+
+  // Broadcast bar
+  const bbar = document.getElementById('broadcastBar');
+  if (DB.adminConfig.broadcast) {
+    document.getElementById('broadcastText').textContent = '📢 ' + DB.adminConfig.broadcast;
+    bbar.style.display = 'flex';
+  } else {
+    bbar.style.display = 'none';
+  }
+
+  // Alert bell badge
+  const unread = (currentUser.alerts || []).filter(a => !a.read).length;
+  const ab = document.getElementById('alertBadge');
+  ab.style.display = unread ? 'inline' : 'none';
+  ab.textContent = unread;
+  renderAlertsModal();
+  renderDashboard();
+}
+
+function closeBroadcast() { document.getElementById('broadcastBar').style.display = 'none'; }
+
+/* ==================== BATCH ACCESS CHECK (LANGUAGE-WISE LOCK!) ==================== */
+function hasBatchAccess(category) {
+  if (isAdmin()) return true;
+  if (category === 'demo') return true;
+  const now = Date.now();
+  if (currentUser.demoExpiry && currentUser.demoExpiry > now) return true;
+  const exp = (currentUser.access && currentUser.access[category]) || 0;
+  return exp > now;
+}
+
+function formatExpiry(ts) {
+  if (!ts || ts <= Date.now()) return '🔒 Locked';
+  if (ts > Date.now() + 365 * 5 * 86400000) return '👑 Lifetime Active';
+  const days = Math.ceil((ts - Date.now()) / 86400000);
+  return `✅ Active (${days}d left)`;
+}
+
+function activateFree5MinDemo() {
+  if (isAdmin()) return toast('Admin ko sab pehle se khula hai! 👑', 'ok');
+  if (currentUser.demoUsed) return toast('Aap apna 5-Minute Free Batch Demo pehle use kar chuke hain!', 'err');
+  currentUser.demoUsed = true;
+  currentUser.demoExpiry = Date.now() + 5 * 60 * 1000;
+  saveDB();
+  toast('⏱️ 5-Minute All-Batch Preview Demo Activated! Jaldi explore karein!', 'ok');
+  refreshAllViews();
+  renderFolders();
+}
+
+/* ==================== DASHBOARD ==================== */
+function renderDashboard() {
+  if (!currentUser) return;
+  document.getElementById('dashWelcome').textContent = `Namaste, ${currentUser.name}! 🔥`;
+  document.getElementById('statHindiPass').textContent = formatExpiry(currentUser.access?.hindi_shorthand);
+  document.getElementById('statEnglishPass').textContent = formatExpiry(currentUser.access?.english_shorthand);
+  document.getElementById('statTestsCount').textContent = `${(currentUser.history || []).length} | ${currentUser.streak || 1}🔥`;
+  document.getElementById('statHardCount').textContent = (currentUser.hardWords || []).filter(w => !w.mastered).length;
+
+  // Live & Upcoming Scheduled Tests
+  const now = Date.now();
+  const visibleTests = DB.tests.filter(t => {
+    const f = DB.folders.find(x => x.id === t.folderId);
+    if (!f) return false;
+    if (f.adminOnly && !isAdmin()) return false;
+    return t.isLiveMock || (t.scheduleTs && t.scheduleTs > now - 86400000) || t.mediaUrl;
+  }).slice(0, 6);
+
+  const liveEl = document.getElementById('dashLiveExamsList');
+  if (!visibleTests.length) {
+    liveEl.innerHTML = `<p style="color:var(--muted);font-size:13px;">Abhi koi scheduled YouTube/Live Exam active nahi hai. Free Demo batch try karein!</p>`;
+  } else {
+    liveEl.innerHTML = visibleTests.map(t => renderTestRowHtml(t)).join('');
+  }
+
+  // Toppers of the week
+  const topEl = document.getElementById('dashToppersGrid');
+  const toppers = DB.adminConfig.toppers || [];
+  topEl.innerHTML = toppers.map((tp, idx) => `
+    <div class="stat-card" style="border-color:var(--accent);">
+      <div style="font-size:12px;font-weight:800;color:var(--accent);">#${idx + 1} ${tp.badge || '🌟 Star Performer'}</div>
+      <div style="font-size:16px;font-weight:900;margin:4px 0;">${escapeHtml(tp.name)}</div>
+      <div style="font-size:12.5px;color:var(--muted);">Speed: <b>${tp.wpm} WPM</b> | Accuracy: <b>${tp.acc}%</b></div>
+    </div>
+  `).join('');
+}
+
+/* ==================== FOLDERS & CONTENT ==================== */
+function filterFolders(cat, btn) {
+  activeFolderFilter = cat;
+  if (btn) {
+    btn.parentElement.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+  }
+  renderFolders();
+}
+
+function renderFolders() {
+  const grid = document.getElementById('foldersGrid');
+  const list = DB.folders.filter(f => {
+    if (f.adminOnly && !isAdmin()) return false; // 100% INVISIBLE TO USERS
+    if (activeFolderFilter === 'all') return true;
+    if (activeFolderFilter === 'admin_draft') return f.adminOnly;
+    return f.category === activeFolderFilter && !f.adminOnly;
+  });
+
+  if (!list.length) {
+    grid.innerHTML = `<p style="color:var(--muted);">Is category mein abhi koi folder nahi hai.</p>`;
+    return;
+  }
+
+  grid.innerHTML = list.map(f => {
+    const unlocked = hasBatchAccess(f.category);
+    const count = DB.tests.filter(t => t.folderId === f.id).length;
+    const catBadge = f.category === 'demo' ? '<span class="badge badge-free">🎁 FREE</span>' :
+      f.category === 'hindi_shorthand' ? '<span class="badge badge-hindi">🇮🇳 Hindi</span>' :
+      f.category === 'english_shorthand' ? '<span class="badge badge-english">🇬🇧 English</span>' :
+      '<span class="badge badge-typing">⌨️ Typing</span>';
+    return `
+      <div class="folder-card ${unlocked ? '' : 'locked-card'} ${f.adminOnly ? 'admin-draft' : ''}" onclick="openFolder('${f.id}')">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
+          ${catBadge}
+          ${f.adminOnly ? '<span class="badge badge-admin">🕵️‍♂️ Admin Only</span>' :
+            (unlocked ? '<span class="badge badge-free">🔓 Unlocked</span>' : '<span class="badge badge-locked">🔒 Locked</span>')}
+        </div>
+        <div style="font-size:15.5px;font-weight:900;">${escapeHtml(f.name)}</div>
+        <div style="font-size:12.5px;color:var(--muted);">${escapeHtml(f.desc || '')}</div>
+        <div style="font-size:12px;font-weight:700;color:var(--accent);margin-top:auto;">📄 ${count} Test(s) Available →</div>
+      </div>
+    `;
+  }).join('');
+}
+
+function openFolder(folderId) {
+  const f = DB.folders.find(x => x.id === folderId);
+  if (!f) return;
+  if (f.adminOnly && !isAdmin()) return;
+  if (!hasBatchAccess(f.category)) {
+    const labelMap = { hindi_shorthand: 'Hindi Shorthand Batch', english_shorthand: 'English Shorthand Batch', typing_batch: 'Typing Mastery Batch' };
+    document.getElementById('lockedModalTitle').textContent = `🔒 ${labelMap[f.category] || f.name} Locked!`;
+    document.getElementById('lockedModalMsg').textContent = `Is folder ko kholne ke liye aapke paas "${labelMap[f.category] || 'Paid'}" pass hona zaroori hai. Hindi/English batches alag-alag lock rehte hain.`;
+    openModal('lockedBatchModal');
+    return;
+  }
+  openedFolderId = folderId;
+  document.getElementById('folderContentCard').style.display = 'block';
+  document.getElementById('openFolderTitle').textContent = f.name;
+  document.getElementById('openFolderBadge').textContent = f.adminOnly ? 'Admin Private Draft' : f.category.replace('_', ' ').toUpperCase();
+  renderOpenedFolderTests();
+  document.getElementById('folderContentCard').scrollIntoView({ behavior: 'smooth' });
+}
+
+function closeFolderView() {
+  openedFolderId = null;
+  document.getElementById('folderContentCard').style.display = 'none';
+}
+
+function renderOpenedFolderTests() {
+  const wrap = document.getElementById('folderTestsList');
+  const tests = DB.tests.filter(t => t.folderId === openedFolderId);
+  if (!tests.length) {
+    wrap.innerHTML = `<div style="text-align:center;padding:24px;color:var(--muted);">
+      <div style="font-size:32px;">📭</div>
+      <p style="margin-top:6px;font-weight:700;">Is folder mein abhi koi test upload nahi hua hai.</p>
+      <p style="font-size:12px;">Admin dwara YouTube Link / Passage upload hote hi yahan Exam Mode mein dikh jayega!</p>
+    </div>`;
+    return;
+  }
+  wrap.innerHTML = tests.map(t => renderTestRowHtml(t)).join('');
+}
+
+function renderTestRowHtml(t) {
+  const now = Date.now();
+  const isScheduledFuture = t.scheduleTs && t.scheduleTs > now;
+  const isBm = (currentUser.bookmarks || []).includes(t.id);
+  return `
+    <div class="test-card">
+      <div>
+        <div style="font-weight:800;font-size:14.5px;">${escapeHtml(t.title)}
+          ${t.isLiveMock ? '<span class="badge badge-locked" style="margin-left:4px;">🏆 LIVE MOCK</span>' : ''}
+          ${t.mediaUrl ? '<span class="badge badge-active" style="margin-left:4px;">🎬 Media</span>' : ''}
+        </div>
+        <div style="font-size:12px;color:var(--muted);margin-top:3px;">
+          ${t.lang} • ${t.wpm} WPM • Dictation: ${t.dictMin}m | Typing: ${t.typeMin}m
+        </div>
+      </div>
+      <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+        ${isScheduledFuture ? `<span class="countdown-pill live-countdown" data-ts="${t.scheduleTs}">Loading...</span>` :
+          `<button class="btn btn-sm btn-primary" onclick="launchExam('${t.id}')">🚀 Start Exam Mode</button>`}
+        <button class="btn btn-sm" onclick="toggleBookmark('${t.id}')" title="Bookmark">${isBm ? '⭐' : '☆'}</button>
+        ${isAdmin() ? `<button class="btn btn-sm btn-danger" onclick="deleteTest('${t.id}')">🗑️</button>` : ''}
+      </div>
+    </div>
+  `;
+}
+
+// Global 1-second countdown updater for scheduled exams
+setInterval(() => {
+  const els = document.querySelectorAll('.live-countdown');
+  const now = Date.now();
+  els.forEach(el => {
+    const ts = Number(el.dataset.ts);
+    const diff = ts - now;
+    if (diff <= 0) {
+      el.textContent = '🔴 LIVE NOW! Refresh';
+      if (openedFolderId) renderOpenedFolderTests();
+      renderDashboard();
+      return;
+    }
+    const d = Math.floor(diff / 86400000);
+    const h = Math.floor((diff % 86400000) / 3600000);
+    const m = Math.floor((diff % 3600000) / 60000);
+    const s = Math.floor((diff % 60000) / 1000);
+    el.textContent = `⏳ ${d ? d + 'd ' : ''}${String(h).padStart(2,'0')}:${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
+  });
+}, 1000);
+
+function toggleBookmark(testId) {
+  currentUser.bookmarks = currentUser.bookmarks || [];
+  const idx = currentUser.bookmarks.indexOf(testId);
+  if (idx >= 0) currentUser.bookmarks.splice(idx, 1);
+  else currentUser.bookmarks.push(testId);
+  saveDB();
+  if (openedFolderId) renderOpenedFolderTests();
+  toast(idx >= 0 ? 'Bookmark removed' : '⭐ Test Bookmarked!', 'ok');
+}
+
+/* ==================== SMART YOUTUBE & GOOGLE DRIVE PARSER ==================== */
+function parseSmartMediaUrl(url) {
+  if (!url) return null;
+  url = url.trim();
+  // YouTube
+  const ytMatch = url.match(/(?:youtube\.com\/(?:watch\?v=|embed\/|live\/|shorts\/)|youtu\.be\/)([A-Za-z0-9_-]{11})/);
+  if (ytMatch) {
+    return { type: 'youtube', embed: `https://www.youtube.com/embed/${ytMatch[1]}?rel=0&modestbranding=1` };
+  }
+  // Google Drive
+  const gdMatch = url.match(/drive\.google\.com\/(?:file\/d\/|open\?id=|uc\?id=)([A-Za-z0-9_-]+)/);
+  if (gdMatch) {
+    return { type: 'gdrive', embed: `https://drive.google.com/file/d/${gdMatch[1]}/preview` };
+  }
+  // Direct Audio MP3/WAV
+  if (/\.(mp3|wav|ogg|m4a)(\?.*)?$/i.test(url)) {
+    return { type: 'audio', embed: url };
+  }
+  return { type: 'iframe', embed: url };
+}
+
+/* ==================== LIVE EXAM ENGINE (3-PHASE + ANTI-CHEAT + SCORING) ==================== */
+let activeExamTest = null;
+let examTimerInt = null;
+let examRemainingSec = 0;
+let examStartTime = 0;
+let antiCheatWarnings = 0;
+let examInLiveTranscription = false;
+let lastResultMistakeWords = [];
+let hallSoundOsc = null;
+
+function launchExam(testId) {
+  const t = DB.tests.find(x => x.id === testId);
+  if (!t) return;
+  const f = DB.folders.find(x => x.id === t.folderId);
+  if (f && !hasBatchAccess(f.category)) {
+    openModal('lockedBatchModal');
+    return;
+  }
+  if (t.scheduleTs && t.scheduleTs > Date.now() && !isAdmin()) {
+    return toast('⏳ Ye exam abhi countdown mein hai — time par khulega!', 'err');
+  }
+
+  activeExamTest = t;
+  antiCheatWarnings = 0;
+  examInLiveTranscription = false;
+  document.getElementById('antiCheatBadge').textContent = '🛡️ Clean (0/3)';
+  document.getElementById('examHeaderTitle').textContent = t.title;
+  document.getElementById('examLangIndicator').textContent = t.lang + ' • ' + t.wpm + ' WPM';
+  document.getElementById('examTextarea').value = '';
+  document.getElementById('examWordCount').textContent = '0';
+
+  // Render Smart Media Embed (YouTube or Google Drive)
+  const mWrap = document.getElementById('examMediaContainer');
+  const media = parseSmartMediaUrl(t.mediaUrl);
+  if (media) {
+    if (media.type === 'audio') {
+      mWrap.innerHTML = `<audio controls style="width:100%;margin-bottom:10px;" src="${media.embed}"></audio>`;
+    } else {
+      mWrap.innerHTML = `<div class="media-frame-wrap"><iframe src="${media.embed}" allow="autoplay; encrypted-media; fullscreen" allowfullscreen></iframe></div>`;
+    }
+  } else {
+    mWrap.innerHTML = `<div style="padding:14px;background:var(--surface-2);border-radius:12px;margin-bottom:10px;font-size:13px;color:var(--muted);">🎙️ Neeche <b>Play AI Voice Dictation</b> button dabayein — built-in Hindi/English Voice Dictation chalega!</div>`;
+  }
+
+  // Optional Google Drive Outline PDF (hidden if locked till submit)
+  const pdfWrap = document.getElementById('examDrivePdfExtra');
+  if (t.drivePdf && !t.lockPassage) {
+    const g = parseSmartMediaUrl(t.drivePdf);
+    pdfWrap.innerHTML = `<a class="btn btn-sm btn-success" href="${t.drivePdf}" target="_blank">📄 Open Outline / PDF (Google Drive)</a>`;
+  } else if (t.drivePdf && t.lockPassage) {
+    pdfWrap.innerHTML = `<span class="badge badge-locked">🔒 Outline PDF Submit ke baad unlock hoga (Zero Cheating)</span>`;
+  } else {
+    pdfWrap.innerHTML = '';
+  }
+
+  showExamPhase(1);
+  startCountdownTimer((t.dictMin || 5) * 60, () => startReadingPhase());
+  navigate('exam');
+}
+
+function showExamPhase(num) {
+  document.getElementById('examPhase1Box').style.display = num === 1 ? 'block' : 'none';
+  document.getElementById('examPhase2Box').style.display = num === 2 ? 'block' : 'none';
+  document.getElementById('examPhase3Box').style.display = num === 3 ? 'block' : 'none';
+  document.getElementById('examResultBox').style.display = num === 4 ? 'block' : 'none';
+  const labels = { 1: 'Phase 1: Dictation', 2: 'Phase 2: 10m Reading', 3: 'Phase 3: Live Typing', 4: 'Official Result' };
+  document.getElementById('examPhaseBadge').textContent = labels[num];
+}
+
+function startCountdownTimer(totalSec, onEnd) {
+  clearInterval(examTimerInt);
+  examRemainingSec = totalSec;
+  updateExamTimerDisplay();
+  examTimerInt = setInterval(() => {
+    examRemainingSec--;
+    updateExamTimerDisplay();
+    if (examRemainingSec <= 0) {
+      clearInterval(examTimerInt);
+      if (onEnd) onEnd();
+    }
+  }, 1000);
+}
+function updateExamTimerDisplay() {
+  const m = Math.floor(Math.max(0, examRemainingSec) / 60);
+  const s = Math.max(0, examRemainingSec) % 60;
+  document.getElementById('examTimerDisplay').textContent = `${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
+}
+
+function startReadingPhase() {
+  stopTtsDictation();
+  showExamPhase(2);
+  startCountdownTimer(10 * 60, () => startTranscriptionPhase());
+}
+
+function startTranscriptionPhase() {
+  stopTtsDictation();
+  showExamPhase(3);
+  examInLiveTranscription = true;
+  examStartTime = Date.now();
+  startCountdownTimer((activeExamTest.typeMin || 35) * 60, () => submitExamTranscription(true));
+  document.getElementById('examTextarea').focus();
+}
+
+function exitExamWorkspace() {
+  stopTtsDictation();
+  stopExamHallSound();
+  clearInterval(examTimerInt);
+  examInLiveTranscription = false;
+  navigate('batches');
+}
+
+// Built-in Web Speech TTS Dictation
+function playTtsDictation() {
+  if (!activeExamTest || !('speechSynthesis' in window)) return toast('Speech engine available nahi hai.', 'err');
+  window.speechSynthesis.cancel();
+  const utt = new SpeechSynthesisUtterance(activeExamTest.passage);
+  utt.lang = activeExamTest.lang === 'Hindi' ? 'hi-IN' : 'en-IN';
+  utt.rate = Number(document.getElementById('ttsWpmSelect').value) || 0.92;
+  utt.onstart = () => document.getElementById('ttsStatus').textContent = '🎙️ Dictating...';
+  utt.onend = () => document.getElementById('ttsStatus').textContent = '✅ Dictation Completed';
+  window.speechSynthesis.speak(utt);
+}
+function pauseTtsDictation() { window.speechSynthesis?.pause(); document.getElementById('ttsStatus').textContent = '⏸️ Paused'; }
+function stopTtsDictation() { window.speechSynthesis?.cancel(); const s = document.getElementById('ttsStatus'); if (s) s.textContent = 'Stopped'; }
+
+// Exam Hall Ambient Sound
+function toggleExamHallSound() {
+  const btn = document.getElementById('hallNoiseBtn');
+  if (hallSoundOsc) {
+    stopExamHallSound();
+    btn.textContent = '🏛️ Hall Sound: OFF';
+  } else {
+    try {
+      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      const bufferSize = 2 * audioCtx.sampleRate;
+      const noiseBuffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+      const output = noiseBuffer.getChannelData(0);
+      for (let i = 0; i < bufferSize; i++) output[i] = Math.random() * 2 - 1;
+      const whiteNoise = audioCtx.createBufferSource();
+      whiteNoise.buffer = noiseBuffer; whiteNoise.loop = true;
+      const filter = audioCtx.createBiquadFilter();
+      filter.type = 'lowpass'; filter.frequency.value = 340;
+      const gain = audioCtx.createGain(); gain.gain.value = 0.025;
+      whiteNoise.connect(filter); filter.connect(gain); gain.connect(audioCtx.destination);
+      whiteNoise.start(0);
+      hallSoundOsc = whiteNoise;
+      btn.textContent = '🏛️ Hall Sound: ON';
+    } catch (e) {}
+  }
+}
+function stopExamHallSound() { if (hallSoundOsc) { try { hallSoundOsc.stop(); } catch (e) {} hallSoundOsc = null; } }
+
+// Exam Textarea Controls + Inscript Keymap + Anti-Cheat Copy/Paste
+const INSCRIPT_MAP = {
+  'a':'ो','b':'व','c':'म','d':'्','e':'ा','f':'ि','g':'ु','h':'प','i':'ग','j':'र',
+  'k':'क','l':'त','m':'स','n':'ल','o':'द','p':'ज','q':'ौ','r':'ी','s':'े','t':'ू',
+  'u':'ह','v':'न','w':'ै','x':'ं','y':'ब','z':'े','A':'ओ','D':'अ','E':'आ','F':'इ',
+  'G':'उ','H':'फ','I':'घ','J':'ऱ','K':'ख','L':'थ','M':'श','N':'ळ','O':'ध','P':'झ',
+  'Q':'औ','R':'ई','S':'ए','T':'ऊ','U':'ङ','V':'ऩ','W':'ऐ','X':'ँ','Y':'भ','[':'ड',']':'़',';':'च',"'":'ट',',':',','.':'।'
+};
+
+function attachInscriptHandler(el, layoutGetter, bsGetter) {
+  el.addEventListener('keydown', (e) => {
+    playKeyClick();
+    if (e.key === 'Backspace' && !bsGetter()) {
+      e.preventDefault();
+      toast('⌫ Backspace LOCKED hai!', 'err');
+      return;
+    }
+    if (layoutGetter() === 'inscript' && !e.ctrlKey && !e.altKey && !e.metaKey && e.key.length === 1 && INSCRIPT_MAP[e.key]) {
+      e.preventDefault();
+      const s = el.selectionStart, end = el.selectionEnd;
+      const ch = INSCRIPT_MAP[e.key];
+      el.value = el.value.slice(0, s) + ch + el.value.slice(end);
+      el.selectionStart = el.selectionEnd = s + ch.length;
+      el.dispatchEvent(new Event('input'));
+    }
+  });
+}
+
+document.getElementById('examTextarea').addEventListener('input', (e) => {
+  const words = e.target.value.trim() ? e.target.value.trim().split(/\s+/).length : 0;
+  document.getElementById('examWordCount').textContent = words;
+});
+document.getElementById('examTextarea').addEventListener('paste', (e) => {
+  if (examInLiveTranscription) {
+    e.preventDefault();
+    registerAntiCheat('Paste Attempt');
+  }
+});
+document.getElementById('examKeyLayout').addEventListener('change', (e) => {
+  document.getElementById('examTextarea').classList.toggle('font-kruti', e.target.value === 'kruti');
+});
+attachInscriptHandler(
+  document.getElementById('examTextarea'),
+  () => document.getElementById('examKeyLayout').value,
+  () => examBackspaceEnabled
+);
+
+function toggleExamBackspace() {
+  examBackspaceEnabled = !examBackspaceEnabled;
+  document.getElementById('examBackspaceBtn').textContent = examBackspaceEnabled ? '⌫ Backspace: ON' : '⌫ Backspace: OFF';
+}
+function changeExamFontSize(delta) {
+  const ta = document.getElementById('examTextarea');
+  const curr = parseFloat(getComputedStyle(ta).fontSize) || 18;
+  ta.style.fontSize = Math.min(30, Math.max(13, curr + delta)) + 'px';
+}
+
+// Anti-Cheat Tab Switch Detection
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden && examInLiveTranscription && !isAdmin()) {
+    registerAntiCheat('Tab Switch / App Minimized');
+  }
+});
+
+function registerAntiCheat(reason) {
+  antiCheatWarnings++;
+  const badge = document.getElementById('antiCheatBadge');
+  badge.textContent = `🚨 Warning (${antiCheatWarnings}/3)`;
+  badge.className = 'badge badge-locked';
+  DB.antiCheatLogs.unshift({
+    mobile: currentUser.mobile, name: currentUser.name,
+    test: activeExamTest ? activeExamTest.title : 'Exam',
+    reason, warnings: antiCheatWarnings, ts: Date.now()
+  });
+  saveDB();
+  toast(`🚨 ANTI-CHEAT WARNING ${antiCheatWarnings}/3: ${reason}!`, 'err');
+  if (antiCheatWarnings >= 3) {
+    toast('⛔ 3 Anti-Cheat Warnings! Exam Auto-Submitted & Flagged to Admin!', 'err');
+    submitExamTranscription(true);
+  }
+}
+
+// Authentic Stenography Scoring (1.0 Full Mistake, 0.5 Half Mistake)
+function stripPunct(w) { return w.replace(/[.,।?!;:"'()\-]/g, '').toLowerCase(); }
+
+function submitExamTranscription(autoFlag) {
+  clearInterval(examTimerInt);
+  stopExamHallSound();
+  examInLiveTranscription = false;
+  const origWords = activeExamTest.passage.trim().split(/\s+/).filter(Boolean);
+  const typedRaw = document.getElementById('examTextarea').value.trim();
+  const typedWords = typedRaw ? typedRaw.split(/\s+/).filter(Boolean) : [];
+
+  let fullMiss = 0, fullWrong = 0, fullExtra = 0, halfMistakes = 0, correct = 0;
+  lastResultMistakeWords = [];
+  const diffParts = [];
+
+  // LCS-lite sliding alignment
+  let i = 0, j = 0;
+  while (i < origWords.length || j < typedWords.length) {
+    const o = origWords[i], t = typedWords[j];
+    if (o && t && o === t) {
+      diffParts.push(`<span class="w-ok">${escapeHtml(o)}</span>`);
+      correct++; i++; j++;
+    } else if (o && t && stripPunct(o) === stripPunct(t)) {
+      diffParts.push(`<span class="w-half" title="Expected: ${escapeHtml(o)}">${escapeHtml(t)}</span>`);
+      halfMistakes++; lastResultMistakeWords.push(o); i++; j++;
+    } else if (o && typedWords[j + 1] && stripPunct(o) === stripPunct(typedWords[j + 1])) {
+      diffParts.push(`<span class="w-extra">+${escapeHtml(t)}</span>`);
+      fullExtra++; j++;
+    } else if (t && origWords[i + 1] && stripPunct(origWords[i + 1]) === stripPunct(t)) {
+      diffParts.push(`<span class="w-miss">[${escapeHtml(o)}]</span>`);
+      fullMiss++; lastResultMistakeWords.push(o); i++;
+    } else if (o && t) {
+      diffParts.push(`<span class="w-wrong">${escapeHtml(t)}</span><span class="w-miss">(${escapeHtml(o)})</span>`);
+      fullWrong++; lastResultMistakeWords.push(o); i++; j++;
+    } else if (o) {
+      diffParts.push(`<span class="w-miss">[${escapeHtml(o)}]</span>`);
+      fullMiss++; lastResultMistakeWords.push(o); i++;
+    } else {
+      diffParts.push(`<span class="w-extra">+${escapeHtml(t)}</span>`);
+      fullExtra++; j++;
+    }
+  }
+
+  const totalMistakes = fullMiss + fullWrong + fullExtra + halfMistakes * 0.5;
+  const accuracy = origWords.length ? Math.max(0, ((origWords.length - totalMistakes) / origWords.length) * 100) : 0;
+  const elapsedMin = Math.max(0.2, (Date.now() - examStartTime) / 60000);
+  const netWpm = Math.round(typedWords.length / elapsedMin);
+  const grade = accuracy >= 95 ? '🏆 DISTINCTION' : accuracy >= 90 ? '✅ QUALIFIED' : '⚠️ NEEDS PRACTICE';
+
+  document.getElementById('resTestTitle').textContent = activeExamTest.title;
+  document.getElementById('resStudentMeta').textContent = `${currentUser.name} (${currentUser.mobile}) • ${new Date().toLocaleString()}${autoFlag ? ' • Auto-Submitted' : ''}`;
+  document.getElementById('resAccuracy').textContent = accuracy.toFixed(2) + '%';
+  document.getElementById('resWpm').textContent = netWpm + ' WPM';
+  document.getElementById('resMistakes').textContent = totalMistakes.toFixed(1);
+  document.getElementById('resGrade').textContent = grade;
+  document.getElementById('resBreakdown').innerHTML = `
+    <span class="badge badge-free">Correct: ${correct}</span>
+    <span class="badge badge-locked">Wrong (1.0): ${fullWrong}</span>
+    <span class="badge badge-locked">Missing (1.0): ${fullMiss}</span>
+    <span class="badge badge-hindi">Extra (1.0): ${fullExtra}</span>
+    <span class="badge badge-active">Half/Matra/Punct (0.5): ${halfMistakes}</span>
+  `;
+  document.getElementById('resDiffHtml').innerHTML = diffParts.join(' ');
+  document.getElementById('resOriginalBox').innerHTML = `
+    <div>${escapeHtml(activeExamTest.passage)}</div>
+    ${activeExamTest.drivePdf ? `<div style="margin-top:10px;"><a class="btn btn-sm btn-success" href="${activeExamTest.drivePdf}" target="_blank">📄 Outline PDF Now Unlocked!</a></div>` : ''}
+  `;
+
+  // Update User History, Streak & All-India Leaderboard
+  const today = new Date().toISOString().slice(0, 10);
+  if (currentUser.lastPracticeDate !== today) {
+    currentUser.streak = (currentUser.streak || 0) + 1;
+    currentUser.lastPracticeDate = today;
+  }
+  const rec = {
+    id: 'res_' + Date.now(), date: today, testId: activeExamTest.id, testTitle: activeExamTest.title,
+    wpm: netWpm, accuracy: Number(accuracy.toFixed(2)), mistakes: Number(totalMistakes.toFixed(1)),
+    remark: ''
+  };
+  currentUser.history = currentUser.history || [];
+  currentUser.history.unshift(rec);
+  DB.leaderboard.push({
+    mobile: currentUser.mobile, name: currentUser.name, testTitle: activeExamTest.title,
+    wpm: netWpm, accuracy: Number(accuracy.toFixed(2)), mistakes: Number(totalMistakes.toFixed(1)), ts: Date.now()
+  });
+  DB.leaderboard.sort((a, b) => b.accuracy - a.accuracy || b.wpm - a.wpm);
+  DB.leaderboard = DB.leaderboard.slice(0, 100);
+  saveDB();
+
+  showExamPhase(4);
+  if (accuracy >= 93) launchConfetti();
+}
+
+function saveResultMistakesToHardWords() {
+  if (!lastResultMistakeWords.length) return toast('Koi mistake nahi — shabash! 🎉', 'ok');
+  const unique = [...new Set(lastResultMistakeWords.map(w => w.trim()).filter(w => w.length > 1))];
+  currentUser.hardWords = currentUser.hardWords || [];
+  let added = 0;
+  unique.forEach(word => {
+    if (!currentUser.hardWords.some(x => x.word === word)) {
+      currentUser.hardWords.unshift({ id: 'hw_' + Date.now() + Math.random(), word, note: 'From: ' + activeExamTest.title, lang: activeExamTest.lang, mastered: false });
+      added++;
+    }
+  });
+  saveDB();
+  toast(`🧠 ${added} Kathin Shabd aapke Hard Words Lab mein save ho gaye!`, 'ok');
+}
+
+/* ==================== UNLIMITED TYPING STUDIO ==================== */
+const TYPING_BANKS = {
+  hindi: {
+    easy: 'भारत एक महान देश है। यहाँ की संस्कृति और परंपरा बहुत प्राचीन है। हमें प्रतिदिन समय पर उठकर अभ्यास करना चाहिए। मेहनत करने से हर कठिन कार्य आसान हो जाता है।',
+    medium: 'प्रतियोगी परीक्षाओं में सफलता प्राप्त करने के लिए नियमित टाइपिंग और शॉर्टहैंड का अभ्यास अत्यंत आवश्यक है। शुद्ध वर्तनी, एकाग्रता और गति के संतुलन से ही उत्कृष्ट परिणाम मिलता है।',
+    hard: 'संवैधानिक प्रावधानों के अंतर्गत उच्च न्यायालय एवं अधीनस्थ न्यायालयों की कार्यप्रणाली में पारदर्शिता, उत्तरदायित्व तथा त्वरित न्याय सुनिश्चित करना प्रत्येक प्रशासनिक अधिकारी का प्राथमिक दायित्व है।'
+  },
+  english: {
+    easy: 'Practice makes a person perfect. Daily typing for thirty minutes improves both speed and accuracy without stress. Keep your fingers relaxed on the home row keys.',
+    medium: 'Stenography and fast computer typing are essential skills for government clerical and court examinations. Maintain steady rhythm and avoid looking down at the keyboard.',
+    hard: 'Notwithstanding any administrative circular issued heretofore, the constitutional jurisprudence emphasizes accountability, procedural fairness, and expeditious adjudication of disputes.'
+  }
+};
+
+let tpWords = [], tpTimerInt = null, tpSecLeft = 300, tpStarted = false, tpStartTs = 0;
+
+function initTypingPassage() {
+  const langKey = document.getElementById('tpLang').value;
+  const diff = document.getElementById('tpDiff').value;
+  const baseText = langKey === 'english' ? TYPING_BANKS.english[diff] : TYPING_BANKS.hindi[diff];
+  // Repeat 4x initially and auto-extend infinitely when user nears end!
+  tpWords = (baseText + ' ' + baseText + ' ' + baseText + ' ' + baseText).split(/\s+/);
+  document.getElementById('tpInput').classList.toggle('font-kruti', langKey === 'hindi_kruti');
+  resetTypingTest();
+}
+
+function resetTypingTest() {
+  clearInterval(tpTimerInt);
+  tpStarted = false;
+  const dur = Number(document.getElementById('tpDuration').value);
+  tpSecLeft = dur;
+  document.getElementById('tpTimer').textContent = dur === 0 ? '∞' : `${String(Math.floor(dur / 60)).padStart(2,'0')}:00`;
+  document.getElementById('tpInput').value = '';
+  document.getElementById('tpLiveWpm').textContent = '0 WPM';
+  document.getElementById('tpLiveAcc').textContent = '100%';
+  renderTypingHighlight();
+}
+
+function renderTypingHighlight() {
+  const typed = document.getElementById('tpInput').value.split(/\s+/);
+  const idx = Math.max(0, typed.length - 1);
+  // Infinite auto-extend so passage NEVER runs out!
+  if (idx > tpWords.length - 25) {
+    const langKey = document.getElementById('tpLang').value;
+    const diff = document.getElementById('tpDiff').value;
+    const extra = (langKey === 'english' ? TYPING_BANKS.english[diff] : TYPING_BANKS.hindi[diff]).split(/\s+/);
+    tpWords = tpWords.concat(extra, extra);
+  }
+  const start = Math.max(0, idx - 12);
+  const slice = tpWords.slice(start, start + 55);
+  let correct = 0, checked = 0;
+  for (let k = 0; k < idx; k++) {
+    checked++;
+    if (typed[k] === tpWords[k]) correct++;
+  }
+  const acc = checked ? Math.round((correct / checked) * 100) : 100;
+  const mins = tpStarted ? Math.max(0.1, (Date.now() - tpStartTs) / 60000) : 1;
+  const wpm = tpStarted ? Math.round(checked / mins) : 0;
+  document.getElementById('tpLiveWpm').textContent = wpm + ' WPM';
+  document.getElementById('tpLiveAcc').textContent = acc + '%';
+
+  document.getElementById('tpPassageBox').innerHTML = slice.map((w, i) => {
+    const abs = start + i;
+    if (abs < idx) return `<span class="${typed[abs] === w ? 'tp-done' : 'tp-err'}">${escapeHtml(w)}</span>`;
+    if (abs === idx) return `<span class="tp-curr">${escapeHtml(w)}</span>`;
+    return `<span>${escapeHtml(w)}</span>`;
+  }).join(' ');
+}
+
+document.getElementById('tpInput').addEventListener('input', () => {
+  if (!tpStarted) {
+    tpStarted = true;
+    tpStartTs = Date.now();
+    const dur = Number(document.getElementById('tpDuration').value);
+    if (dur > 0) {
+      tpTimerInt = setInterval(() => {
+        tpSecLeft--;
+        const m = Math.floor(Math.max(0, tpSecLeft) / 60), s = Math.max(0, tpSecLeft) % 60;
+        document.getElementById('tpTimer').textContent = `${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
+        if (tpSecLeft <= 0) {
+          clearInterval(tpTimerInt);
+          toast('⏱️ Typing Test Time Complete! Great Job!', 'ok');
+        }
+      }, 1000);
+    }
+  }
+  renderTypingHighlight();
+});
+attachInscriptHandler(
+  document.getElementById('tpInput'),
+  () => document.getElementById('tpLang').value === 'hindi' ? 'inscript' : 'normal',
+  () => tpBackspaceEnabled
+);
+function toggleTpBackspace() {
+  tpBackspaceEnabled = !tpBackspaceEnabled;
+  document.getElementById('tpBsBtn').textContent = tpBackspaceEnabled ? '⌫ ON' : '⌫ OFF';
+}
+function leaveTypingStudio() {
+  clearInterval(tpTimerInt);
+  navigate('dashboard');
+}
+
+/* ==================== HARD WORDS VAULT & PRACTICE LAB ==================== */
+let currentHwFilter = 'pending';
+let hwDrillWords = [], hwDrillIdx = 0, hwDrillRepeats = 5, hwDrillDoneCount = 0;
+
+function addHardWordManual() {
+  const w = document.getElementById('hwWordInput').value.trim();
+  const note = document.getElementById('hwNoteInput').value.trim();
+  const lang = document.getElementById('hwLangInput').value;
+  if (!w) return toast('Shabd likhein!', 'err');
+  currentUser.hardWords = currentUser.hardWords || [];
+  currentUser.hardWords.unshift({ id: 'hw_' + Date.now(), word: w, note, lang, mastered: false });
+  document.getElementById('hwWordInput').value = '';
+  document.getElementById('hwNoteInput').value = '';
+  saveDB();
+  renderHardWords(currentHwFilter);
+  toast('🧠 Hard Word Saved!', 'ok');
+}
+
+function renderHardWords(filter, btn) {
+  currentHwFilter = filter || currentHwFilter;
+  if (btn) {
+    btn.parentElement.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+  }
+  const list = (currentUser.hardWords || []).filter(x => {
+    if (currentHwFilter === 'pending') return !x.mastered;
+    if (currentHwFilter === 'mastered') return x.mastered;
+    return true;
+  });
+  const wrap = document.getElementById('hardWordsList');
+  if (!list.length) {
+    wrap.innerHTML = `<p style="color:var(--muted);">Yahan abhi koi shabd nahi hai. Upar se naya shabd jodein ya Exam Result se 1-click save karein!</p>`;
+    return;
+  }
+  wrap.innerHTML = list.map(item => `
+    <div class="stat-card" style="${item.mastered ? 'opacity:0.75;border-color:var(--success);' : ''}">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <span class="badge ${item.lang === 'Hindi' ? 'badge-hindi' : 'badge-english'}">${item.lang}</span>
+        <div style="display:flex;gap:4px;" class="no-print">
+          <button class="btn btn-sm" onclick="toggleHardWordMastered('${item.id}')">${item.mastered ? '↩️' : '✅'}</button>
+          <button class="btn btn-sm btn-danger" onclick="deleteHardWord('${item.id}')">🗑️</button>
+        </div>
+      </div>
+      <div style="font-size:19px;font-weight:900;margin-top:6px;">${escapeHtml(item.word)}</div>
+      <div style="font-size:12px;color:var(--muted);">${escapeHtml(item.note || 'Shorthand / Vartani Practice')}</div>
+    </div>
+  `).join('');
+}
+
+function toggleHardWordMastered(id) {
+  const item = (currentUser.hardWords || []).find(x => x.id === id);
+  if (item) { item.mastered = !item.mastered; saveDB(); renderHardWords(currentHwFilter); }
+}
+function deleteHardWord(id) {
+  currentUser.hardWords = (currentUser.hardWords || []).filter(x => x.id !== id);
+  saveDB(); renderHardWords(currentHwFilter);
+}
+
+function startHardWordsDrill(reps) {
+  hwDrillWords = (currentUser.hardWords || []).filter(x => !x.mastered);
+  if (!hwDrillWords.length) return toast('Pehle kuch Pending Hard Words add karein!', 'err');
+  hwDrillIdx = 0; hwDrillRepeats = reps; hwDrillDoneCount = 0;
+  document.getElementById('hwDrillBox').style.display = 'block';
+  updateHwDrillUI();
+  document.getElementById('hwDrillInput').focus();
+}
+function updateHwDrillUI() {
+  const curr = hwDrillWords[hwDrillIdx];
+  if (!curr) {
+    document.getElementById('hwDrillBox').style.display = 'none';
+    launchConfetti();
+    return toast('🏆 Shabash! Saare Hard Words ka Repeat Drill poora hua!', 'ok');
+  }
+  document.getElementById('hwDrillTarget').textContent = curr.word;
+  document.getElementById('hwDrillProgress').textContent = `${hwDrillDoneCount} / ${hwDrillRepeats} (Word ${hwDrillIdx + 1}/${hwDrillWords.length})`;
+  document.getElementById('hwDrillInput').value = '';
+}
+document.getElementById('hwDrillInput').addEventListener('keydown', (e) => {
+  playKeyClick();
+  if (e.key === 'Enter' || e.key === ' ') {
+    e.preventDefault();
+    const val = e.target.value.trim();
+    const target = hwDrillWords[hwDrillIdx]?.word;
+    if (val === target) {
+      hwDrillDoneCount++;
+      if (hwDrillDoneCount >= hwDrillRepeats) { hwDrillIdx++; hwDrillDoneCount = 0; }
+      updateHwDrillUI();
+    } else {
+      toast('Shuddh vartani match nahi hui — dobara try karein!', 'err');
+    }
+  }
+});
+
+function playHardWordsAudio() {
+  const words = (currentUser.hardWords || []).filter(x => !x.mastered);
+  if (!words.length) return toast('Audio dictation ke liye pehle Hard Words add karein!', 'err');
+  if (!('speechSynthesis' in window)) return toast('Voice engine available nahi hai.', 'err');
+  window.speechSynthesis.cancel();
+  toast('🔊 Hard Words Audio Dictation Shuru! Copy-pen lekar likhein.', 'ok');
+  words.slice(0, 30).forEach(item => {
+    const u = new SpeechSynthesisUtterance(item.word + ' ... ');
+    u.lang = item.lang === 'Hindi' ? 'hi-IN' : 'en-IN';
+    u.rate = 0.78;
+    window.speechSynthesis.speak(u);
+  });
+}
+
+/* ==================== LEADERBOARD ==================== */
+function renderLeaderboard() {
+  const tb = document.getElementById('leaderboardTbody');
+  if (!DB.leaderboard.length) {
+    tb.innerHTML = `<tr><td colspan="6" style="text-align:center;color:var(--muted);">Abhi koi exam result submit nahi hua hai. Pehla topper baniye! 🏆</td></tr>`;
+    return;
+  }
+  tb.innerHTML = DB.leaderboard.map((r, i) => `
+    <tr>
+      <td><b>${i === 0 ? '🥇' : i === 1 ? '🥈' : i === 2 ? '🥉' : '#' + (i + 1)}</b></td>
+      <td><b>${escapeHtml(r.name)}</b></td>
+      <td>${escapeHtml(r.testTitle)}</td>
+      <td><b>${r.wpm}</b></td>
+      <td><span class="badge badge-free">${r.accuracy}%</span></td>
+      <td>${r.mistakes}</td>
+    </tr>
+  `).join('');
+}
+
+/* ==================== GROUP CHAT (6-LAYER ANTI-KAND SHIELD) ==================== */
+const BAD_WORDS_REGEX = /\b(madarchod|bhenchod|behenchod|bhosdike|bhosda|chutiya|chutiye|gandu|gaandu|harami|haramkhor|kamina|kamine|lund|chut|randi|saala|sala|kutte|kamina|fuck|fucking|bitch|asshole|bastard|dick|pussy|porn|sex|xxx)\b|मादरचोद|बहनचोद|भोसड़ी|चूतिया|गांडू|हरामी|रंडी|लंड/i;
+const LINK_PROMO_REGEX = /(https?:\/\/|www\.|t\.me\/|telegram|wa\.me\/|youtu\.be|youtube\.com|instagram\.com|\.com|\.in|\.net|@\w{3,}|\b\d{10}\b)/i;
+
+function renderChat() {
+  const box = document.getElementById('chatMessagesBox');
+  const locked = DB.adminConfig.chatAdminOnly;
+  document.getElementById('chatLockedNotice').style.display = locked ? 'block' : 'none';
+  const btn = document.getElementById('chatLockToggleBtn');
+  if (btn) btn.textContent = locked ? '🔒 Only-Admin: ON' : '🔓 Only-Admin: OFF';
+
+  box.innerHTML = (DB.chat || []).slice(-60).map(m => {
+    const mine = m.mobile === currentUser.mobile;
+    return `
+      <div class="chat-msg ${mine ? 'mine' : ''} ${m.isAdmin ? 'admin-msg' : ''}">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:3px;">
+          <strong style="font-size:12px;color:${m.isAdmin ? '#b45309' : 'var(--accent)'};">${escapeHtml(m.name)}</strong>
+          <span style="font-size:10.5px;color:var(--muted);">${new Date(m.ts).toLocaleTimeString([], { hour:'2-digit', minute:'2-digit' })}</span>
+        </div>
+        <div style="font-size:13.5px;word-break:break-word;">${escapeHtml(m.text)}</div>
+        ${isAdmin() && !m.isAdmin ? `
+          <div style="margin-top:5px;display:flex;gap:6px;">
+            <button class="btn btn-sm btn-danger" style="padding:2px 7px;font-size:10.5px;" onclick="adminDeleteChat('${m.id}')">🗑️ Delete</button>
+            <button class="btn btn-sm btn-warning" style="padding:2px 7px;font-size:10.5px;" onclick="adminBanChatUser('${m.mobile}')">🔨 Ban User</button>
+          </div>` : ''}
+      </div>
+    `;
+  }).join('');
+  box.scrollTop = box.scrollHeight;
+}
+
+function sendChatMessage() {
+  const inp = document.getElementById('chatInput');
+  const txt = inp.value.trim();
+  if (!txt) return;
+  if (!isAdmin()) {
+    if (DB.adminConfig.chatAdminOnly) return toast('🔇 Chat abhi Only-Admin mode mein locked hai!', 'err');
+    if (currentUser.chatBanned) return toast('🔨 Aapko Admin ne Group Chat se ban kiya hua hai!', 'err');
+    // Layer 1: Bad-word filter
+    if (BAD_WORDS_REGEX.test(txt)) return toast('🚫 ANTI-KAND SHIELD: Abusive language strictly blocked!', 'err');
+    // Layer 2: Link / Promotion blocker
+    if (LINK_PROMO_REGEX.test(txt)) return toast('🔗 ANTI-KAND SHIELD: Links, phone numbers & promotion sirf Admin bhej sakte hain!', 'err');
+    // Layer 3: 5-second slow mode
+    const diff = Date.now() - lastChatSentTs;
+    if (diff < 5000) return toast(`⏱️ Slow Mode: ${Math.ceil((5000 - diff) / 1000)} second ruk kar bhejein!`, 'err');
+  }
+  lastChatSentTs = Date.now();
+  DB.chat.push({
+    id: 'msg_' + Date.now(), mobile: currentUser.mobile,
+    name: isAdmin() ? '👑 ♦️ ASHISH YADAV ♦️ (Admin)' : currentUser.name,
+    text: txt, ts: Date.now(), isAdmin: isAdmin()
+  });
+  if (DB.chat.length > 150) DB.chat = DB.chat.slice(-150);
+  inp.value = '';
+  saveDB();
+  renderChat();
+}
+
+function toggleChatAdminOnly() {
+  DB.adminConfig.chatAdminOnly = !DB.adminConfig.chatAdminOnly;
+  saveDB(); renderChat();
+  toast(DB.adminConfig.chatAdminOnly ? '🔒 Group Chat Locked (Only Admin)' : '🔓 Group Chat Unlocked for Students', 'ok');
+}
+function adminDeleteChat(id) {
+  DB.chat = DB.chat.filter(m => m.id !== id);
+  saveDB(); renderChat();
+  toast('🗑️ Message Deleted!', 'ok');
+}
+function adminBanChatUser(mobile) {
+  if (DB.users[mobile]) {
+    DB.users[mobile].chatBanned = true;
+    saveDB();
+    toast('🔨 User banned from Group Chat!', 'ok');
+  }
+}
+
+/* ==================== DOUBTS & DICTATION DEMANDS ==================== */
+function submitDoubt() {
+  const type = document.getElementById('doubtType').value;
+  const text = document.getElementById('doubtText').value.trim();
+  if (!text) return toast('Apna doubt ya demand likhein!', 'err');
+  DB.doubts.unshift({
+    id: 'dbt_' + Date.now(), mobile: currentUser.mobile, name: currentUser.name,
+    type, text, reply: '', ts: Date.now()
+  });
+  document.getElementById('doubtText').value = '';
+  saveDB(); renderMyDoubts();
+  toast('📩 Doubt / Demand Ashish Sir ko bhej diya gaya!', 'ok');
+}
+
+function renderMyDoubts() {
+  const mine = DB.doubts.filter(d => d.mobile === currentUser.mobile);
+  const el = document.getElementById('myDoubtsList');
+  if (!mine.length) { el.innerHTML = `<p style="color:var(--muted);font-size:13px;">Aapne abhi tak koi doubt nahi bheja hai.</p>`; return; }
+  el.innerHTML = mine.map(d => `
+    <div class="stat-card" style="margin-bottom:10px;">
+      <div style="display:flex;justify-content:space-between;"><span class="badge badge-active">${d.type}</span><span style="font-size:11px;color:var(--muted);">${new Date(d.ts).toLocaleDateString()}</span></div>
+      <div style="margin:6px 0;font-weight:700;">${escapeHtml(d.text)}</div>
+      ${d.reply ? `<div style="background:rgba(22,163,74,0.12);padding:8px;border-radius:8px;font-size:12.5px;color:#15803d;"><b>👑 Ashish Sir:</b> ${escapeHtml(d.reply)}</div>` : `<span style="font-size:11.5px;color:var(--warning);">⏳ Waiting for Sir's reply...</span>`}
+    </div>
+  `).join('');
+}
+
+/* ==================== COUPON SYSTEM (WITH CONFETTI BLAST!) & UPI PAYMENTS ==================== */
+const BASE_PRICES = {
+  hindi_shorthand: { 7: 49, 30: 149, 90: 349, 3650: 799 },
+  english_shorthand: { 7: 49, 30: 149, 90: 349, 3650: 799 },
+  typing_batch: { 7: 39, 30: 99, 90: 249, 3650: 499 },
+  combo_all: { 7: 79, 30: 249, 90: 599, 3650: 1299 }
+};
+
+function getComputedPlanPrice() {
+  const batch = document.getElementById('payBatchSelect').value;
+  const dur = document.getElementById('payDurationSelect').value;
+  let price = (BASE_PRICES[batch] && BASE_PRICES[batch][dur]) || 149;
+  if (appliedDiscountCoupon) {
+    if (appliedDiscountCoupon.type === 'discount_pct') price = Math.max(0, Math.round(price * (100 - appliedDiscountCoupon.value) / 100));
+    if (appliedDiscountCoupon.type === 'discount_flat') price = Math.max(0, price - appliedDiscountCoupon.value);
+  }
+  return price;
+}
+
+function updatePlanPriceDisplay() {
+  const price = getComputedPlanPrice();
+  document.getElementById('payAmountDisplay').textContent = '₹' + price;
+}
+
+function renderPlansPage() {
+  updatePlanPriceDisplay();
+  const mine = DB.payments.filter(p => p.mobile === currentUser.mobile);
+  const wrap = document.getElementById('myPaymentHistory');
+  wrap.innerHTML = mine.length ? `<h4 style="margin-bottom:6px;">My Payment Requests</h4>` + mine.map(p => `
+    <div style="font-size:12.5px;padding:8px;background:var(--surface-2);border-radius:8px;margin-bottom:6px;display:flex;justify-content:space-between;">
+      <span>UTR: <b>${escapeHtml(p.utr)}</b> (${p.batch}, ${p.days}d, ₹${p.amount})</span>
+      <span class="badge ${p.status === 'approved' ? 'badge-free' : p.status === 'rejected' ? 'badge-locked' : 'badge-active'}">${p.status.toUpperCase()}</span>
+    </div>
+  `).join('') : '';
+}
+
+function grantBatchDaysToUser(user, batch, days) {
+  user.access = user.access || { hindi_shorthand: 0, english_shorthand: 0, typing_batch: 0 };
+  const addMs = days * 86400000;
+  const keys = batch === 'combo_all' ? ['hindi_shorthand', 'english_shorthand', 'typing_batch'] : [batch];
+  keys.forEach(k => {
+    const base = Math.max(Date.now(), user.access[k] || 0);
+    user.access[k] = base + addMs;
+  });
+}
+
+function redeemCoupon() {
+  const code = document.getElementById('couponApplyInput').value.trim().toUpperCase();
+  if (!code) return toast('Coupon code dalein!', 'err');
+  const cp = (DB.coupons || []).find(c => c.code === code);
+  if (!cp) return toast('❌ Invalid Coupon Code!', 'err');
+  if (cp.expiry && new Date(cp.expiry + 'T23:59:59').getTime() < Date.now()) return toast('⏰ Ye coupon expire ho chuka hai!', 'err');
+  cp.usedBy = cp.usedBy || [];
+  if (cp.usedBy.includes(currentUser.mobile)) return toast('Aap ye coupon pehle use kar chuke hain!', 'err');
+  if (cp.usedBy.length >= cp.maxUses) return toast('😔 Is coupon ki usage limit poori ho chuki hai!', 'err');
+
+  cp.usedBy.push(currentUser.mobile);
+  if (cp.type === 'free_days') {
+    grantBatchDaysToUser(currentUser, cp.batch, Number(cp.value));
+    saveDB();
+    closeModal('couponModal');
+    launchConfetti();
+    toast(`🎉 CONGRATULATIONS! ${cp.value} Days (${cp.batch.replace('_',' ')}) Auto-Unlocked! 🔥`, 'ok');
+    refreshAllViews();
+    renderFolders();
+  } else {
+    appliedDiscountCoupon = cp;
+    saveDB();
+    closeModal('couponModal');
+    launchConfetti();
+    const banner = document.getElementById('activeDiscountBanner');
+    banner.style.display = 'block';
+    banner.textContent = `🎉 Coupon ${cp.code} Applied! ${cp.type === 'discount_pct' ? cp.value + '% OFF' : '₹' + cp.value + ' OFF'} — Naya discounted rate neeche update ho gaya hai!`;
+    navigate('plans');
+    toast(`🎉 Discount Coupon ${cp.code} Applied!`, 'ok');
+  }
+  document.getElementById('couponApplyInput').value = '';
+}
+
+function submitUpiPayment() {
+  const utr = document.getElementById('payUtrInput').value.trim();
+  if (!/^\d{10,16}$/.test(utr)) return toast('Valid 12-digit numeric UTR number dalein!', 'err');
+  const batch = document.getElementById('payBatchSelect').value;
+  const days = Number(document.getElementById('payDurationSelect').value);
+  const amount = getComputedPlanPrice();
+  DB.payments.unshift({
+    id: 'pay_' + Date.now(), mobile: currentUser.mobile, name: currentUser.name,
+    batch, days, amount, utr, status: 'pending', ts: Date.now()
+  });
+  document.getElementById('payUtrInput').value = '';
+  saveDB(); renderPlansPage();
+  toast('✅ UTR Submitted! Admin verify karte hi aapka batch unlock ho jayega.', 'ok');
+}
+
+function sendWhatsappPaymentReceipt() {
+  const batch = document.getElementById('payBatchSelect').value;
+  const days = document.getElementById('payDurationSelect').value;
+  const utr = document.getElementById('payUtrInput').value.trim() || 'PENDING';
+  const msg = `Namaste Ashish Sir! STENO1137 Payment Receipt:%0AName: ${currentUser.name}%0AMobile: ${currentUser.mobile}%0ABatch: ${batch}%0APlan: ${days} Days%0AAmount: ₹${getComputedPlanPrice()}%0AUTR: ${utr}`;
+  window.open(`https://wa.me/918318251137?text=${msg}`, '_blank');
+}
+
+/* ==================== RICH USER PROFILE & DP COMPRESSOR ==================== */
+function renderProfile() {
+  const wrap = document.getElementById('profileAvatarWrap');
+  if (currentUser.dp) wrap.innerHTML = `<img src="${currentUser.dp}" style="width:100%;height:100%;border-radius:50%;object-fit:cover;">`;
+  else wrap.textContent = (currentUser.name || 'S')[0].toUpperCase();
+
+  document.getElementById('profileNameHead').textContent = currentUser.name;
+  document.getElementById('profileMobileHead').textContent = `📱 ${currentUser.mobile} • Target: ${currentUser.target || 'SSC Steno'}`;
+  const testsLen = (currentUser.history || []).length;
+  const badge = testsLen >= 25 ? '👑 Steno Master' : testsLen >= 10 ? '🥇 Gold Aspirant' : testsLen >= 3 ? '🥈 Silver Learner' : '🥉 Bronze Starter';
+  document.getElementById('profileBadgeHead').innerHTML = `<span class="badge badge-active">${badge}</span> <span class="badge badge-hindi">${currentUser.streak || 1} Day Streak 🔥</span>`;
+
+  document.getElementById('profNameInput').value = currentUser.name || '';
+  document.getElementById('profTargetInput').value = currentUser.target || '';
+  document.getElementById('profSpeedGoal').value = currentUser.speedGoal || 100;
+  document.getElementById('profNewPass').value = '';
+
+  document.getElementById('profPassesBox').innerHTML = `
+    <div class="stat-card">
+      <div style="font-weight:800;margin-bottom:6px;">Active Course Access</div>
+      <div style="font-size:13px;">🇮🇳 Hindi Shorthand: <b>${formatExpiry(currentUser.access?.hindi_shorthand)}</b></div>
+      <div style="font-size:13px;">🇬🇧 English Shorthand: <b>${formatExpiry(currentUser.access?.english_shorthand)}</b></div>
+      <div style="font-size:13px;">⌨️ Typing Batch: <b>${formatExpiry(currentUser.access?.typing_batch)}</b></div>
+    </div>
+  `;
+  const devs = currentUser.devices || [];
+  document.getElementById('profDevicesBox').innerHTML = `
+    <div class="stat-card">
+      <div style="font-weight:800;margin-bottom:4px;">📱 Registered Devices (${devs.length}/3)</div>
+      ${devs.map((d, i) => `<div style="font-size:12px;color:var(--muted);">${i + 1}. ${d.label} (${d.id.slice(0, 12)})</div>`).join('')}
+    </div>
+  `;
+
+  const bms = (currentUser.bookmarks || []).map(id => DB.tests.find(t => t.id === id)).filter(Boolean);
+  document.getElementById('profBookmarksBox').innerHTML = bms.length ?
+    bms.map(t => `<div style="display:flex;justify-content:space-between;align-items:center;padding:6px 0;border-bottom:1px solid var(--border);font-size:13px;">
+      <span>⭐ ${escapeHtml(t.title)}</span><button class="btn btn-sm btn-primary" onclick="launchExam('${t.id}')">Start</button></div>`).join('') :
+    `<p style="font-size:12.5px;color:var(--muted);">No bookmarked tests yet.</p>`;
+
+  const hist = currentUser.history || [];
+  document.getElementById('profHistoryTbody').innerHTML = hist.length ?
+    hist.map(h => `<tr><td>${h.date}</td><td>${escapeHtml(h.testTitle)}</td><td><b>${h.wpm}</b></td><td>${h.accuracy}%</td><td>${h.mistakes}</td><td style="color:var(--accent);font-weight:700;">${escapeHtml(h.remark || '—')}</td></tr>`).join('') :
+    `<tr><td colspan="6" style="text-align:center;color:var(--muted);">Abhi koi test attempt nahi kiya hai.</td></tr>`;
+}
+
+function handleDpUpload(ev) {
+  const file = ev.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = (e) => {
+    const img = new Image();
+    img.onload = () => {
+      const c = document.createElement('canvas');
+      c.width = 180; c.height = 180;
+      const ctx = c.getContext('2d');
+      const minSide = Math.min(img.width, img.height);
+      const sx = (img.width - minSide) / 2, sy = (img.height - minSide) / 2;
+      ctx.drawImage(img, sx, sy, minSide, minSide, 0, 0, 180, 180);
+      currentUser.dp = c.toDataURL('image/jpeg', 0.72);
+      saveDB(); refreshAllViews(); renderProfile();
+      toast('📸 Profile DP Updated!', 'ok');
+    };
+    img.src = e.target.result;
+  };
+  reader.readAsDataURL(file);
+}
+
+async function saveUserProfile() {
+  const name = document.getElementById('profNameInput').value.trim();
+  const target = document.getElementById('profTargetInput').value.trim();
+  const goal = Number(document.getElementById('profSpeedGoal').value) || 100;
+  const np = document.getElementById('profNewPass').value;
+  if (name) currentUser.name = name;
+  currentUser.target = target;
+  currentUser.speedGoal = goal;
+  if (np && np.length >= 4 && !isAdmin()) currentUser.passHash = await sha256Hex(np);
+  saveDB(); refreshAllViews(); renderProfile();
+  toast('💾 Profile Saved!', 'ok');
+}
+
+function renderAlertsModal() {
+  const list = currentUser?.alerts || [];
+  document.getElementById('alertsListBox').innerHTML = list.length ?
+    list.map(a => `<div class="stat-card" style="margin-bottom:8px;${a.read ? '' : 'border-color:var(--accent);'}">
+      <div style="font-size:13px;font-weight:700;">${escapeHtml(a.text)}</div>
+      <div style="font-size:11px;color:var(--muted);">${new Date(a.ts).toLocaleString()}</div>
+    </div>`).join('') :
+    `<p style="color:var(--muted);">No personal alerts yet.</p>`;
+}
+function markAlertsRead() {
+  (currentUser.alerts || []).forEach(a => a.read = true);
+  saveDB(); refreshAllViews();
+}
+
+/* ==================== ADMIN COMMAND CENTER (100% ADMIN-ONLY) ==================== */
+function switchAdminTab(name) {
+  document.querySelectorAll('.admin-panel-tab').forEach(el => el.style.display = 'none');
+  document.querySelectorAll('[id^="atab-"]').forEach(b => b.classList.remove('active'));
+  document.getElementById('adminTab-' + name).style.display = 'block';
+  document.getElementById('atab-' + name).classList.add('active');
+  renderAdminAll();
+}
+
+function renderAdminAll() {
+  if (!isAdmin()) return;
+  const usersArr = Object.values(DB.users).filter(u => u.mobile !== ADMIN_MOBILE);
+  const now = Date.now();
+  document.getElementById('admTotalUsers').textContent = usersArr.length;
+  document.getElementById('admOnlineUsers').textContent = usersArr.filter(u => (now - (u.lastOnline || 0)) < 600000).length + 1;
+  document.getElementById('admPendingPays').textContent = DB.payments.filter(p => p.status === 'pending').length;
+  document.getElementById('admPendingDoubts').textContent = DB.doubts.filter(d => !d.reply).length;
+
+  // Expiring in 3 days
+  const expEl = document.getElementById('admExpiringList');
+  const soon = usersArr.filter(u => {
+    const vals = Object.values(u.access || {});
+    return vals.some(ts => ts > now && ts < now + 3 * 86400000);
+  });
+  expEl.innerHTML = soon.length ? soon.map(u => `<div style="padding:6px 0;border-bottom:1px solid var(--border);font-size:13px;">⏳ <b>${escapeHtml(u.name)}</b> (${u.mobile})</div>`).join('') :
+    `<p style="color:var(--muted);font-size:13px;">Agle 3 din mein koi pass expire nahi ho raha.</p>`;
+
+  // Publisher Folder Dropdown & Folder Manager
+  const sel = document.getElementById('pubFolderSelect');
+  sel.innerHTML = DB.folders.map(f => `<option value="${f.id}">${f.adminOnly ? '🕵️‍♂️ [DRAFT] ' : ''}${escapeHtml(f.name)}</option>`).join('');
+
+  document.getElementById('admFoldersManagerList').innerHTML = DB.folders.map(f => `
+    <div style="display:flex;justify-content:space-between;align-items:center;padding:8px;background:var(--surface-2);border-radius:10px;margin-bottom:8px;gap:8px;flex-wrap:wrap;">
+      <div>
+        <strong style="font-size:13.5px;">${escapeHtml(f.name)}</strong>
+        <div style="font-size:11.5px;color:var(--muted);">${f.category} • ${f.adminOnly ? '🔒 Admin-Only Draft' : '🌐 Visible to Users'}</div>
+      </div>
+      <div style="display:flex;gap:5px;">
+        <button class="btn btn-sm" onclick="openFolderModal('${f.id}')">✏️ Edit</button>
+        <button class="btn btn-sm btn-danger" onclick="deleteFolderById('${f.id}')">🗑️</button>
+      </div>
+    </div>
+  `).join('');
+
+  renderAdminUsers();
+  renderAdminPaymentsAndCoupons();
+  renderAdminDoubtsAndLogs();
+}
+
+function sendBroadcastNotice() {
+  const txt = document.getElementById('admBroadcastInput').value.trim();
+  if (!txt) return toast('Notice message likhein!', 'err');
+  DB.adminConfig.broadcast = txt;
+  saveDB(); refreshAllViews();
+  toast('📢 Live Notice Sabhi Users ko Bhej Diya Gaya!', 'ok');
+}
+function clearBroadcastNotice() {
+  DB.adminConfig.broadcast = '';
+  saveDB(); refreshAllViews();
+  toast('Notice cleared.', 'ok');
+}
+
+// Folder CRUD (Admin Only)
+function openFolderModal(editId) {
+  if (!isAdmin()) return;
+  document.getElementById('editFolderId').value = editId || '';
+  if (editId) {
+    const f = DB.folders.find(x => x.id === editId);
+    document.getElementById('folderModalHeading').textContent = '✏️ Edit / Rename Folder';
+    document.getElementById('fldName').value = f.name;
+    document.getElementById('fldDesc').value = f.desc || '';
+    document.getElementById('fldCategory').value = f.category;
+    document.getElementById('fldAdminOnly').checked = !!f.adminOnly;
+  } else {
+    document.getElementById('folderModalHeading').textContent = '📁 Create New Folder';
+    document.getElementById('fldName').value = '';
+    document.getElementById('fldDesc').value = '';
+    document.getElementById('fldCategory').value = 'hindi_shorthand';
+    document.getElementById('fldAdminOnly').checked = false;
+  }
+  openModal('folderModal');
+}
+function editCurrentFolder() { if (openedFolderId) openFolderModal(openedFolderId); }
+function deleteCurrentFolder() { if (openedFolderId) deleteFolderById(openedFolderId); }
+
+function saveFolderModal() {
+  if (!isAdmin()) return;
+  const id = document.getElementById('editFolderId').value;
+  const name = document.getElementById('fldName').value.trim();
+  const desc = document.getElementById('fldDesc').value.trim();
+  const category = document.getElementById('fldCategory').value;
+  const adminOnly = document.getElementById('fldAdminOnly').checked;
+  if (!name) return toast('Folder name zaroori hai!', 'err');
+  if (id) {
+    const f = DB.folders.find(x => x.id === id);
+    if (f) Object.assign(f, { name, desc, category, adminOnly });
+  } else {
+    DB.folders.push({ id: 'fld_' + Date.now(), name, desc, category, adminOnly });
+  }
+  saveDB(); closeModal('folderModal'); renderFolders(); renderAdminAll();
+  toast('📁 Folder Saved!', 'ok');
+}
+
+function deleteFolderById(id) {
+  if (!isAdmin()) return;
+  if (!confirm('Is folder aur iske andar ke sabhi tests delete karein?')) return;
+  DB.folders = DB.folders.filter(f => f.id !== id);
+  DB.tests = DB.tests.filter(t => t.folderId !== id);
+  if (openedFolderId === id) closeFolderView();
+  saveDB(); renderFolders(); renderAdminAll();
+  toast('🗑️ Folder Deleted!', 'ok');
+}
+
+function openQuickPublishForFolder() {
+  navigate('admin');
+  switchAdminTab('publish');
+  if (openedFolderId) document.getElementById('pubFolderSelect').value = openedFolderId;
+}
+
+function loadTxtIntoPublisher(ev) {
+  const f = ev.target.files[0];
+  if (!f) return;
+  const r = new FileReader();
+  r.onload = e => { document.getElementById('pubPassage').value = e.target.result; toast('📄 Text file loaded!', 'ok'); };
+  r.readAsText(f);
+}
+
+function publishNewExamTest() {
+  if (!isAdmin()) return;
+  const folderId = document.getElementById('pubFolderSelect').value;
+  const title = document.getElementById('pubTitle').value.trim();
+  const lang = document.getElementById('pubLang').value;
+  const wpm = Number(document.getElementById('pubWpm').value) || 80;
+  const mediaUrl = document.getElementById('pubMediaUrl').value.trim();
+  const drivePdf = document.getElementById('pubDrivePdf').value.trim();
+  const dictMin = Number(document.getElementById('pubDictMin').value) || 5;
+  const typeMin = Number(document.getElementById('pubTypeMin').value) || 35;
+  const schedVal = document.getElementById('pubSchedule').value;
+  const scheduleTs = schedVal ? new Date(schedVal).getTime() : 0;
+  const passage = document.getElementById('pubPassage').value.trim();
+  const lockPassage = document.getElementById('pubLockPassage').checked;
+  const isLiveMock = document.getElementById('pubIsLiveMock').checked;
+
+  if (!folderId || !title || !passage) return toast('Folder, Title aur Original Text Passage zaroori hai!', 'err');
+  DB.tests.unshift({
+    id: 'tst_' + Date.now(), folderId, title, lang, wpm, dictMin, typeMin,
+    mediaUrl, drivePdf, scheduleTs, lockPassage, isLiveMock, passage
+  });
+  document.getElementById('pubTitle').value = '';
+  document.getElementById('pubMediaUrl').value = '';
+  document.getElementById('pubDrivePdf').value = '';
+  document.getElementById('pubPassage').value = '';
+  saveDB(); renderAdminAll(); renderDashboard();
+  toast('🚀 Exam Test Published! Sabhi eligible students ke Exam Mode mein live ho gaya!', 'ok');
+}
+
+function deleteTest(id) {
+  if (!isAdmin()) return;
+  if (!confirm('Is test ko delete karein?')) return;
+  DB.tests = DB.tests.filter(t => t.id !== id);
+  saveDB();
+  if (openedFolderId) renderOpenedFolderTests();
+  renderDashboard();
+  toast('🗑️ Test Deleted!', 'ok');
+}
+
+// Users, 3-Device Reset & Language-Wise Access Control
+function renderAdminUsers() {
+  const q = (document.getElementById('admUserSearch')?.value || '').toLowerCase();
+  const list = Object.values(DB.users).filter(u => u.mobile !== ADMIN_MOBILE && (u.name.toLowerCase().includes(q) || u.mobile.includes(q)));
+  const el = document.getElementById('admUsersList');
+  if (!list.length) { el.innerHTML = `<p style="color:var(--muted);">Abhi koi student register nahi hua hai.</p>`; return; }
+
+  el.innerHTML = list.map(u => `
+    <div class="stat-card" style="margin-bottom:10px;${u.blocked ? 'border-color:var(--danger);' : ''}">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+        <div>
+          <strong style="font-size:15px;">${escapeHtml(u.name)}</strong> (${u.mobile})
+          ${u.blocked ? '<span class="badge badge-locked">BLOCKED</span>' : '<span class="badge badge-free">ACTIVE</span>'}
+          <span class="badge badge-active">📱 Devices: ${(u.devices || []).length}/3</span>
+        </div>
+        <div style="display:flex;gap:5px;flex-wrap:wrap;">
+          <button class="btn btn-sm btn-warning" onclick="admResetDevices('${u.mobile}')">🔄 Reset Devices (0/3)</button>
+          <button class="btn btn-sm ${u.blocked ? 'btn-success' : 'btn-danger'}" onclick="admToggleBlock('${u.mobile}')">${u.blocked ? '🔓 Unblock' : '🚫 Block'}</button>
+          <button class="btn btn-sm" onclick="admSendAlert('${u.mobile}')">🔔 Alert</button>
+          <button class="btn btn-sm" onclick="admPinTopper('${u.mobile}')">🌟 Pin Topper</button>
+        </div>
+      </div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px;font-size:12px;">
+        <span>🇮🇳 Hindi: <b>${formatExpiry(u.access?.hindi_shorthand)}</b></span> |
+        <span>🇬🇧 English: <b>${formatExpiry(u.access?.english_shorthand)}</b></span> |
+        <span>⌨️ Typing: <b>${formatExpiry(u.access?.typing_batch)}</b></span>
+      </div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px;">
+        <button class="btn btn-sm btn-primary" onclick="admGrantBatch('${u.mobile}','hindi_shorthand',30)">+30d Hindi</button>
+        <button class="btn btn-sm btn-primary" onclick="admGrantBatch('${u.mobile}','english_shorthand',30)">+30d English</button>
+        <button class="btn btn-sm btn-primary" onclick="admGrantBatch('${u.mobile}','typing_batch',30)">+30d Typing</button>
+        <button class="btn btn-sm btn-success" onclick="admGrantBatch('${u.mobile}','combo_all',3650)">👑 Lifetime Combo</button>
+        <button class="btn btn-sm btn-danger" onclick="admRevokeAll('${u.mobile}')">🔒 Lock All</button>
+      </div>
+    </div>
+  `).join('');
+}
+
+function admResetDevices(mobile) {
+  if (!DB.users[mobile]) return;
+  DB.users[mobile].devices = [];
+  saveDB(); renderAdminUsers();
+  toast('🔄 User Devices Reset to 0/3!', 'ok');
+}
+function admToggleBlock(mobile) {
+  if (!DB.users[mobile]) return;
+  DB.users[mobile].blocked = !DB.users[mobile].blocked;
+  saveDB(); renderAdminUsers();
+  toast(DB.users[mobile].blocked ? '🚫 User Blocked!' : '🔓 User Unblocked!', 'ok');
+}
+function admGrantBatch(mobile, batch, days) {
+  const u = DB.users[mobile];
+  if (!u) return;
+  grantBatchDaysToUser(u, batch, days);
+  u.alerts = u.alerts || [];
+  u.alerts.unshift({ id: 'al_' + Date.now(), text: `🎉 Admin ne aapka ${batch.replace('_',' ')} batch (${days >= 3650 ? 'Lifetime' : days + ' Days'}) unlock kar diya!`, ts: Date.now(), read: false });
+  saveDB(); renderAdminUsers();
+  toast(`✅ ${batch} Unlocked for ${u.name}!`, 'ok');
+}
+function admRevokeAll(mobile) {
+  const u = DB.users[mobile];
+  if (!u) return;
+  u.access = { hindi_shorthand: 0, english_shorthand: 0, typing_batch: 0 };
+  saveDB(); renderAdminUsers();
+  toast('🔒 All Paid Batches Locked for ' + u.name, 'ok');
+}
+function admSendAlert(mobile) {
+  const u = DB.users[mobile];
+  const msg = prompt(`Personal Alert / Remark for ${u.name}:`);
+  if (!msg) return;
+  u.alerts = u.alerts || [];
+  u.alerts.unshift({ id: 'al_' + Date.now(), text: '👑 Ashish Sir: ' + msg, ts: Date.now(), read: false });
+  if (u.history && u.history[0]) u.history[0].remark = msg;
+  saveDB();
+  toast('🔔 Personal Alert Sent!', 'ok');
+}
+function admPinTopper(mobile) {
+  const u = DB.users[mobile];
+  const latest = (u.history && u.history[0]) || { wpm: u.speedGoal || 90, accuracy: 96.5 };
+  DB.adminConfig.toppers = DB.adminConfig.toppers || [];
+  DB.adminConfig.toppers.unshift({ name: u.name, wpm: latest.wpm, acc: latest.accuracy, badge: '🌟 Topper of the Week' });
+  DB.adminConfig.toppers = DB.adminConfig.toppers.slice(0, 3);
+  saveDB(); renderDashboard();
+  toast('🌟 Pinned to Toppers of the Week!', 'ok');
+}
+
+// Payments & Coupons Admin
+function renderAdminPaymentsAndCoupons() {
+  const pel = document.getElementById('admPaymentsList');
+  pel.innerHTML = DB.payments.length ? DB.payments.map(p => `
+    <div class="stat-card" style="margin-bottom:8px;">
+      <div><b>${escapeHtml(p.name)}</b> (${p.mobile}) — <b>₹${p.amount}</b></div>
+      <div style="font-size:12px;color:var(--muted);">Batch: <b>${p.batch}</b> | Days: <b>${p.days}</b> | UTR: <b>${escapeHtml(p.utr)}</b></div>
+      <div style="margin-top:8px;display:flex;gap:6px;align-items:center;">
+        <span class="badge ${p.status === 'approved' ? 'badge-free' : p.status === 'rejected' ? 'badge-locked' : 'badge-active'}">${p.status.toUpperCase()}</span>
+        ${p.status === 'pending' ? `
+          <button class="btn btn-sm btn-success" onclick="admApprovePayment('${p.id}')">✅ Approve &amp; Unlock</button>
+          <button class="btn btn-sm btn-danger" onclick="admRejectPayment('${p.id}')">❌ Reject</button>` : ''}
+      </div>
+    </div>
+  `).join('') : `<p style="color:var(--muted);font-size:13px;">Koi pending payment request nahi hai.</p>`;
+
+  const cel = document.getElementById('admCouponsList');
+  cel.innerHTML = (DB.coupons || []).map(c => `
+    <div style="display:flex;justify-content:space-between;align-items:center;padding:8px;background:var(--surface-2);border-radius:9px;margin-bottom:6px;font-size:12.5px;">
+      <div>
+        <b style="color:var(--accent);font-size:14px;">${escapeHtml(c.code)}</b>
+        <span> (${c.type}: ${c.value} • ${c.batch} • Used ${(c.usedBy||[]).length}/${c.maxUses})</span>
+      </div>
+      <div style="display:flex;gap:5px;">
+        <button class="btn btn-sm" onclick="copyText('${c.code}')">📋</button>
+        <button class="btn btn-sm btn-danger" onclick="deleteCoupon('${c.id}')">🗑️</button>
+      </div>
+    </div>
+  `).join('');
+}
+
+function admApprovePayment(payId) {
+  const p = DB.payments.find(x => x.id === payId);
+  if (!p) return;
+  p.status = 'approved';
+  const u = DB.users[p.mobile];
+  if (u) {
+    grantBatchDaysToUser(u, p.batch, p.days);
+    u.alerts = u.alerts || [];
+    u.alerts.unshift({ id: 'al_' + Date.now(), text: `✅ Payment UTR ${p.utr} Approved! Aapka ${p.batch.replace('_',' ')} batch unlock ho gaya hai.`, ts: Date.now(), read: false });
+  }
+  saveDB(); renderAdminAll();
+  toast('✅ Payment Approved & Batch Unlocked!', 'ok');
+}
+function admRejectPayment(payId) {
+  const p = DB.payments.find(x => x.id === payId);
+  if (!p) return;
+  p.status = 'rejected';
+  saveDB(); renderAdminAll();
+  toast('❌ Payment Rejected.', 'err');
+}
+
+function createCoupon() {
+  const code = document.getElementById('cpCode').value.trim().toUpperCase();
+  const type = document.getElementById('cpType').value;
+  const value = Number(document.getElementById('cpValue').value) || 7;
+  const batch = document.getElementById('cpBatch').value;
+  const maxUses = Number(document.getElementById('cpMaxUses').value) || 50;
+  const expiry = document.getElementById('cpExpiry').value;
+  if (!code) return toast('Coupon code likhein!', 'err');
+  DB.coupons.unshift({ id: 'cp_' + Date.now(), code, type, value, batch, maxUses, usedBy: [], expiry });
+  document.getElementById('cpCode').value = '';
+  saveDB(); renderAdminPaymentsAndCoupons();
+  toast('🎟️ Coupon ' + code + ' Created!', 'ok');
+}
+
+function generateOneTimeCode() {
+  const batch = document.getElementById('cpBatch').value;
+  const days = Number(document.getElementById('cpValue').value) || 30;
+  const tag = batch === 'hindi_shorthand' ? 'HI' : batch === 'english_shorthand' ? 'EN' : batch === 'typing_batch' ? 'TP' : 'ALL';
+  const rand = Math.floor(1000 + Math.random() * 9000);
+  const code = `AY-${tag}-${days}D-${rand}`;
+  DB.coupons.unshift({ id: 'cp_' + Date.now(), code, type: 'free_days', value: days, batch, maxUses: 1, usedBy: [], expiry: '' });
+  saveDB(); renderAdminPaymentsAndCoupons();
+  copyText(code);
+  toast(`⚡ One-Time Pass Code Generated & Copied: ${code}`, 'ok');
+}
+function deleteCoupon(id) {
+  DB.coupons = DB.coupons.filter(c => c.id !== id);
+  saveDB(); renderAdminPaymentsAndCoupons();
+}
+
+// Doubts, Anti-Cheat, Master Password Change & CSV Export
+function renderAdminDoubtsAndLogs() {
+  const del = document.getElementById('admDoubtsList');
+  del.innerHTML = DB.doubts.length ? DB.doubts.map(d => `
+    <div class="stat-card" style="margin-bottom:8px;">
+      <div style="font-size:12px;"><b>${escapeHtml(d.name)}</b> (${d.mobile}) • <span class="badge badge-active">${d.type}</span></div>
+      <div style="margin:5px 0;">${escapeHtml(d.text)}</div>
+      ${d.reply ? `<div style="font-size:12px;color:var(--success);">✅ Replied: ${escapeHtml(d.reply)}</div>` :
+        `<button class="btn btn-sm btn-primary" onclick="admReplyDoubt('${d.id}')">💬 Reply</button>`}
+    </div>
+  `).join('') : `<p style="color:var(--muted);font-size:13px;">No pending doubts.</p>`;
+
+  const acl = document.getElementById('admAntiCheatList');
+  acl.innerHTML = DB.antiCheatLogs.length ? DB.antiCheatLogs.slice(0, 20).map(l => `
+    <div style="font-size:12.5px;padding:7px;background:rgba(220,38,38,0.1);border-radius:8px;margin-bottom:6px;">
+      🚨 <b>${escapeHtml(l.name)}</b> (${l.mobile}) — ${escapeHtml(l.reason)} (${l.warnings}/3) in <i>${escapeHtml(l.test)}</i>
+    </div>
+  `).join('') : `<p style="color:var(--muted);font-size:13px;">Zero cheating alerts! 🛡️</p>`;
+}
+
+function admReplyDoubt(id) {
+  const d = DB.doubts.find(x => x.id === id);
+  const ans = prompt('Reply to ' + d.name + ':');
+  if (!ans) return;
+  d.reply = ans;
+  const u = DB.users[d.mobile];
+  if (u) {
+    u.alerts = u.alerts || [];
+    u.alerts.unshift({ id: 'al_' + Date.now(), text: `💬 Ashish Sir ne aapke doubt ka jawab diya: "${ans}"`, ts: Date.now(), read: false });
+  }
+  saveDB(); renderAdminDoubtsAndLogs();
+  toast('✅ Reply Sent!', 'ok');
+}
+
+async function changeAdminMasterPassword() {
+  const np = document.getElementById('admNewMasterPass').value;
+  if (!np || np.length < 6) return toast('Minimum 6 characters ka password dalein!', 'err');
+  DB.adminConfig.passwordHash = await sha256Hex(np);
+  document.getElementById('admNewMasterPass').value = '';
+  saveDB();
+  toast('🔐 Master Admin Password Successfully Updated!', 'ok');
+}
+
+function exportUsersCsv() {
+  const rows = [['Name', 'Mobile', 'Target', 'Hindi Pass', 'English Pass', 'Typing Pass', 'Devices', 'Tests', 'Streak', 'Blocked']];
+  Object.values(DB.users).filter(u => u.mobile !== ADMIN_MOBILE).forEach(u => {
+    rows.push([
+      `"${(u.name || '').replace(/"/g, '""')}"`, u.mobile, `"${u.target || ''}"`,
+      formatExpiry(u.access?.hindi_shorthand), formatExpiry(u.access?.english_shorthand),
+      formatExpiry(u.access?.typing_batch), (u.devices || []).length + '/3',
+      (u.history || []).length, u.streak || 1, u.blocked ? 'YES' : 'NO'
+    ]);
+  });
+  const blob = new Blob([rows.map(r => r.join(',')).join('\n')], { type: 'text/csv' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'STENO1137-Users-Report.csv';
+  a.click();
+  toast('📥 Users CSV Exported!', 'ok');
+}
+
+function escapeHtml(s) {
+  return String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+
+/* ==================== BOOTSTRAP ON LOAD ==================== */
+(function boot() {
+  setTheme(localStorage.getItem('steno_theme') || 'tricolor');
+  setAccent(localStorage.getItem('steno_accent') || 'tomato');
+  initFirebaseIfConfigured();
+  const savedSess = localStorage.getItem(SESSION_KEY);
+  if (savedSess) {
+    try {
+      const s = JSON.parse(savedSess);
+      if (s.mobile === ADMIN_MOBILE && s.isAdmin && DB.adminConfig.passwordHash) {
+        ensureAdminUserRecord();
+        loginSuccess(DB.users[ADMIN_MOBILE], true);
+      } else if (DB.users[s.mobile] && !DB.users[s.mobile].blocked) {
+        loginSuccess(DB.users[s.mobile], false);
+      }
+    } catch (e) {}
+  }
+})();
+
+</script>
+</body>
+</html>
