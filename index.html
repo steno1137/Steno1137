@@ -1,6 +1,27 @@
 <!DOCTYPE html>
 <html lang="en" data-theme="tricolor">
 <head>
+  // Import the functions you need from the SDKs you need
+import { initializeApp } from "firebase/app";
+import { getAnalytics } from "firebase/analytics";
+// TODO: Add SDKs for Firebase products that you want to use
+// https://firebase.google.com/docs/web/setup#available-libraries
+
+// Your web app's Firebase configuration
+// For Firebase JS SDK v7.20.0 and later, measurementId is optional
+const firebaseConfig = {
+  apiKey: "AIzaSyCEOrPkDNhVdW5w4mqbLhCtr1zK2bHperw",
+  authDomain: "steno1137-backend.firebaseapp.com",
+  projectId: "steno1137-backend",
+  storageBucket: "steno1137-backend.firebasestorage.app",
+  messagingSenderId: "470052488741",
+  appId: "1:470052488741:web:35ad05df24eef9d79b61cc",
+  measurementId: "G-Y9NBFQWRZM"
+};
+
+// Initialize Firebase
+const app = initializeApp(firebaseConfig);
+const analytics = getAnalytics(app);
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="mobile-web-app-capable" content="yes">
