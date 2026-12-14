@@ -161,20 +161,6 @@ body.is-admin .admin-only.inline-flex-admin { display: inline-flex !important; }
 }
 .topbar-actions { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
 
-/* 5-Second Auto-Hide States */
-body.auto-hidden-5s .sidebar {
-  width: 0; padding: 0; overflow: hidden; border-right: none;
-  transform: translateX(-105%);
-}
-body.auto-hidden-5s .top-chrome {
-  display: none;
-}
-body.sidebar-hidden .sidebar {
-  width: 0; padding: 0; overflow: hidden; border-right: none;
-  transform: translateX(-100%);
-}
-body.topbar-hidden .top-chrome, body.focus-mode .top-chrome { display: none; }
-
 /* Auth Screen */
 #authScreen {
   position: relative; z-index: 30;
@@ -241,8 +227,8 @@ body.topbar-hidden .top-chrome, body.focus-mode .top-chrome { display: none; }
     box-shadow: 12px 0 32px rgba(0,0,0,0.28);
     transform: translateX(0); overflow-y: auto;
   }
-  body.topbar-hidden .sidebar, body.auto-hidden-5s .sidebar { top: 0; }
-  body.sidebar-hidden .sidebar, body.auto-hidden-5s .sidebar { transform: translateX(-105%); padding: 12px 10px; }
+  body.topbar-hidden .sidebar { top: 0; }
+  body.sidebar-hidden .sidebar { transform: translateX(-105%); padding: 12px 10px; }
 }
 
 .nav-item {
@@ -518,11 +504,13 @@ body.theme-navy .badge-active, body.theme-dark .badge-active { background: rgba(
 .modal-backdrop {
   position: fixed; inset: 0; z-index: 200;
   background: rgba(10, 15, 28, 0.68); backdrop-filter: blur(4px);
-  display: none; align-items: center; justify-content: center; padding: 16px;
+  display: none; align-items: center; justify-content: center; padding: 14px;
+  overflow-y: auto; -webkit-overflow-scrolling: touch; touch-action: pan-y;
 }
 .modal-backdrop.open { display: flex; }
 .modal-box {
-  width: 100%; max-width: 540px; max-height: 90vh; overflow-y: auto;
+  width: 100%; max-width: 540px; max-height: 88vh; overflow-y: auto;
+  -webkit-overflow-scrolling: touch; touch-action: pan-y;
   background: var(--surface); border: 1px solid var(--border);
   border-radius: 18px; padding: 22px; box-shadow: 0 24px 60px rgba(0,0,0,0.35);
 }
@@ -573,14 +561,78 @@ th { background: var(--surface-2); font-weight: 800; color: var(--muted); }
   .modal-box { max-width: 100% !important; max-height: none !important; overflow: visible !important; box-shadow: none !important; border: 1px solid #999 !important; }
 }
 
-/* Smooth Windows & Android Touch / Scroll / Safe-Area Polish */
-html { scroll-behavior: smooth; -webkit-tap-highlight-color: transparent; }
-body { overscroll-behavior-y: contain; -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
+/* Smooth Windows & Android Touch / Scroll / Sliders Polish */
+html, body {
+  scroll-behavior: smooth;
+  -webkit-tap-highlight-color: transparent;
+  overflow-x: hidden;
+  overflow-y: auto !important;
+  height: auto !important;
+  min-height: 100vh;
+  touch-action: pan-x pan-y;
+  -webkit-overflow-scrolling: touch;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+#appShell, .layout-body, .main-content, .section-view {
+  overflow: visible !important;
+  height: auto !important;
+  touch-action: pan-x pan-y;
+}
+.sidebar {
+  max-height: 100vh;
+  overflow-y: auto !important;
+  -webkit-overflow-scrolling: touch;
+  touch-action: pan-y;
+}
+input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  touch-action: pan-x !important;
+  cursor: pointer;
+  height: 26px;
+  background: transparent;
+  vertical-align: middle;
+}
+input[type="range"]::-webkit-slider-runnable-track {
+  height: 7px;
+  border-radius: 999px;
+  background: var(--border);
+}
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--accent);
+  border: 2px solid #ffffff;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+  margin-top: -7.5px;
+}
+input[type="range"]::-moz-range-track {
+  height: 7px;
+  border-radius: 999px;
+  background: var(--border);
+}
+input[type="range"]::-moz-range-thumb {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--accent);
+  border: 2px solid #ffffff;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+}
 .btn, .nav-item, .course-poster-card, .mag-tile, .breakdown-filter-card, .mode-option-card, .dock-fab, .guru-dp-chip {
   touch-action: manipulation;
-  user-select: none;
+  cursor: pointer;
 }
-.btn:active { transform: scale(0.97); }
+.btn:active { transform: scale(0.98); }
+.ws-bg-paper { background-color: #ffffff !important; color: #141c2b !important; }
+.ws-bg-warm { background-color: #fffbeb !important; color: #1e293b !important; }
+.ws-bg-mint { background-color: #f0fdf4 !important; color: #0f172a !important; }
+.ws-bg-sky { background-color: #f0f9ff !important; color: #0f172a !important; }
+.ws-bg-dark { background-color: #0f172a !important; color: #f8fafc !important; }
 .chat-messages, .diff-box, .typing-passage, .modal-box, .sidebar, .table-wrap {
   -webkit-overflow-scrolling: touch;
   scrollbar-width: thin;
@@ -597,6 +649,80 @@ body { overscroll-behavior-y: contain; -webkit-font-smoothing: antialiased; text
   .timer-big { font-size: 16px; padding: 3px 8px; }
   #floatingDock { bottom: calc(12px + env(safe-area-inset-bottom, 0px)); left: 10px; }
   .modal-box { padding: 16px 14px; border-radius: 15px; }
+}
+
+
+/* Windows Touchpad & Cross-Device Smooth Click Polish */
+button, a, select, input, textarea, [onclick] {
+  -webkit-tap-highlight-color: transparent;
+  pointer-events: auto !important;
+}
+.course-poster-card, .mag-tile, .breakdown-filter-card, .mode-option-card {
+  will-change: transform;
+}
+
+
+/* Full Screen Admin Command Center Mode */
+body.admin-fullscreen .sidebar,
+body.admin-fullscreen .top-chrome { display: none !important; }
+body.admin-fullscreen .main-content { padding: 12px 16px !important; max-width: 100vw !important; }
+
+
+/* Very Light Subtle Copyright / Watermark in Header & Footer */
+.subtle-wm-header {
+  position: fixed;
+  top: 32px;
+  right: 14px;
+  z-index: 44;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.6px;
+  color: var(--text);
+  opacity: 0.22;
+  pointer-events: none;
+  user-select: none;
+}
+.subtle-wm-footer {
+  text-align: center;
+  padding: 14px 10px 22px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  color: var(--text);
+  opacity: 0.32;
+  pointer-events: none;
+  user-select: none;
+}
+@media print {
+  .subtle-wm-header {
+    display: block !important;
+    position: fixed !important;
+    top: 6px !important;
+    right: 12px !important;
+    opacity: 0.28 !important;
+    color: #000 !important;
+  }
+  .subtle-wm-footer {
+    display: block !important;
+    position: fixed !important;
+    bottom: 6px !important;
+    left: 0 !important;
+    right: 0 !important;
+    opacity: 0.32 !important;
+    color: #000 !important;
+    padding: 0 !important;
+  }
+  body.printing-custom-sheet #appShell,
+  body.printing-custom-sheet #authScreen,
+  body.printing-custom-sheet .modal-backdrop {
+    display: none !important;
+  }
+  body.printing-custom-sheet #customPrintSheet {
+    display: block !important;
+    padding: 24px !important;
+    color: #111827 !important;
+    background: #ffffff !important;
+  }
 }
 
   </style>
@@ -633,7 +759,6 @@ body { overscroll-behavior-y: contain; -webkit-font-smoothing: antialiased; text
       </button>
       <input class="input" id="globalQuickSearch" style="width:155px;padding:5px 10px;background:rgba(255,255,255,0.92);color:#0f172a;font-size:12px;" placeholder="🔍 Search batch/test..." oninput="handleGlobalSearch(this.value)">
       <button class="btn btn-sm" style="background:rgba(255,255,255,0.92);color:#0f172a;" onclick="toggleLang()" id="langToggleBtn">🌐 EN</button>
-      <button class="btn btn-sm" id="auto5sToggleBtn" style="background:rgba(255,255,255,0.92);color:#0f172a;" onclick="toggleAuto5sMode()" title="5-Second Auto-Hide Toggle">⏱️ 5s Auto: ON</button>
       <button class="btn btn-sm" style="background:rgba(255,255,255,0.92);color:#0f172a;" onclick="toggleTopChrome()" title="Hide/Show Header">🔼</button>
       <button class="btn btn-sm" style="background:rgba(255,255,255,0.92);color:#0f172a;position:relative;" onclick="openModal('alertsModal')">
         🔔 <span id="alertBadge" style="display:none;background:#dc2626;color:#fff;border-radius:999px;padding:1px 5px;font-size:10px;">0</span>
@@ -721,13 +846,13 @@ body { overscroll-behavior-y: contain; -webkit-font-smoothing: antialiased; text
         </div>
       </div>
 
-      <button class="nav-item active" data-view="dashboard" onclick="navigate('dashboard')"><span>⊞ Portal Desk</span></button>
+      <button class="nav-item" data-view="dashboard" onclick="navigate('dashboard')"><span>⊞ Portal Desk</span></button>
       <button class="nav-item" data-view="batches" onclick="navigate('batches')"><span>📚 Hindi Shorthand Batches</span></button>
       <button class="nav-item" data-view="purchases" onclick="navigate('purchases')"><span>🛍️ My Purchases</span><span class="badge badge-free" id="myPurchCountBadge">0</span></button>
       <button class="nav-item" data-view="chat" onclick="navigate('chat')"><span>💬 Batch Group Chat</span><span class="badge badge-free">Live</span></button>
       <button class="nav-item" data-view="freebatches" onclick="navigate('freebatches')"><span>🎁 Free Hindi Batches</span></button>
       <button class="nav-item" data-view="mysteno" onclick="navigate('mysteno')"><span>📝 My Steno &amp; Bookmarks</span></button>
-      <button class="nav-item" data-view="profile" onclick="navigate('profile')"><span>👤 My Profile</span></button>
+      <button class="nav-item active" data-view="profile" onclick="navigate('profile')"><span>👤 My Profile</span></button>
       <button class="nav-item" data-view="plans" onclick="navigate('plans')"><span>⚡ Buy Batch / Super Pass QR</span></button>
       <button class="nav-item" data-view="typing" onclick="navigate('typing')"><span>⌨️ Typing Studio (HI/EN/Kruti)</span></button>
       <button class="nav-item" data-view="hardwords" onclick="navigate('hardwords')"><span>🔤 Practice Words Lab</span></button>
@@ -743,7 +868,7 @@ body { overscroll-behavior-y: contain; -webkit-font-smoothing: antialiased; text
     <main class="main-content">
 
       <!-- 1. PORTAL DESK / DASHBOARD -->
-      <section class="section-view active" id="view-dashboard">
+      <section class="section-view" id="view-dashboard">
         <div class="card" id="cardDashHero" style="background:linear-gradient(135deg, var(--accent-soft), var(--surface));border-color:var(--accent);">
           <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">
             <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
@@ -819,10 +944,11 @@ body { overscroll-behavior-y: contain; -webkit-font-smoothing: antialiased; text
             <h2 style="font-size:22px;font-weight:900;letter-spacing:0.4px;">HINDI SHORTHAND BATCHES</h2>
             <p style="font-size:12.5px;color:var(--muted);">हर बैच की अलग कीमत • खरीदे गए बैच My Purchases में • Audio/Video Fluctuation &amp; Smart Hindi Vartani — ♦️ ASHISH YADAV ♦️</p>
             <div class="tab-bar" style="justify-content:center;margin-top:10px;" id="batchCatTabs">
-              <button class="tab-btn active" onclick="filterTargetBatches('all', this)">🎯 All Hindi Batches</button>
+              <button class="tab-btn active" onclick="filterTargetBatches('latest_pinned', this)">🔥 Latest Launch &amp; 📌 Pinned</button>
+              <button class="tab-btn" onclick="filterTargetBatches('all', this)">🎯 All Batches</button>
+              <button class="tab-btn" onclick="filterTargetBatches('pinned_only', this)">📌 Old Pinned</button>
               <button class="tab-btn" onclick="filterTargetBatches('purchased', this)">🛍️ Purchased Only</button>
               <button class="tab-btn" onclick="filterTargetBatches('demo', this)">🎁 Free Demo</button>
-              <button class="tab-btn" onclick="filterTargetBatches('typing_batch', this)">⌨️ Typing Batch</button>
               <button class="tab-btn admin-only inline-flex-admin" style="border-color:#eab308;color:#b45309;" onclick="filterTargetBatches('admin_draft', this)">🕵️‍♂️ Admin Drafts</button>
               <button class="btn btn-sm btn-primary admin-only inline-flex-admin" onclick="openBatchModal()">➕ New Hindi Batch</button>
             </div>
@@ -906,39 +1032,46 @@ body { overscroll-behavior-y: contain; -webkit-font-smoothing: antialiased; text
               <!-- Pre-Planned Audio / Video / Drive Player -->
               <div id="stageMediaBox"></div>
 
-              <!-- Direct Audio Speed & Fluctuation Bar (Works 100% on HTML5 <audio> + AI Voice!) -->
+              <!-- Clean Primary Audio Speed & Resource Bar + Side Optional AI Voice -->
               <div style="background:var(--surface-2);border:1px solid var(--border);border-radius:12px;padding:12px;margin-bottom:12px;">
-                <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:10px;">
-                  <div style="display:flex;gap:8px;flex-wrap:wrap;">
-                    <button class="btn btn-primary" onclick="playStageTts()">▶ Play Dictation (AI Voice)</button>
-                    <button class="btn btn-warning btn-sm" onclick="pauseStageTts()">⏸ Pause/Resume</button>
-                    <button class="btn btn-danger btn-sm" onclick="stopStageTts()">⏹ Stop</button>
+                <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;">
+                  <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:12.5px;font-weight:700;">
+                    <label>🎚️ Speed:
+                      <select id="stageWpmSelect" style="width:auto;padding:4px 8px;margin-left:4px;" onchange="applyAudioSpeedAndFluctuation()">
+                        <option value="0.72">60 WPM</option>
+                        <option value="0.82">70 WPM</option>
+                        <option value="0.92" selected>80 WPM</option>
+                        <option value="1.02">90 WPM</option>
+                        <option value="1.12">100 WPM</option>
+                        <option value="1.32">120 WPM</option>
+                      </select>
+                    </label>
+                    <label>📈 Fluctuation:
+                      <select id="stageFluctSelect" style="width:auto;padding:4px 8px;margin-left:4px;" onchange="applyAudioSpeedAndFluctuation()">
+                        <option value="off">Off</option>
+                        <option value="low">Low (±10%)</option>
+                        <option value="high">High (±20%)</option>
+                      </select>
+                    </label>
+                    <button class="btn btn-sm" id="stageStaminaBtn" onclick="toggleStaminaMode()">⚡ Stamina: OFF</button>
+                    <button class="btn btn-sm" id="stageHallBtn" onclick="toggleExamHallSound()">🏛️ Hall: OFF</button>
                   </div>
-                  <div style="display:flex;gap:8px;flex-wrap:wrap;" id="stageResourceBtns"></div>
+                  <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
+                    <div style="display:flex;gap:6px;flex-wrap:wrap;" id="stageResourceBtns"></div>
+                    <button type="button" class="btn btn-sm" style="opacity:0.85;" onclick="const p=document.getElementById('sideAiVoiceDrawer');p.style.display=p.style.display==='none'?'flex':'none';" title="Optional AI Voice">🎙️ AI Voice ▾</button>
+                  </div>
                 </div>
 
-                <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;font-size:12.5px;font-weight:700;">
-                  <label>🎙️ WPM:
-                    <select id="stageWpmSelect" style="width:auto;padding:4px 8px;margin-left:4px;" onchange="applyAudioSpeedAndFluctuation()">
-                      <option value="0.72">60 WPM</option>
-                      <option value="0.82">70 WPM</option>
-                      <option value="0.92" selected>80 WPM</option>
-                      <option value="1.02">90 WPM</option>
-                      <option value="1.12">100 WPM</option>
-                      <option value="1.32">120 WPM</option>
-                    </select>
-                  </label>
-                  <label>📈 Speed Fluctuation:
-                    <select id="stageFluctSelect" style="width:auto;padding:4px 8px;margin-left:4px;" onchange="applyAudioSpeedAndFluctuation()">
-                      <option value="off">Off (Steady)</option>
-                      <option value="low">Low (±10% Fluctuation)</option>
-                      <option value="high">High (±20% Fluctuation)</option>
-                    </select>
-                  </label>
-                  <button class="btn btn-sm" id="stageStaminaBtn" onclick="toggleStaminaMode()">⚡ Stamina: OFF</button>
-                  <button class="btn btn-sm" id="stageHallBtn" onclick="toggleExamHallSound()">🏛️ Hall Sound: OFF</button>
+                <!-- Tucked-Aside Optional AI Voice Bar (Hidden by default so main screen stays disturbance-free!) -->
+                <div id="sideAiVoiceDrawer" style="display:none;margin-top:10px;padding-top:10px;border-top:1px dashed var(--border);align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;">
+                  <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
+                    <span class="badge badge-active">Optional AI Voice</span>
+                    <button type="button" class="btn btn-primary btn-sm" onclick="playStageTts()">▶ Play</button>
+                    <button type="button" class="btn btn-warning btn-sm" onclick="pauseStageTts()">⏸ Pause/Resume</button>
+                    <button type="button" class="btn btn-danger btn-sm" onclick="stopStageTts()">⏹ Stop</button>
+                  </div>
+                  <span id="stageTtsStatus" style="font-size:11.5px;color:var(--muted);">Ready (Optional)</span>
                 </div>
-                <div id="stageTtsStatus" style="font-size:12px;color:var(--muted);margin-top:6px;">Ready — Audio/Video playback ya AI Voice Dictation chalayein.</div>
               </div>
 
               <!-- Quick Practice vs Official 3-Phase Simulation -->
@@ -995,7 +1128,7 @@ body { overscroll-behavior-y: contain; -webkit-font-smoothing: antialiased; text
             <button class="btn btn-sm btn-accent" onclick="restartExamFresh()">🔁 Restart</button>
             <button class="btn btn-sm" onclick="cycleAccentSwatch()" title="Change Accent Colour">🎨</button>
             <label style="font-size:11px;display:inline-flex;align-items:center;gap:3px;">👁️
-              <input type="range" min="0" max="45" value="0" style="width:50px;" oninput="setEyeCare(this.value)">
+              <input type="range" min="0" max="45" value="0" style="width:76px;" oninput="setEyeCare(this.value)">
             </label>
           </div>
         </div>
@@ -1026,6 +1159,15 @@ body { overscroll-behavior-y: contain; -webkit-font-smoothing: antialiased; text
               </select>
               <button class="btn btn-sm" onclick="changeExamFontSize(-2)">A-</button>
               <button class="btn btn-sm" onclick="changeExamFontSize(2)">A+</button>
+              <select id="examBgSelect" style="width:auto;padding:4px 8px;font-size:12px;" onchange="setWorkspaceBg('examTextarea', this.value)">
+                <option value="ws-bg-paper">⬜ Paper White</option>
+                <option value="ws-bg-warm">🟨 Warm Cream</option>
+                <option value="ws-bg-mint">🟩 Soft Mint</option>
+                <option value="ws-bg-sky">🟦 Sky Tint</option>
+                <option value="ws-bg-dark">⬛ Dark Slate</option>
+              </select>
+              <button class="btn btn-sm" onclick="peekActivePassage()">👁️ Passage</button>
+              <span class="badge badge-free" id="examAutoSaveBadge">💾 Auto-Saved</span>
             </div>
             <div style="display:flex;gap:6px;">
               <button class="btn btn-warning btn-sm" onclick="resetExamTextOnly()">🔄 Reset</button>
@@ -1045,6 +1187,7 @@ body { overscroll-behavior-y: contain; -webkit-font-smoothing: antialiased; text
               <div id="resTestTitle" style="font-size:12.5px;color:var(--muted);font-weight:700;">STENO1137 • ♦️ ASHISH YADAV ♦️</div>
             </div>
             <div style="display:flex;gap:6px;">
+              <button class="btn btn-primary btn-sm" onclick="reattemptCurrentExam()">↩️ Reattempt</button>
               <button class="btn btn-accent btn-sm" onclick="restartExamFresh()">🔁 Restart</button>
               <button class="btn btn-success btn-sm" onclick="exitExamWorkspace()">● पूर्ण (Done)</button>
             </div>
@@ -1089,7 +1232,9 @@ body { overscroll-behavior-y: contain; -webkit-font-smoothing: antialiased; text
             <div style="display:flex;gap:7px;flex-wrap:wrap;">
               <button class="btn btn-sm" onclick="filterDiffView('all')">🔄 Show All Words</button>
               <button class="btn btn-sm btn-primary" onclick="saveResultMistakesToHardWords()">🧠 Save Mistakes to Practice Words</button>
-              <button class="btn btn-sm btn-success" onclick="window.print()">📄 Export Results PDF</button>
+              <button class="btn btn-sm btn-accent" onclick="printExamCertificate()">🏆 Print Certificate</button>
+              <button class="btn btn-sm btn-warning" onclick="printExamPassageOnly()">📖 Print Passage</button>
+              <button class="btn btn-sm btn-success" onclick="printFullResultSheet()">📄 Export Results PDF</button>
             </div>
           </div>
 
@@ -1171,6 +1316,15 @@ body { overscroll-behavior-y: contain; -webkit-font-smoothing: antialiased; text
             <button class="btn btn-sm" id="tpHlBtn" onclick="toggleTpHighlight()">🔆 HL: ON</button>
             <button class="btn btn-sm" onclick="changeTpFont(-2)">A-</button>
             <button class="btn btn-sm" onclick="changeTpFont(2)">A+</button>
+            <select id="tpBgSelect" style="width:auto;padding:4px 8px;font-size:12px;" onchange="setWorkspaceBg('tpInput', this.value)">
+              <option value="ws-bg-paper">⬜ Paper</option>
+              <option value="ws-bg-warm">🟨 Cream</option>
+              <option value="ws-bg-mint">🟩 Mint</option>
+              <option value="ws-bg-sky">🟦 Sky</option>
+              <option value="ws-bg-dark">⬛ Dark</option>
+            </select>
+            <button class="btn btn-sm" onclick="peekTypingPassage()">👁️ Passage</button>
+            <span class="badge badge-free" id="tpAutoSaveBadge">💾 Saved</span>
             <button class="btn btn-sm" id="tpSoundBtn" onclick="toggleKeySound()">🔊</button>
             <button class="btn btn-sm btn-warning" onclick="resetTypingTest()">🔄 Reset</button>
             <button class="btn btn-sm btn-accent" onclick="restartTypingTest()">🔁 Restart</button>
@@ -1208,6 +1362,7 @@ body { overscroll-behavior-y: contain; -webkit-font-smoothing: antialiased; text
             <div class="card-title">🏆 Typing Test Official Result — ♦️ ASHISH YADAV ♦️</div>
             <div style="display:flex;gap:7px;">
               <button class="btn btn-sm btn-success" onclick="window.print()">📄 Print PDF</button>
+              <button class="btn btn-sm btn-accent" onclick="reattemptTypingTest()">↩️ Reattempt</button>
               <button class="btn btn-sm btn-warning" onclick="resetTypingTest()">🔄 Reset</button>
               <button class="btn btn-sm btn-primary" onclick="restartTypingTest()">🔁 Restart</button>
             </div>
@@ -1379,7 +1534,8 @@ body { overscroll-behavior-y: contain; -webkit-font-smoothing: antialiased; text
             <div class="card-title" style="margin-bottom:12px;">⚡ Step 1: Select Hindi Batch &amp; Plan</div>
             <div class="form-group">
               <label class="form-label">Select Batch (Har Batch Ka Alag Price) *</label>
-              <select class="input" id="payBatchSelect" onchange="refreshDynamicQr()"></select>
+              <select class="input" id="payBatchSelect" onchange="refreshDynamicQr()" onclick="refreshDynamicQr()"></select>
+              <div id="payBatchQuickChips" style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px;"></div>
             </div>
             <div class="form-group">
               <label class="form-label">Duration / Validity Multiplier *</label>
@@ -1417,7 +1573,7 @@ body { overscroll-behavior-y: contain; -webkit-font-smoothing: antialiased; text
       </section>
 
       <!-- 13. MY PROFILE (WITH DELETE HISTORY + RESET + GURU DP) -->
-      <section class="section-view" id="view-profile">
+      <section class="section-view active" id="view-profile">
         <div class="card">
           <div class="card-header" style="margin-bottom:8px;">
             <div class="card-title">🪪 My Profile</div>
@@ -1502,6 +1658,7 @@ body { overscroll-behavior-y: contain; -webkit-font-smoothing: antialiased; text
               </div>
             </div>
             <div style="display:flex;gap:6px;flex-wrap:wrap;">
+              <button class="btn btn-sm btn-primary" id="admFullScreenBtn" onclick="toggleAdminFullScreen()">⛶ Full Screen: ON</button>
               <button class="btn btn-sm" onclick="goBackHistory()">← Back</button>
               <button class="btn btn-sm" onclick="refreshCurrentView()">🔄 Refresh</button>
               <span class="badge badge-admin" id="fbSyncBadge">☁️ Cloud Ready</span>
@@ -1529,11 +1686,12 @@ body { overscroll-behavior-y: contain; -webkit-font-smoothing: antialiased; text
 
           <div class="grid-2">
             <div class="card">
-              <div class="card-title" style="margin-bottom:10px;">📢 Live Broadcast Banner</div>
-              <textarea class="input" id="admBroadcastInput" rows="2" placeholder="Sabhi users ko live notice bhejein..."></textarea>
-              <div style="display:flex;gap:8px;margin-top:8px;">
-                <button class="btn btn-primary" onclick="sendBroadcastNotice()">🚀 Broadcast</button>
-                <button class="btn btn-danger" onclick="clearBroadcastNotice()">🗑️ Clear</button>
+              <div class="card-title" style="margin-bottom:10px;">📢 Live Broadcast Banner &amp; All-User Popup</div>
+              <textarea class="input" id="admBroadcastInput" rows="2" placeholder="Sabhi users ko live notice ya popup message likhein..."></textarea>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;">
+                <button class="btn btn-primary" onclick="sendBroadcastNotice()">🚀 Top Banner</button>
+                <button class="btn btn-accent" onclick="sendAllUsersPopup()">🪟 Send Popup to All Users</button>
+                <button class="btn btn-danger" onclick="clearBroadcastNotice()">🗑️ Clear All</button>
               </div>
               <h4 style="margin:14px 0 6px;font-size:13px;">⏳ Passes Expiring in 3 Days</h4>
               <div id="admExpiringList"></div>
@@ -1548,6 +1706,22 @@ body { overscroll-behavior-y: contain; -webkit-font-smoothing: antialiased; text
               </div>
               <button class="btn btn-success btn-sm" onclick="admAddTopper()">➕ Add Star Performer</button>
               <div id="admToppersList" style="margin-top:10px;"></div>
+            </div>
+
+            <div class="card">
+              <div class="card-title" style="margin-bottom:10px;">⚖️ Admin Result Update &amp; Remote Alert</div>
+              <div class="grid-3" style="margin-bottom:8px;">
+                <input class="input" id="admResStudentMobile" maxlength="10" placeholder="Student Mobile (10-digit)">
+                <input class="input" id="admResNewWpm" type="number" placeholder="New Net WPM (e.g. 95)">
+                <input class="input" id="admResNewAcc" type="number" step="0.01" placeholder="New Accuracy % (e.g. 97.5)">
+              </div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
+                <button class="btn btn-primary btn-sm" onclick="admManipulateStudentResult()">✅ Update &amp; Verify Result</button>
+              </div>
+              <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                <input class="input" id="admRemoteAlertMsg" style="flex:1;min-width:180px;" placeholder="Send Remote Alert to Student Mobile...">
+                <button class="btn btn-warning btn-sm" onclick="admSendRemoteCommandAlert()">📡 Send Remote Alert</button>
+              </div>
             </div>
           </div>
         </div>
@@ -1732,10 +1906,19 @@ body { overscroll-behavior-y: contain; -webkit-font-smoothing: antialiased; text
   </div>
 </div>
 
+
+<!-- Subtle Light Copyright / Watermark Header & Footer -->
+<div class="subtle-wm-header" aria-hidden="true">© ♦️ ASHISH YADAV ♦️ • STENO1137</div>
+<footer class="subtle-wm-footer">
+  <span>© 2026 ♦️ ASHISH YADAV ♦️ • STENO1137 Official Hindi Shorthand &amp; Typing Portal</span>
+</footer>
+
+<!-- Dedicated Print Sheet for Certificate & Passage -->
+<div id="customPrintSheet" style="display:none;"></div>
+
 <!-- Floating Dock with ♦️ ASHISH YADAV ♦️ DP + Auto-Hide Controls -->
 <div id="floatingDock" style="display:none;">
   <button type="button" class="dock-fab" onclick="toggleSidebar()" title="Hide/Show Sidebar">☰</button>
-  <button type="button" class="dock-fab accent" onclick="trigger5sAutoHideNow()" title="5s Auto-Hide Now">⏱️</button>
   <button type="button" class="dock-fab dp-fab" onclick="openModal('helpSupportModal')" title="♦️ ASHISH YADAV ♦️ Help &amp; Support">
     <img src="data:image/jpeg;base64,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" alt="♦️ ASHISH YADAV ♦️">
   </button>
@@ -1757,6 +1940,32 @@ body { overscroll-behavior-y: contain; -webkit-font-smoothing: antialiased; text
       <button type="button" class="btn btn-warning" onclick="closeModal('helpSupportModal');if(currentUser)navigate('plans');">💳 Batch QR &amp; Pass Help</button>
       <button type="button" class="btn" onclick="closeModal('helpSupportModal')">Close</button>
     </div>
+  </div>
+</div>
+
+
+<!-- Global Live Announcement Popup Modal (Sent by ♦️ ASHISH YADAV ♦️ to All Users) -->
+<div class="modal-backdrop" id="globalPopupModal">
+  <div class="modal-box" style="text-align:center;border:2px solid var(--accent);">
+    <img src="data:image/jpeg;base64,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" class="avatar avatar-lg" style="margin:0 auto 10px;" alt="♦️ ASHISH YADAV ♦️">
+    <span class="brand-badge">📢 OFFICIAL NOTICE • ♦️ ASHISH YADAV ♦️</span>
+    <h3 id="globalPopupTitle" style="margin-top:8px;font-size:19px;font-weight:900;">जरूरी सूचना</h3>
+    <p id="globalPopupBody" style="font-size:13.5px;margin:10px 0 16px;line-height:1.6;white-space:pre-line;"></p>
+    <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;">
+      <button type="button" class="btn btn-primary" onclick="dismissGlobalPopup()">✅ ठीक है (OK)</button>
+      <button type="button" class="btn btn-success" onclick="dismissGlobalPopup();navigate('batches');">📚 Batches देखें</button>
+    </div>
+  </div>
+</div>
+
+
+<!-- Transparent Admin Remote Alert Modal (Shown to Target User) -->
+<div class="modal-backdrop" id="remoteUserAlertModal">
+  <div class="modal-box" style="text-align:center;border:2px solid var(--nav-active);">
+    <span class="brand-badge">🔔 ADMIN REMOTE ALERT • ♦️ ASHISH YADAV ♦️</span>
+    <h3 style="margin-top:8px;font-size:18px;font-weight:900;">Admin Message</h3>
+    <p id="remoteUserAlertText" style="font-size:13.5px;margin:12px 0 16px;line-height:1.6;white-space:pre-line;"></p>
+    <button type="button" class="btn btn-primary" onclick="dismissRemoteUserAlert()">✅ OK</button>
   </div>
 </div>
 
@@ -1802,8 +2011,10 @@ body { overscroll-behavior-y: contain; -webkit-font-smoothing: antialiased; text
         </select>
       </div>
     </div>
-    <div class="form-group">
-      <label style="font-size:12.5px;font-weight:700;"><input type="checkbox" id="btAdminOnly"> 🕵️‍♂️ Private Admin-Only Draft Batch</label>
+    <div class="form-group" style="display:flex;gap:14px;flex-wrap:wrap;">
+      <label style="font-size:12.5px;font-weight:700;"><input type="checkbox" id="btIsLatest" checked> 🔥 Latest Launch (New)</label>
+      <label style="font-size:12.5px;font-weight:700;"><input type="checkbox" id="btPinned"> 📌 Pin Batch (Always Show)</label>
+      <label style="font-size:12.5px;font-weight:700;"><input type="checkbox" id="btAdminOnly"> 🕵️‍♂️ Private Admin Draft</label>
     </div>
     <div style="display:flex;gap:8px;justify-content:flex-end;">
       <button class="btn" onclick="closeModal('batchModal')">Cancel</button>
@@ -2030,14 +2241,14 @@ function getDefaultDB() {
     },
     users: {},
     batches: [
-      { id: 'bt_demo', name: 'FREE DEMO BATCH (HINDI)', desc: 'Free Hindi Shorthand Sample Tests', category: 'demo', price30: 0, color: 'linear-gradient(135deg,#065f46,#059669)', adminOnly: false, order: 1 },
-      { id: 'bt_ahc', name: 'ALLAHABAD HIGH COURT (HINDI)', desc: 'Court & Legal Hindi Shorthand Batch', category: 'hindi_shorthand', price30: 199, color: 'linear-gradient(135deg,#0f296d,#1d4ed8)', adminOnly: false, order: 2 },
-      { id: 'bt_ssc_hi', name: 'SSC STENO 2026 (HINDI)', desc: 'SSC Grade C & D 80/100 WPM Hindi Batch', category: 'hindi_shorthand', price30: 149, color: 'linear-gradient(135deg,#991b1b,#dc2626)', adminOnly: false, order: 3 },
-      { id: 'bt_bsf', name: 'BSF ASI STENO (HINDI)', desc: 'BSF / CRPF / CISF ASI Hindi Batch', category: 'hindi_shorthand', price30: 129, color: 'linear-gradient(135deg,#1e3a2f,#15803d)', adminOnly: false, order: 4 },
-      { id: 'bt_upasi', name: 'UP ASI STENO 2026 (HINDI)', desc: 'UP Police ASI & Ramdhari Hindi Batch', category: 'hindi_shorthand', price30: 159, color: 'linear-gradient(135deg,#9a3412,#ea580c)', adminOnly: false, order: 5 },
-      { id: 'bt_upsssc', name: 'UPSSSC & HSSC STENO (HINDI)', desc: 'State Subordinate Hindi Shorthand Batch', category: 'hindi_shorthand', price30: 139, color: 'linear-gradient(135deg,#5b21b6,#7c3aed)', adminOnly: false, order: 6 },
-      { id: 'bt_typing', name: 'TYPING STUDIO PASS', desc: 'Hindi / English / Kruti Dev Speed Pass', category: 'typing_batch', price30: 99, color: 'linear-gradient(135deg,#0c4a6e,#0284c7)', adminOnly: false, order: 7 },
-      { id: 'bt_draft', name: 'ADMIN PRIVATE DRAFTS', desc: 'केवल Admin को दिखेगा', category: 'hindi_shorthand', price30: 0, color: 'linear-gradient(135deg,#374151,#111827)', adminOnly: true, order: 8 }
+      { id: 'bt_demo', name: 'FREE DEMO BATCH (HINDI)', desc: 'Free Hindi Shorthand Sample Tests', category: 'demo', price30: 0, color: 'linear-gradient(135deg,#065f46,#059669)', adminOnly: false, isLatest: true, pinned: true, order: 1 },
+      { id: 'bt_ahc', name: 'ALLAHABAD HIGH COURT (HINDI)', desc: 'Court & Legal Hindi Shorthand Batch', category: 'hindi_shorthand', price30: 199, color: 'linear-gradient(135deg,#0f296d,#1d4ed8)', adminOnly: false, isLatest: true, pinned: true, order: 2 },
+      { id: 'bt_ssc_hi', name: 'SSC STENO 2026 (HINDI)', desc: 'SSC Grade C & D 80/100 WPM Hindi Batch', category: 'hindi_shorthand', price30: 149, color: 'linear-gradient(135deg,#991b1b,#dc2626)', adminOnly: false, isLatest: true, pinned: false, order: 3 },
+      { id: 'bt_bsf', name: 'BSF ASI STENO (HINDI)', desc: 'BSF / CRPF / CISF ASI Hindi Batch', category: 'hindi_shorthand', price30: 129, color: 'linear-gradient(135deg,#1e3a2f,#15803d)', adminOnly: false, isLatest: false, pinned: true, order: 4 },
+      { id: 'bt_upasi', name: 'UP ASI STENO 2026 (HINDI)', desc: 'UP Police ASI & Ramdhari Hindi Batch', category: 'hindi_shorthand', price30: 159, color: 'linear-gradient(135deg,#9a3412,#ea580c)', adminOnly: false, isLatest: true, pinned: false, order: 5 },
+      { id: 'bt_upsssc', name: 'UPSSSC & HSSC STENO (HINDI)', desc: 'State Subordinate Hindi Shorthand Batch', category: 'hindi_shorthand', price30: 139, color: 'linear-gradient(135deg,#5b21b6,#7c3aed)', adminOnly: false, isLatest: false, pinned: true, order: 6 },
+      { id: 'bt_typing', name: 'TYPING STUDIO PASS', desc: 'Hindi / English / Kruti Dev Speed Pass', category: 'typing_batch', price30: 99, color: 'linear-gradient(135deg,#0c4a6e,#0284c7)', adminOnly: false, isLatest: true, pinned: false, order: 7 },
+      { id: 'bt_draft', name: 'ADMIN PRIVATE DRAFTS', desc: 'केवल Admin को दिखेगा', category: 'hindi_shorthand', price30: 0, color: 'linear-gradient(135deg,#374151,#111827)', adminOnly: true, isLatest: false, pinned: false, order: 8 }
     ],
     folders: [
       { id: 'sf_demo', batchId: 'bt_demo', name: 'DEMO HINDI DICTATIONS', desc: 'Free Hindi Sample Tests', order: 1 },
@@ -2076,7 +2287,7 @@ let currentUser = null;
 let firebaseDb = null;
 let navStack = ['dashboard'];
 let activeViewName = 'dashboard';
-let activeBatchCatFilter = 'all';
+let activeBatchCatFilter = 'latest_pinned';
 let activeTargetBatchId = null;
 let activeSubFolderId = null;
 let activeStageTestId = null;
@@ -2333,6 +2544,13 @@ function startUserCloudListeners(mobile, adminFlag) {
       if (Array.isArray(currentUser.devices) && currentUser.devices.length === 0) {
         toast('🔄 Admin ने आपके डिवाइस रीसेट किए हैं — दोबारा लॉगिन करें!', 'ok');
         handleLogout(); return;
+      }
+      if (currentUser.remoteAlert && currentUser.remoteAlert.id && currentUser.remoteAlert.message) {
+        const seenRa = localStorage.getItem('steno1137_seen_remote_alert');
+        if (seenRa !== currentUser.remoteAlert.id) {
+          document.getElementById('remoteUserAlertText').textContent = currentUser.remoteAlert.message;
+          openModal('remoteUserAlertModal');
+        }
       }
       refreshAllViews();
       if (activeViewName === 'batches') renderTargetBatches();
@@ -2688,7 +2906,7 @@ function loginSuccess(user, adminFlag, tokenHash) {
   if (window.innerWidth <= 900) document.body.classList.add('sidebar-hidden');
   startUserCloudListeners(user.mobile, !!adminFlag);
   refreshAllViews();
-  navigate('dashboard');
+  navigate('profile');
   resetIdle5sTimer();
 }
 
@@ -2701,7 +2919,7 @@ function handleLogout() {
   localStorage.removeItem(DISCOUNT_KEY);
   currentUser = null;
   DB = getDefaultDB();
-  document.body.classList.remove('is-admin', 'focus-mode', 'sidebar-hidden', 'topbar-hidden', 'auto-hidden-5s');
+  document.body.classList.remove('is-admin', 'focus-mode', 'sidebar-hidden', 'topbar-hidden', 'auto-hidden-5s', 'admin-fullscreen');
   document.getElementById('appShell').style.display = 'none';
   document.getElementById('mainTopbar').style.display = 'none';
   document.getElementById('floatingDock').style.display = 'none';
@@ -2714,6 +2932,7 @@ function stopAllBackgroundActivity() {
   stopStageTts();
   stopExamHallSound();
   clearInterval(examTimerInt);
+  try { localStorage.removeItem(EXAM_DRAFT_KEY); } catch (e) {}
   clearInterval(tpTimerInt);
   examInLiveTranscription = false;
 }
@@ -2731,10 +2950,18 @@ function navigate(viewName, pushHist = true) {
   if (target) target.classList.add('active');
   document.querySelectorAll('.nav-item').forEach(b => b.classList.toggle('active', b.dataset.view === viewName));
 
+  if (viewName === 'admin') {
+    document.body.classList.add('admin-fullscreen');
+    const fsBtn = document.getElementById('admFullScreenBtn');
+    if (fsBtn) fsBtn.textContent = '⛶ Full Screen: ON';
+  } else {
+    document.body.classList.remove('admin-fullscreen');
+  }
+
   if (viewName === 'exam' || viewName === 'typing') {
     enterFocusMode();
-    if (viewName === 'typing') initTypingPassage();
-  } else {
+    if (viewName === 'typing') { initTypingPassage(); restoreTypingDraftIfAny(); }
+  } else if (viewName !== 'admin') {
     exitFocusMode();
     if (window.innerWidth <= 900) document.body.classList.add('sidebar-hidden');
   }
@@ -2804,6 +3031,16 @@ function refreshAllViews() {
     document.getElementById('broadcastText').textContent = '📢 ' + DB.adminConfig.broadcast;
     bbar.style.display = 'flex';
   } else bbar.style.display = 'none';
+
+  const pop = DB.adminConfig.popupNotice;
+  if (pop && pop.id && pop.text) {
+    const seenId = localStorage.getItem('steno1137_seen_popup_id');
+    if (seenId !== pop.id) {
+      document.getElementById('globalPopupTitle').textContent = pop.title || '♦️ ASHISH YADAV ♦️ — Notice';
+      document.getElementById('globalPopupBody').textContent = pop.text;
+      openModal('globalPopupModal');
+    }
+  }
 
   const unread = (currentUser.alerts || []).filter(a => !a.read).length;
   const ab = document.getElementById('alertBadge');
@@ -2952,10 +3189,17 @@ function buildBatchCardHtml(b) {
         </div>
       </div>
       <div class="poster-body">
-        <div style="display:flex;justify-content:space-between;align-items:center;">
-          ${b.adminOnly ? '<span class="badge badge-admin">🕵️‍♂️ Admin Draft</span>' :
-            (unlocked ? '<span class="badge badge-free">✓ PURCHASED</span>' : `<span class="badge badge-locked">🔒 ₹${priceVal}</span>`)}
-          <button class="btn btn-sm" style="padding:2px 8px;font-size:11px;" onclick="event.stopPropagation();shareBatchLink('${b.id}')">📤 SHARE</button>
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:4px;flex-wrap:wrap;">
+          <div style="display:flex;gap:4px;flex-wrap:wrap;align-items:center;">
+            ${b.adminOnly ? '<span class="badge badge-admin">🕵️‍♂️ Draft</span>' :
+              (unlocked ? '<span class="badge badge-free">✓ PURCHASED</span>' : `<span class="badge badge-locked">🔒 ₹${priceVal}</span>`)}
+            ${b.isLatest !== false ? '<span class="badge badge-hindi">🔥 NEW LAUNCH</span>' : ''}
+            ${b.pinned ? '<span class="badge badge-active">📌 PINNED</span>' : ''}
+          </div>
+          <div style="display:flex;gap:4px;align-items:center;">
+            ${isAdmin() ? `<button class="btn btn-sm" style="padding:2px 6px;font-size:10.5px;" onclick="event.stopPropagation();admToggleBatchPin('${b.id}')" title="Pin/Unpin Batch">${b.pinned ? '📌' : '📍'}</button>` : ''}
+            <button class="btn btn-sm" style="padding:2px 8px;font-size:11px;" onclick="event.stopPropagation();shareBatchLink('${b.id}')">📤</button>
+          </div>
         </div>
         <div style="font-weight:900;font-size:14.5px;">${escapeHtml(b.name)}</div>
         <div style="font-size:12px;color:var(--muted);">${escapeHtml(b.desc || '')}</div>
@@ -2969,16 +3213,28 @@ function buildBatchCardHtml(b) {
   `;
 }
 
+function admToggleBatchPin(batchId) {
+  const b = DB.batches.find(x => x.id === batchId);
+  if (!b) return;
+  b.pinned = !b.pinned;
+  saveBatchDoc(b);
+  renderTargetBatches();
+  renderAdminTreeAndDropdowns();
+  toast(b.pinned ? '📌 Batch Pinned!' : '📍 Batch Unpinned!', 'ok');
+}
+
 function renderTargetBatches(searchQuery = '') {
   const grid = document.getElementById('targetBatchesGrid');
   const list = DB.batches.filter(b => {
     if (b.adminOnly && !isAdmin()) return false;
     if (searchQuery && !b.name.toLowerCase().includes(searchQuery) && !(b.desc || '').toLowerCase().includes(searchQuery)) return false;
+    if (activeBatchCatFilter === 'latest_pinned') return !b.adminOnly && (b.isLatest !== false || !!b.pinned);
+    if (activeBatchCatFilter === 'pinned_only') return !b.adminOnly && !!b.pinned;
     if (activeBatchCatFilter === 'all') return true;
     if (activeBatchCatFilter === 'admin_draft') return b.adminOnly;
     if (activeBatchCatFilter === 'purchased') return isBatchPurchased(b.id) && !b.adminOnly;
     return b.category === activeBatchCatFilter && !b.adminOnly;
-  });
+  }).sort((a, b) => (Number(!!b.pinned) - Number(!!a.pinned)) || (Number(b.isLatest !== false) - Number(a.isLatest !== false)) || ((a.order || 99) - (b.order || 99)));
 
   grid.innerHTML = list.length ? list.map(b => buildBatchCardHtml(b)).join('') :
     `<p style="color:var(--muted);">इस श्रेणी में अभी कोई बैच नहीं है।</p>`;
@@ -3006,9 +3262,19 @@ function showBatchesLevel2(batchId) {
   if (b.adminOnly && !isAdmin()) return;
   if (!isBatchPurchased(b.id)) {
     document.getElementById('lockedModalTitle').textContent = `🔒 ${b.name} Locked (₹${b.price30 || 149})!`;
+    populatePayBatchSelect();
     document.getElementById('payBatchSelect').value = b.id;
+    refreshDynamicQr();
     openModal('lockedBatchModal');
     return;
+  }
+  if (activeViewName !== 'batches') {
+    activeViewName = 'batches';
+    if (navStack[navStack.length - 1] !== 'batches') navStack.push('batches');
+    document.querySelectorAll('.section-view').forEach(s => s.classList.remove('active'));
+    const bv = document.getElementById('view-batches');
+    if (bv) bv.classList.add('active');
+    document.querySelectorAll('.nav-item').forEach(btn => btn.classList.toggle('active', btn.dataset.view === 'batches'));
   }
   activeTargetBatchId = batchId;
   document.getElementById('batchesLevel1').style.display = 'none';
@@ -3030,15 +3296,18 @@ function renderSubFolders(batchId) {
     'linear-gradient(135deg,#4c1d95,#6d28d9)'
   ];
   grid.innerHTML = subs.length ? subs.map((sf, i) => {
-    const cnt = DB.tests.filter(t => t.folderId === sf.id).length;
+    const fTests = DB.tests.filter(t => t.folderId === sf.id);
+    const totalWords = fTests.reduce((acc, item) => acc + ((item.passage || '').trim() ? item.passage.trim().split(/\s+/).length : 0), 0);
+    const approxKb = Math.max(1, Math.round((totalWords * 6) / 1024 * 10) / 10);
     return `
       <div class="mag-tile" onclick="showBatchesLevel3('${sf.id}')">
-        <div class="mag-cover" style="background:${covers[i % covers.length]};">${escapeHtml(sf.name)}</div>
+        <div class="mag-cover" style="background:${covers[i % covers.length]};">${i + 1}. ${escapeHtml(sf.name)}</div>
         <div class="mag-info">
-          <div style="font-weight:800;font-size:13.5px;">${escapeHtml(sf.name)}</div>
-          <div style="font-size:11.5px;color:var(--muted);margin-top:2px;">${escapeHtml(sf.desc || '')}</div>
+          <div style="font-weight:800;font-size:13.5px;">${i + 1}. ${escapeHtml(sf.name)}</div>
+          <div style="font-size:11px;color:var(--muted);margin-top:4px;">
+            • Files: <b>${fTests.length}</b> &nbsp;• Size: <b>~${approxKb} KB (${totalWords}w)</b>
+          </div>
           <div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px;font-size:11.5px;font-weight:800;color:var(--nav-active);">
-            <span>🎧 ${cnt} DICTATIONS</span>
             <span>OPEN ›</span>
           </div>
         </div>
@@ -3202,6 +3471,12 @@ function openDictationStage(testId) {
   if (bt) activeTargetBatchId = bt.id;
 
   if (activeViewName !== 'batches') navigate('batches', false);
+  setTimeout(() => {
+    document.getElementById('batchesLevel1').style.display = 'none';
+    document.getElementById('batchesLevel2').style.display = 'none';
+    document.getElementById('batchesLevel3').style.display = 'none';
+    document.getElementById('batchesLevel4').style.display = 'block';
+  }, 0);
   document.getElementById('batchesLevel1').style.display = 'none';
   document.getElementById('batchesLevel2').style.display = 'none';
   document.getElementById('batchesLevel3').style.display = 'none';
@@ -3257,30 +3532,61 @@ function toggleStaminaMode() {
 }
 
 let ttsActiveSession = 0;
+let ttsPausedState = false;
+let ttsChunks = [];
+let ttsChunkIdx = 0;
+
 function playStageTts() {
+  const aud = document.getElementById('stageDirectAudio');
+  const vid = document.querySelector('#stageMediaBox video');
+  if (aud) {
+    applyAudioSpeedAndFluctuation();
+    aud.play().then(() => {
+      document.getElementById('stageTtsStatus').textContent = '▶ Playing Audio Dictation';
+    }).catch(() => {});
+    return;
+  }
+  if (vid) {
+    vid.play().catch(() => {});
+    document.getElementById('stageTtsStatus').textContent = '▶ Playing Video Dictation';
+    return;
+  }
+
   const t = DB.tests.find(x => x.id === activeStageTestId);
-  if (!t || !t.passage) return toast('इस टेस्ट में AI वॉइस के लिए टेक्स्ट नहीं है — ऊपर Audio/Video चलाएं!', 'err');
+  if (!t || !t.passage) return toast('इस टेस्ट में डिक्टेशन टेक्स्ट या मीडिया नहीं है!', 'err');
   if (!('speechSynthesis' in window)) return toast('Voice engine available nahi hai.', 'err');
-  stopStageTts();
-  const mySession = ++ttsActiveSession;
-  let baseRate = Number(document.getElementById('stageWpmSelect').value) || 0.92;
+
+  if (ttsPausedState && ttsChunks.length > 0 && ttsChunkIdx < ttsChunks.length) {
+    ttsPausedState = false;
+    window.speechSynthesis.resume();
+    document.getElementById('stageTtsStatus').textContent = '🎙️ Resumed Live...';
+    return;
+  }
+
+  ttsActiveSession++;
+  ttsPausedState = false;
+  window.speechSynthesis.cancel();
+
+  const mySession = ttsActiveSession;
+  let baseRate = Number(document.getElementById('stageWpmSelect')?.value) || 0.92;
   if (staminaOn) baseRate *= 1.15;
-  const fl = document.getElementById('stageFluctSelect').value;
+  const fl = document.getElementById('stageFluctSelect')?.value || 'off';
   const words = t.passage.trim().split(/\s+/);
-  const chunkSize = fl === 'off' ? 28 : 14;
-  const chunks = [];
-  for (let i = 0; i < words.length; i += chunkSize) chunks.push(words.slice(i, i + chunkSize).join(' '));
-  let idx = 0;
+  const chunkSize = fl === 'off' ? 24 : 12;
+  ttsChunks = [];
+  for (let i = 0; i < words.length; i += chunkSize) ttsChunks.push(words.slice(i, i + chunkSize).join(' '));
+  ttsChunkIdx = 0;
+
   const stEl = document.getElementById('stageTtsStatus');
   if (stEl) stEl.textContent = '🎙️ Dictating Live...';
 
   function speakNext() {
-    if (mySession !== ttsActiveSession) return;
-    if (idx >= chunks.length) {
+    if (mySession !== ttsActiveSession || ttsPausedState) return;
+    if (ttsChunkIdx >= ttsChunks.length) {
       if (stEl) stEl.textContent = '✅ Dictation Completed';
       return;
     }
-    const utt = new SpeechSynthesisUtterance(chunks[idx++]);
+    const utt = new SpeechSynthesisUtterance(ttsChunks[ttsChunkIdx++]);
     utt.lang = 'hi-IN';
     let r = baseRate;
     if (fl !== 'off') {
@@ -3288,30 +3594,53 @@ function playStageTts() {
       r = Math.min(1.65, Math.max(0.6, baseRate * (1 + (Math.random() * 2 - 1) * pct)));
     }
     utt.rate = r;
-    utt.onend = speakNext;
-    utt.onerror = () => { if (mySession === ttsActiveSession && stEl) stEl.textContent = '⚠️ Voice paused/stopped'; };
+    utt.onend = () => { if (!ttsPausedState && mySession === ttsActiveSession) speakNext(); };
+    utt.onerror = () => { if (!ttsPausedState && mySession === ttsActiveSession && stEl) stEl.textContent = '⏹ Stopped / Ready'; };
     window.speechSynthesis.speak(utt);
   }
   speakNext();
 }
+
 function pauseStageTts() {
+  const aud = document.getElementById('stageDirectAudio');
+  const vid = document.querySelector('#stageMediaBox video');
+  const stEl = document.getElementById('stageTtsStatus');
+  if (aud) {
+    if (aud.paused) { aud.play().catch(()=>{}); if (stEl) stEl.textContent = '▶ Resumed Audio'; }
+    else { aud.pause(); if (stEl) stEl.textContent = '⏸️ Paused Audio'; }
+    return;
+  }
+  if (vid) {
+    if (vid.paused) { vid.play().catch(()=>{}); if (stEl) stEl.textContent = '▶ Resumed Video'; }
+    else { vid.pause(); if (stEl) stEl.textContent = '⏸️ Paused Video'; }
+    return;
+  }
   if (!window.speechSynthesis) return;
-  if (window.speechSynthesis.paused) {
-    window.speechSynthesis.resume();
-    document.getElementById('stageTtsStatus').textContent = '🎙️ Resumed...';
-  } else {
+  if (!ttsPausedState) {
+    ttsPausedState = true;
     window.speechSynthesis.pause();
-    document.getElementById('stageTtsStatus').textContent = '⏸️ Paused';
+    if (ttsChunkIdx > 0) ttsChunkIdx--;
+    if (stEl) stEl.textContent = '⏸️ Paused (Press ▶ Play to Resume)';
+  } else {
+    ttsPausedState = false;
+    window.speechSynthesis.resume();
+    if (stEl) stEl.textContent = '🎙️ Resumed Live...';
   }
 }
+
 function stopStageTts() {
   ttsActiveSession++;
+  ttsPausedState = false;
+  ttsChunks = [];
+  ttsChunkIdx = 0;
   clearInterval(audioFluctInt);
   const aud = document.getElementById('stageDirectAudio');
-  if (aud) { try { aud.pause(); } catch (e) {} }
-  window.speechSynthesis?.cancel();
+  if (aud) { try { aud.pause(); aud.currentTime = 0; } catch (e) {} }
+  const vid = document.querySelector('#stageMediaBox video');
+  if (vid) { try { vid.pause(); } catch (e) {} }
+  try { window.speechSynthesis?.cancel(); } catch (e) {}
   const s = document.getElementById('stageTtsStatus');
-  if (s) s.textContent = 'Stopped';
+  if (s) s.textContent = '⏹ Stopped';
 }
 
 /* ==================== KRUTI DEV + SMART HINDI VARTANI + DP ALIGNMENT ==================== */
@@ -3498,6 +3827,7 @@ function beginTranscriptionFromStage() {
 
 function startCountdownTimer(totalSec, onEnd) {
   clearInterval(examTimerInt);
+  try { localStorage.removeItem(EXAM_DRAFT_KEY); } catch (e) {}
   examRemainingSec = totalSec;
   updateExamTimerDisplay();
   examTimerInt = setInterval(() => {
@@ -3519,6 +3849,7 @@ function startTranscriptionPhase() {
   examInLiveTranscription = true;
   examStartTime = Date.now();
   startCountdownTimer((activeExamTest.typeMin || 35) * 60, () => submitExamTranscription());
+  restoreExamDraftIfAny(activeExamTest);
   document.getElementById('examTextarea').focus();
 }
 
@@ -3612,6 +3943,7 @@ function changeExamFontSize(delta) {
 
 function submitExamTranscription() {
   clearInterval(examTimerInt);
+  try { localStorage.removeItem(EXAM_DRAFT_KEY); } catch (e) {}
   stopExamHallSound();
   examInLiveTranscription = false;
 
@@ -3721,6 +4053,96 @@ function filterDiffView(filterType, cardEl) {
   }).filter(Boolean).join(' ');
 
   document.getElementById('resDiffHtml').innerHTML = html || `<span style="color:var(--success);font-weight:700;">🎉 इस श्रेणी में कोई गलती नहीं है!</span>`;
+}
+
+
+function triggerCustomSheetPrint(htmlContent) {
+  const sheet = document.getElementById('customPrintSheet');
+  if (!sheet) return window.print();
+  sheet.innerHTML = htmlContent;
+  document.body.classList.add('printing-custom-sheet');
+  const cleanup = () => {
+    document.body.classList.remove('printing-custom-sheet');
+    sheet.innerHTML = '';
+    window.removeEventListener('afterprint', cleanup);
+  };
+  window.addEventListener('afterprint', cleanup);
+  window.print();
+  setTimeout(cleanup, 1800);
+}
+
+function printFullResultSheet() {
+  document.body.classList.remove('printing-custom-sheet');
+  window.print();
+}
+
+function printExamCertificate() {
+  if (!activeExamTest || !currentUser) return toast('पहले टेस्ट सबमिट करें!', 'err');
+  const acc = document.getElementById('resAccuracy')?.textContent || '0%';
+  const wpm = document.getElementById('resWpm')?.textContent || '0 WPM';
+  const mistakes = document.getElementById('resMistakes')?.textContent || '0';
+  const grade = document.getElementById('resGradeBadge')?.textContent || 'QUALIFIED';
+  const todayStr = getISTDateStr(0);
+
+  const certHtml = `
+    <div style="border:6px double #0f296d;padding:28px 24px;border-radius:16px;text-align:center;font-family:'Plus Jakarta Sans','Noto Sans Devanagari',sans-serif;position:relative;background:#fff;">
+      <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:44px;font-weight:900;color:rgba(15,41,109,0.06);transform:rotate(-22deg);pointer-events:none;">
+        ♦️ ASHISH YADAV ♦️ • STENO1137
+      </div>
+      <div style="font-size:13px;font-weight:900;letter-spacing:1.2px;color:#ff6347;">STENO1137 • OFFICIAL HINDI SHORTHAND ACADEMY</div>
+      <h1 style="font-size:28px;font-weight:900;color:#0f296d;margin:8px 0 4px;">CERTIFICATE OF ACHIEVEMENT</h1>
+      <div style="font-size:13px;color:#475569;margin-bottom:18px;">प्रमाण-पत्र • Hindi Stenography &amp; Transcription Skill Evaluation</div>
+      <p style="font-size:14px;color:#334155;">This is to certify that</p>
+      <div style="font-size:26px;font-weight:900;color:#111827;margin:8px 0;border-bottom:2px solid #0f296d;display:inline-block;padding:0 24px 4px;">
+        ${escapeHtml(currentUser.name)}
+      </div>
+      <div style="font-size:12.5px;color:#475569;margin-bottom:16px;">Mobile: +91 ${escapeHtml(currentUser.mobile)} • Target: ${escapeHtml(currentUser.target || 'Hindi Steno')}</div>
+      <p style="font-size:14px;color:#1e293b;max-width:620px;margin:0 auto 18px;line-height:1.6;">
+        has successfully completed the Hindi Shorthand Transcription Test <b>"${escapeHtml(activeExamTest.title)}"</b> with the following official performance:
+      </p>
+      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px;max-width:640px;margin:0 auto 20px;">
+        <div style="border:1.5px solid #cbd5e1;border-radius:10px;padding:10px;"><div style="font-size:11px;color:#64748b;font-weight:800;">ACCURACY</div><div style="font-size:20px;font-weight:900;color:#15803d;">${escapeHtml(acc)}</div></div>
+        <div style="border:1.5px solid #cbd5e1;border-radius:10px;padding:10px;"><div style="font-size:11px;color:#64748b;font-weight:800;">NET SPEED</div><div style="font-size:20px;font-weight:900;color:#0f296d;">${escapeHtml(wpm)}</div></div>
+        <div style="border:1.5px solid #cbd5e1;border-radius:10px;padding:10px;"><div style="font-size:11px;color:#64748b;font-weight:800;">MISTAKES</div><div style="font-size:20px;font-weight:900;color:#dc2626;">${escapeHtml(mistakes)}</div></div>
+        <div style="border:1.5px solid #cbd5e1;border-radius:10px;padding:10px;"><div style="font-size:11px;color:#64748b;font-weight:800;">STATUS</div><div style="font-size:14px;font-weight:900;color:#b45309;margin-top:4px;">${escapeHtml(grade)}</div></div>
+      </div>
+      <div style="display:flex;justify-content:space-between;align-items:flex-end;max-width:640px;margin:28px auto 0;padding-top:12px;border-top:1px dashed #cbd5e1;font-size:12.5px;">
+        <div style="text-align:left;">Date: <b>${todayStr}</b><br><span style="color:#64748b;font-size:11px;">Verified Digital Record</span></div>
+        <div style="text-align:right;"><strong style="color:#0f296d;font-size:14px;">♦️ ASHISH YADAV ♦️</strong><br><span style="color:#64748b;font-size:11px;">Founder &amp; Director • STENO1137</span></div>
+      </div>
+    </div>
+  `;
+  triggerCustomSheetPrint(certHtml);
+}
+
+function printExamPassageOnly() {
+  if (!activeExamTest) return toast('पहले टेस्ट खोलें!', 'err');
+  const orig = (activeExamTest.passage || '').trim();
+  const typed = (document.getElementById('examTextarea')?.value || '').trim();
+  const acc = document.getElementById('resAccuracy')?.textContent || '-';
+  const wpm = document.getElementById('resWpm')?.textContent || '-';
+
+  const passageHtml = `
+    <div style="font-family:'Plus Jakarta Sans','Noto Sans Devanagari',sans-serif;padding:12px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid #0f296d;padding-bottom:8px;margin-bottom:14px;">
+        <div>
+          <h2 style="font-size:18px;font-weight:900;color:#0f296d;">📖 ${escapeHtml(activeExamTest.title)} — Passage Sheet</h2>
+          <div style="font-size:12px;color:#475569;">Candidate: <b>${escapeHtml(currentUser?.name || '')}</b> • Speed: <b>${escapeHtml(wpm)}</b> • Accuracy: <b>${escapeHtml(acc)}</b></div>
+        </div>
+        <div style="font-size:11px;font-weight:800;color:#64748b;">STENO1137 • ♦️ ASHISH YADAV ♦️</div>
+      </div>
+      <div style="margin-bottom:16px;">
+        <h3 style="font-size:14px;font-weight:800;color:#0f296d;margin-bottom:6px;">📌 मूल गद्यांश (Original Passage):</h3>
+        <div style="border:1px solid #cbd5e1;border-radius:10px;padding:14px;font-size:15px;line-height:1.9;background:#f8fafc;">${escapeHtml(orig || 'N/A')}</div>
+      </div>
+      ${typed ? `
+      <div>
+        <h3 style="font-size:14px;font-weight:800;color:#15803d;margin-bottom:6px;">⌨️ आपका टाइप किया हुआ गद्यांश (Your Transcription):</h3>
+        <div style="border:1px solid #cbd5e1;border-radius:10px;padding:14px;font-size:15px;line-height:1.9;background:#ffffff;">${escapeHtml(typed)}</div>
+      </div>` : ''}
+    </div>
+  `;
+  triggerCustomSheetPrint(passageHtml);
 }
 
 function saveResultMistakesToHardWords() {
@@ -4014,15 +4436,136 @@ function playHardWordsAudio() {
 }
 
 /* ==================== LEADERBOARD ==================== */
+
+/* ==================== AUTO-SAVE, REATTEMPT, PASSAGE PEEK & LEADERBOARD SYNC ==================== */
+const EXAM_DRAFT_KEY = 'steno1137_exam_autosave_v9';
+const TP_DRAFT_KEY = 'steno1137_tp_autosave_v9';
+
+function setWorkspaceBg(elId, cls) {
+  const el = document.getElementById(elId);
+  if (!el) return;
+  ['ws-bg-paper', 'ws-bg-warm', 'ws-bg-mint', 'ws-bg-sky', 'ws-bg-dark'].forEach(c => el.classList.remove(c));
+  if (cls) el.classList.add(cls);
+}
+
+function peekActivePassage() {
+  if (!activeExamTest) return;
+  if (activeExamTest.lockPassage && !isAdmin()) {
+    return toast('🔒 यह पैसेज Submit के बाद दिखेगा!', 'err');
+  }
+  alert(activeExamTest.passage || 'इस टेस्ट में टेक्स्ट उपलब्ध नहीं है।');
+}
+
+function peekTypingPassage() {
+  const full = tpWords.slice(0, 120).join(' ');
+  alert(full || 'Passage loaded.');
+}
+
+function reattemptCurrentExam() {
+  if (!activeExamTest) return;
+  localStorage.removeItem(EXAM_DRAFT_KEY);
+  document.getElementById('examTextarea').value = '';
+  updateExamLiveCounters('');
+  startTranscriptionPhase();
+  toast('↩️ Reattempt Started Fresh!', 'ok');
+}
+
+function reattemptTypingTest() {
+  localStorage.removeItem(TP_DRAFT_KEY);
+  resetTypingTest();
+  document.getElementById('tpInput').focus();
+  toast('↩️ Typing Reattempt Started!', 'ok');
+}
+
+function saveExamDraftNow() {
+  if (!activeExamTest || !currentUser) return;
+  const val = document.getElementById('examTextarea').value;
+  try {
+    localStorage.setItem(EXAM_DRAFT_KEY, JSON.stringify({
+      testId: activeExamTest.id,
+      mobile: currentUser.mobile,
+      text: val,
+      remSec: examRemainingSec,
+      ts: Date.now()
+    }));
+    const b = document.getElementById('examAutoSaveBadge');
+    if (b) b.textContent = '💾 Auto-Saved';
+  } catch (e) {}
+}
+
+function restoreExamDraftIfAny(testObj) {
+  try {
+    const raw = localStorage.getItem(EXAM_DRAFT_KEY);
+    if (!raw) return;
+    const d = JSON.parse(raw);
+    if (d && d.testId === testObj.id && d.mobile === currentUser?.mobile && d.text) {
+      document.getElementById('examTextarea').value = d.text;
+      updateExamLiveCounters(d.text);
+      if (d.remSec && d.remSec > 10) examRemainingSec = d.remSec;
+      toast('💾 पिछला रुका हुआ एग्जाम डेटा Auto-Restore हो गया!', 'ok');
+    }
+  } catch (e) {}
+}
+
+document.getElementById('examTextarea').addEventListener('input', saveExamDraftNow);
+setInterval(() => { if (activeViewName === 'exam' && examInLiveTranscription) saveExamDraftNow(); }, 4000);
+
+function saveTypingDraftNow() {
+  if (!currentUser) return;
+  const val = document.getElementById('tpInput').value;
+  try {
+    localStorage.setItem(TP_DRAFT_KEY, JSON.stringify({
+      mobile: currentUser.mobile,
+      lang: document.getElementById('tpLang').value,
+      diff: document.getElementById('tpDiff').value,
+      text: val,
+      ts: Date.now()
+    }));
+    const b = document.getElementById('tpAutoSaveBadge');
+    if (b) b.textContent = '💾 Saved';
+  } catch (e) {}
+}
+
+function restoreTypingDraftIfAny() {
+  try {
+    const raw = localStorage.getItem(TP_DRAFT_KEY);
+    if (!raw) return;
+    const d = JSON.parse(raw);
+    if (d && d.mobile === currentUser?.mobile && d.text && !document.getElementById('tpInput').value) {
+      document.getElementById('tpInput').value = d.text;
+      updateTpStatsAndHighlight();
+      toast('💾 Typing Draft Auto-Restored!', 'ok');
+    }
+  } catch (e) {}
+}
+
+document.getElementById('tpInput').addEventListener('input', saveTypingDraftNow);
+
+window.addEventListener('beforeunload', () => {
+  if (activeViewName === 'exam' && examInLiveTranscription) saveExamDraftNow();
+  if (activeViewName === 'typing') saveTypingDraftNow();
+});
+
+function recomputeLeaderboardEntry(r) {
+  const wpm = Math.max(0, Number(r.wpm) || 0);
+  const mistakes = Math.max(0, Number(r.mistakes) || 0);
+  const totalWords = Math.max(1, Number(r.totalWords) || Math.round(wpm + mistakes) || 100);
+  const computedAcc = r.accuracy !== undefined && !isNaN(Number(r.accuracy))
+    ? Math.max(0, Math.min(100, Number(r.accuracy)))
+    : Math.max(0, Math.min(100, Number((((totalWords - mistakes) / totalWords) * 100).toFixed(2))));
+  return Object.assign({}, r, { wpm, mistakes, accuracy: Number(computedAcc.toFixed(2)) });
+}
+
 function renderLeaderboard() {
   const tb = document.getElementById('leaderboardTbody');
-  tb.innerHTML = DB.leaderboard.length ? DB.leaderboard.slice(0, 100).map((r, i) => `
+  const normalized = (DB.leaderboard || []).map(recomputeLeaderboardEntry).sort((a, b) => b.accuracy - a.accuracy || b.wpm - a.wpm);
+  tb.innerHTML = normalized.length ? normalized.slice(0, 100).map((r, i) => `
     <tr>
       <td><b>${i === 0 ? '🥇' : i === 1 ? '🥈' : i === 2 ? '🥉' : '#' + (i + 1)}</b></td>
       <td><b>${escapeHtml(r.name)}</b></td>
       <td>${escapeHtml(r.testTitle)}</td>
       <td><b>${r.wpm}</b></td>
-      <td><span class="badge badge-free">${r.accuracy}%</span></td>
+      <td><span class="badge badge-free">${Number(r.accuracy).toFixed(2)}%</span></td>
       <td>${r.mistakes}</td>
     </tr>
   `).join('') : `<tr><td colspan="6" style="text-align:center;color:var(--muted);">अभी कोई रिजल्ट सबमिट नहीं हुआ है।</td></tr>`;
@@ -4194,6 +4737,15 @@ function renderMyDoubts() {
 }
 
 /* ==================== PER-BATCH PRICING & DYNAMIC UPI QR (NO UTR) ==================== */
+function selectPayBatchDirect(batchId) {
+  const sel = document.getElementById('payBatchSelect');
+  if (!sel) return;
+  sel.value = batchId;
+  populatePayBatchSelect();
+  sel.value = batchId;
+  refreshDynamicQr();
+}
+
 function populatePayBatchSelect() {
   const sel = document.getElementById('payBatchSelect');
   if (!sel) return;
@@ -4202,6 +4754,15 @@ function populatePayBatchSelect() {
   sel.innerHTML = opts.map(b => `<option value="${b.id}">${escapeHtml(b.name)} — ₹${Number(b.price30 || 149)}/30d</option>`).join('') +
     `<option value="all_batches">👑 ALL HINDI BATCHES COMBO — ₹499/30d</option>`;
   if (prev && Array.from(sel.options).some(o => o.value === prev)) sel.value = prev;
+
+  const chips = document.getElementById('payBatchQuickChips');
+  if (chips) {
+    chips.innerHTML = opts.map((b, idx) => `
+      <button type="button" class="btn btn-sm ${sel.value === b.id ? 'btn-primary' : ''}" onclick="selectPayBatchDirect('${b.id}')">
+        ${idx + 1}. ${escapeHtml(b.name.split(' ')[0])} (₹${Number(b.price30 || 149)})
+      </button>
+    `).join('') + `<button type="button" class="btn btn-sm ${sel.value === 'all_batches' ? 'btn-accent' : ''}" onclick="selectPayBatchDirect('all_batches')">👑 Combo (₹499)</button>`;
+  }
 }
 
 function getComputedPlanPrice() {
@@ -4224,7 +4785,14 @@ function getComputedPlanPrice() {
 
 let lastGeneratedUpiUri = '';
 function refreshDynamicQr() {
-  const batchId = document.getElementById('payBatchSelect').value;
+  const selEl = document.getElementById('payBatchSelect');
+  if (!selEl || !selEl.options.length) populatePayBatchSelect();
+  const batchId = selEl.value;
+  document.querySelectorAll('#payBatchQuickChips button').forEach(btn => {
+    const isMatch = btn.getAttribute('onclick')?.includes("'" + batchId + "'");
+    btn.classList.toggle('btn-primary', !!isMatch && batchId !== 'all_batches');
+    btn.classList.toggle('btn-accent', !!isMatch && batchId === 'all_batches');
+  });
   const durParts = (document.getElementById('payDurationSelect').value || '30|1').split('|');
   const days = Number(durParts[0] || 30);
   const amount = getComputedPlanPrice();
@@ -4487,6 +5055,14 @@ function renderAlertsModal() {
 function markAlertsRead() { (currentUser.alerts || []).forEach(a => a.read = true); saveUser(currentUser); refreshAllViews(); }
 
 /* ==================== ADMIN COMMAND CENTER ==================== */
+
+function toggleAdminFullScreen() {
+  const isFull = document.body.classList.toggle('admin-fullscreen');
+  const fsBtn = document.getElementById('admFullScreenBtn');
+  if (fsBtn) fsBtn.textContent = isFull ? '⛶ Full Screen: ON' : '⛶ Full Screen: OFF';
+  if (isFull) toggleFocusFullscreen();
+}
+
 function switchAdminTab(name) {
   document.querySelectorAll('.admin-panel-tab').forEach(el => el.style.display = 'none');
   document.querySelectorAll('[id^="atab-"]').forEach(b => b.classList.remove('active'));
@@ -4533,7 +5109,27 @@ function sendBroadcastNotice() {
   DB.adminConfig.broadcast = txt; saveConfig(); refreshAllViews();
   toast('📢 Live Broadcast Sent!', 'ok');
 }
-function clearBroadcastNotice() { DB.adminConfig.broadcast = ''; saveConfig(); refreshAllViews(); }
+function sendAllUsersPopup() {
+  const txt = document.getElementById('admBroadcastInput').value.trim();
+  if (!txt) return toast('Popup ke liye message likhein!', 'err');
+  const title = prompt('Popup Heading (Optional):', '♦️ ASHISH YADAV ♦️ — Important Update') || '♦️ ASHISH YADAV ♦️ — Important Update';
+  DB.adminConfig.popupNotice = { id: 'pop_' + Date.now(), title, text: txt, ts: Date.now() };
+  saveConfig();
+  refreshAllViews();
+  toast('🪟 Live Popup Sabhi Users Ko Bhej Diya Gaya!', 'ok');
+}
+function dismissGlobalPopup() {
+  const p = DB.adminConfig.popupNotice;
+  if (p && p.id) localStorage.setItem('steno1137_seen_popup_id', p.id);
+  closeModal('globalPopupModal');
+}
+function clearBroadcastNotice() {
+  DB.adminConfig.broadcast = '';
+  DB.adminConfig.popupNotice = null;
+  saveConfig();
+  refreshAllViews();
+  toast('🗑️ Banner & Popup Cleared!', 'ok');
+}
 
 function admAddTopper() {
   const name = document.getElementById('topNameInp').value.trim();
@@ -4561,6 +5157,8 @@ function openBatchModal(editId) {
     document.getElementById('btCategory').value = b.category || 'hindi_shorthand';
     document.getElementById('btPrice').value = Number(b.price30 ?? 149);
     document.getElementById('btColor').value = b.color || 'linear-gradient(135deg,#0f296d,#1d4ed8)';
+    document.getElementById('btIsLatest').checked = b.isLatest !== false;
+    document.getElementById('btPinned').checked = !!b.pinned;
     document.getElementById('btAdminOnly').checked = !!b.adminOnly;
   } else {
     document.getElementById('batchModalTitle').textContent = '🎯 Create New Hindi Batch';
@@ -4568,6 +5166,8 @@ function openBatchModal(editId) {
     document.getElementById('btDesc').value = '';
     document.getElementById('btCategory').value = 'hindi_shorthand';
     document.getElementById('btPrice').value = 149;
+    document.getElementById('btIsLatest').checked = true;
+    document.getElementById('btPinned').checked = true;
     document.getElementById('btAdminOnly').checked = false;
   }
   openModal('batchModal');
@@ -4582,15 +5182,17 @@ function saveBatchModal() {
   const category = document.getElementById('btCategory').value;
   const price30 = Math.max(0, Number(document.getElementById('btPrice').value) || 0);
   const color = document.getElementById('btColor').value;
+  const isLatest = document.getElementById('btIsLatest').checked;
+  const pinned = document.getElementById('btPinned').checked;
   const adminOnly = document.getElementById('btAdminOnly').checked;
   if (!name) return toast('Batch name zaroori hai!', 'err');
   let bObj;
   if (id) {
     bObj = DB.batches.find(x => x.id === id);
-    if (bObj) Object.assign(bObj, { name, desc, category, price30, color, adminOnly });
+    if (bObj) Object.assign(bObj, { name, desc, category, price30, color, isLatest, pinned, adminOnly });
   } else {
-    bObj = { id: 'bt_' + Date.now(), name, desc, category, price30, color, adminOnly, order: DB.batches.length + 1 };
-    DB.batches.push(bObj);
+    bObj = { id: 'bt_' + Date.now(), name, desc, category, price30, color, isLatest, pinned, adminOnly, order: 0 };
+    DB.batches.unshift(bObj);
   }
   saveBatchDoc(bObj); closeModal('batchModal');
   populatePayBatchSelect(); renderTargetBatches(); renderAdminTreeAndDropdowns(); renderAdminPaymentsAndCoupons();
@@ -4896,6 +5498,80 @@ function admSendAlert(mobile) {
   u.alerts = u.alerts || [];
   u.alerts.unshift({ id: 'al_' + Date.now(), text: '👑 ♦️ ASHISH YADAV ♦️: ' + msg, ts: Date.now(), read: false });
   saveUser(u); toast('🔔 Alert Sent!', 'ok');
+}
+
+async function admManipulateStudentResult() {
+  if (!isAdmin()) return;
+  const mobile = document.getElementById('admResStudentMobile').value.trim();
+  const newWpm = Number(document.getElementById('admResNewWpm').value);
+  const newAcc = Number(document.getElementById('admResNewAcc').value);
+  if (!/^\d{10}$/.test(mobile)) return toast('10-digit Student Mobile डालें!', 'err');
+  if (isNaN(newWpm) || newWpm < 0 || isNaN(newAcc) || newAcc < 0 || newAcc > 100) {
+    return toast('सही WPM और Accuracy (0–100) डालें!', 'err');
+  }
+  const u = await fetchUserByMobile(mobile);
+  if (u) {
+    u.history = u.history || [];
+    if (u.history.length > 0) {
+      u.history[0].wpm = newWpm;
+      u.history[0].accuracy = Number(newAcc.toFixed(2));
+      u.history[0].verifiedByAdmin = true;
+    } else {
+      u.history.unshift({
+        id: 'adm_res_' + Date.now(),
+        date: getISTDateStr(0),
+        testTitle: 'Admin Verified Evaluation',
+        lang: 'Hindi',
+        wpm: newWpm,
+        grossWpm: newWpm,
+        accuracy: Number(newAcc.toFixed(2)),
+        mistakes: 0,
+        verifiedByAdmin: true,
+        remark: 'Verified'
+      });
+    }
+    u.alerts = u.alerts || [];
+    u.alerts.unshift({
+      id: 'al_' + Date.now(),
+      text: `✅ ♦️ ASHISH YADAV ♦️ ने आपका रिजल्ट अपडेट व वेरिफ़ाई किया: ${newWpm} WPM | ${Number(newAcc.toFixed(2))}%`,
+      ts: Date.now(),
+      read: false
+    });
+    saveUser(u);
+  }
+  const lbEntry = DB.leaderboard.find(r => r.mobile === mobile);
+  if (lbEntry) {
+    lbEntry.wpm = newWpm;
+    lbEntry.accuracy = Number(newAcc.toFixed(2));
+    lbEntry.status = 'Verified';
+    saveLeaderboardDoc(lbEntry);
+  }
+  renderLeaderboard();
+  toast('✅ Student Result Updated & Verified!', 'ok');
+}
+
+async function admSendRemoteCommandAlert() {
+  if (!isAdmin()) return;
+  const mobile = document.getElementById('admResStudentMobile').value.trim();
+  const msg = document.getElementById('admRemoteAlertMsg').value.trim();
+  if (!/^\d{10}$/.test(mobile)) return toast('10-digit Student Mobile डालें!', 'err');
+  if (!msg) return toast('Remote Alert संदेश लिखें!', 'err');
+  const u = await fetchUserByMobile(mobile);
+  if (!u) return toast('Student नहीं मिला!', 'err');
+  const alertId = 'ral_' + Date.now();
+  u.remoteAlert = { id: alertId, message: msg, ts: Date.now() };
+  u.alerts = u.alerts || [];
+  u.alerts.unshift({ id: alertId, text: '👑 ♦️ ASHISH YADAV ♦️: ' + msg, ts: Date.now(), read: false });
+  saveUser(u);
+  document.getElementById('admRemoteAlertMsg').value = '';
+  toast('📡 Remote Alert Sent to ' + u.name + '!', 'ok');
+}
+
+function dismissRemoteUserAlert() {
+  if (currentUser && currentUser.remoteAlert && currentUser.remoteAlert.id) {
+    localStorage.setItem('steno1137_seen_remote_alert', currentUser.remoteAlert.id);
+  }
+  closeModal('remoteUserAlertModal');
 }
 
 function saveUpiSettings() {
