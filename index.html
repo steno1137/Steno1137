@@ -971,13 +971,26 @@ body.admin-fullscreen .main-content { padding: 12px 16px !important; max-width: 
             </div>
           </div>
 
+          <div class="card" id="batchNoticeBoardCard" style="background:rgba(234,179,8,0.12);border:1.5px solid #eab308;padding:12px 14px;display:none;">
+            <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap;">
+              <div>
+                <div style="font-weight:900;font-size:13px;color:#b45309;">📌 बैच सूचना पट्ट (Batch Notice Board)</div>
+                <div id="batchNoticeBoardText" style="font-size:13px;margin-top:4px;line-height:1.5;white-space:pre-line;"></div>
+              </div>
+              <button class="btn btn-sm btn-warning admin-only inline-flex-admin" onclick="admEditBatchNotice()">✏️ Edit Notice</button>
+            </div>
+          </div>
+
           <div class="card" style="background:rgba(21,128,61,0.1);border-color:#16a34a;padding:12px 14px;">
             <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
               <div>
                 <div style="font-weight:800;font-size:13.5px;color:#15803d;">🟢 आप इस बैच के ग्रुप में जुड़ चुके हैं</div>
                 <div style="font-size:12px;color:var(--muted);">किसी भी जानकारी, आउटलाइन या डाउट के लिए बैच ग्रुप में मैसेज करें।</div>
               </div>
-              <button class="btn btn-success btn-sm" onclick="openBatchGroupChat()">💬 ग्रुप में चैट करें</button>
+              <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                <button class="btn btn-warning btn-sm admin-only inline-flex-admin" onclick="admEditBatchNotice()">📌 Set Batch Notice</button>
+                <button class="btn btn-success btn-sm" onclick="openBatchGroupChat()">💬 ग्रुप में चैट करें</button>
+              </div>
             </div>
           </div>
 
@@ -1225,6 +1238,15 @@ body.admin-fullscreen .main-content { padding: 12px 16px !important; max-width: 
               <div><div style="font-weight:800;font-size:12.5px;">Punctuation</div><div style="font-size:11px;color:var(--muted);" id="brkPunctLbl">(विराम चिह्न • 0.5)</div></div>
               <b style="font-size:18px;color:var(--nav-active);" id="brkPunct">0</b>
             </div>
+          </div>
+
+          <!-- Mistake Pattern Summary Banner -->
+          <div id="mistakePatternSummaryBox" style="background:var(--surface-2);border:1.5px solid var(--border);border-radius:12px;padding:11px 14px;margin-bottom:14px;font-size:12.5px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;">
+            <div>
+              <span style="font-weight:900;color:var(--nav-active);">📊 Mistake Pattern Analysis:</span>
+              <span id="mistakePatternText" style="margin-left:6px;font-weight:700;">अभ्यास विश्लेषण तैयार है।</span>
+            </div>
+            <span class="badge badge-hindi" id="mistakeTopFocusBadge">Focus Area</span>
           </div>
 
           <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;" class="no-print">
@@ -1753,11 +1775,11 @@ body.admin-fullscreen .main-content { padding: 12px 16px !important; max-width: 
                 <div class="form-group"><label class="form-label">Target WPM</label><input class="input" id="pubWpm" type="number" value="80" oninput="updatePubWordCount()"></div>
               </div>
               <div class="form-group">
-                <label class="form-label">YouTube / Google Drive Audio-Video Link</label>
-                <input class="input" id="pubMediaUrl" placeholder="https://youtu.be/... OR https://drive.google.com/file/d/.../view">
+                <label class="form-label">Google Drive Audio / Video Link (Manual Paste)</label>
+                <input class="input" id="pubMediaUrl" placeholder="https://drive.google.com/file/d/.../view">
               </div>
               <div class="form-group">
-                <label class="form-label">Google Drive Outline / Matter PDF Link</label>
+                <label class="form-label">Google Drive PDF Link (Manual Paste)</label>
                 <input class="input" id="pubDrivePdf" placeholder="https://drive.google.com/file/d/.../view">
               </div>
               <div class="grid-3">
@@ -1774,11 +1796,10 @@ body.admin-fullscreen .main-content { padding: 12px 16px !important; max-width: 
               <div class="form-group"><label class="form-label">Schedule Countdown (Optional)</label><input class="input" id="pubSchedule" type="datetime-local"></div>
               <div class="form-group">
                 <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:4px;">
-                  <label class="form-label" style="margin-bottom:0;">Original Hindi Passage (.txt Upload या Paste)</label>
+                  <label class="form-label" style="margin-bottom:0;">TXT Passage (ख़ुद Manual Type या Paste करें)</label>
                   <span class="badge badge-active" id="pubWordCountBadge">Words: 0 | Chars: 0 | ~0m</span>
                 </div>
-                <input type="file" accept=".txt" style="margin-bottom:6px;font-size:12px;" onchange="loadTxtToElement(event, 'pubPassage', updatePubWordCount)">
-                <textarea class="input" id="pubPassage" rows="4" placeholder="मूल हिंदी गद्यांश यहाँ पेस्ट करें या .txt फ़ाइल अपलोड करें..." oninput="updatePubWordCount()"></textarea>
+                <textarea class="input" id="pubPassage" rows="5" placeholder="यहाँ अपना TXT पैसेज ख़ुद टाइप करें या पेस्ट करें..." oninput="updatePubWordCount()"></textarea>
               </div>
               <div style="display:flex;gap:14px;flex-wrap:wrap;margin-bottom:10px;font-size:12px;font-weight:700;">
                 <label><input type="checkbox" id="pubLockPassage" checked> 🔒 Lock PDF/Text till Submit</label>
@@ -1890,13 +1911,20 @@ body.admin-fullscreen .main-content { padding: 12px 16px !important; max-width: 
             </div>
 
             <div class="card">
-              <div class="card-title" style="margin-bottom:8px;">🔐 Master Password &amp; Firebase Cloud</div>
+              <div class="card-title" style="margin-bottom:8px;">🔐 Master Password, Firebase &amp; Full JSON Backup</div>
               <div style="display:flex;gap:6px;margin-bottom:10px;">
                 <input class="input" id="admNewMasterPass" type="password" placeholder="New Master Admin Password">
                 <button class="btn btn-danger" onclick="changeAdminMasterPassword()">Update</button>
               </div>
               <textarea class="input" id="admFirebaseConfigInput" rows="3" placeholder='{"apiKey":"...","projectId":"steno1137-backend"}'></textarea>
-              <button class="btn btn-primary btn-sm" style="margin-top:6px;" onclick="saveFirebaseConfig()">☁️ Save &amp; Connect Firebase</button>
+              <div style="display:flex;gap:7px;flex-wrap:wrap;margin-top:8px;">
+                <button class="btn btn-primary btn-sm" onclick="saveFirebaseConfig()">☁️ Save &amp; Connect Firebase</button>
+                <button class="btn btn-success btn-sm" onclick="admExportPortalBackupJson()">💾 Export Backup JSON</button>
+                <label class="btn btn-warning btn-sm" style="cursor:pointer;">
+                  📥 Import / Restore JSON
+                  <input type="file" accept=".json" style="display:none;" onchange="admImportPortalBackupJson(event)">
+                </label>
+              </div>
             </div>
           </div>
         </div>
@@ -1990,6 +2018,7 @@ body.admin-fullscreen .main-content { padding: 12px 16px !important; max-width: 
     <input type="hidden" id="editBatchId">
     <div class="form-group"><label class="form-label">Batch Name *</label><input class="input" id="btName" placeholder="e.g. SSC STENO 2026 (HINDI)"></div>
     <div class="form-group"><label class="form-label">Description</label><input class="input" id="btDesc" placeholder="Hindi Shorthand Dictations &amp; Evaluation"></div>
+    <div class="form-group"><label class="form-label">📌 Batch Notice Board / Schedule (Optional)</label><textarea class="input" id="btNotice" rows="2" placeholder="इस बैच के छात्रों के लिए विशेष सूचना या टाइम-टेबल लिखें..."></textarea></div>
     <div class="grid-3">
       <div class="form-group">
         <label class="form-label">Category *</label>
@@ -3282,7 +3311,32 @@ function showBatchesLevel2(batchId) {
   document.getElementById('batchesLevel3').style.display = 'none';
   document.getElementById('batchesLevel4').style.display = 'none';
   document.getElementById('lvl2BatchTitle').textContent = b.name;
+  const nbCard = document.getElementById('batchNoticeBoardCard');
+  const nbText = document.getElementById('batchNoticeBoardText');
+  if (nbCard && nbText) {
+    if (b.notice && b.notice.trim()) {
+      nbText.textContent = b.notice.trim();
+      nbCard.style.display = 'block';
+    } else if (isAdmin()) {
+      nbText.textContent = 'अभी इस बैच के लिए कोई सूचना पिन नहीं है। (Set Batch Notice दबाकर जोड़ें)';
+      nbCard.style.display = 'block';
+    } else {
+      nbCard.style.display = 'none';
+    }
+  }
   renderSubFolders(batchId);
+}
+
+function admEditBatchNotice() {
+  if (!isAdmin() || !activeTargetBatchId) return;
+  const b = DB.batches.find(x => x.id === activeTargetBatchId);
+  if (!b) return;
+  const txt = prompt(`📌 "${b.name}" ke liye Batch Notice likhein (khali chhodne par hat jayega):`, b.notice || '');
+  if (txt === null) return;
+  b.notice = txt.trim();
+  saveBatchDoc(b);
+  showBatchesLevel2(b.id);
+  toast(b.notice ? '📌 Batch Notice Updated!' : '🗑️ Batch Notice Removed!', 'ok');
 }
 
 function renderSubFolders(batchId) {
@@ -3997,6 +4051,28 @@ function submitExamTranscription() {
   document.getElementById('brkExtra').textContent = extraErr;
   document.getElementById('brkPunct').textContent = punctErr;
   document.getElementById('brkPunctLbl').textContent = `(विराम चिह्न • ${punctCut})`;
+
+  const patEl = document.getElementById('mistakePatternText');
+  const focBadge = document.getElementById('mistakeTopFocusBadge');
+  if (patEl && focBadge) {
+    const totalRawErr = spellingErr + missingErr + extraErr + punctErr;
+    if (totalRawErr === 0) {
+      patEl.textContent = 'शानदार! इस टेस्ट में वर्तनी, विराम चिह्न या छूटे शब्दों की कोई त्रुटि नहीं है।';
+      focBadge.textContent = '🌟 Zero Error';
+    } else {
+      const pSpell = Math.round((spellingErr / totalRawErr) * 100);
+      const pMiss = Math.round(((missingErr + extraErr) / totalRawErr) * 100);
+      const pPunct = Math.max(0, 100 - pSpell - pMiss);
+      const cats = [
+        { label: 'वर्तनी व मात्रा (Spelling/Matra)', count: spellingErr, tip: 'मात्रा व अनुस्वार/चन्द्रबिन्दु सुधारें' },
+        { label: 'छूटे/अतिरिक्त शब्द (Missing/Added)', count: missingErr + extraErr, tip: 'आउटलाइन वाचन और गति संतुलन पर ध्यान दें' },
+        { label: 'विराम चिह्न (Punctuation)', count: punctErr, tip: 'पूर्ण विराम (।) व अल्पविराम (,) का अभ्यास करें' }
+      ].sort((a, b) => b.count - a.count);
+      const top = cats[0];
+      patEl.textContent = `वर्तनी/मात्रा: ${pSpell}% (${spellingErr}) • छूटे/अतिरिक्त: ${pMiss}% (${missingErr + extraErr}) • विराम चिह्न: ${pPunct}% (${punctErr}) — सुझाव: ${top.tip}`;
+      focBadge.textContent = `🎯 मुख्य सुधार: ${top.label}`;
+    }
+  }
 
   filterDiffView('all');
 
@@ -5154,6 +5230,7 @@ function openBatchModal(editId) {
     document.getElementById('batchModalTitle').textContent = '✏️ Edit Hindi Batch &amp; Price';
     document.getElementById('btName').value = b.name;
     document.getElementById('btDesc').value = b.desc || '';
+    document.getElementById('btNotice').value = b.notice || '';
     document.getElementById('btCategory').value = b.category || 'hindi_shorthand';
     document.getElementById('btPrice').value = Number(b.price30 ?? 149);
     document.getElementById('btColor').value = b.color || 'linear-gradient(135deg,#0f296d,#1d4ed8)';
@@ -5164,6 +5241,7 @@ function openBatchModal(editId) {
     document.getElementById('batchModalTitle').textContent = '🎯 Create New Hindi Batch';
     document.getElementById('btName').value = '';
     document.getElementById('btDesc').value = '';
+    document.getElementById('btNotice').value = '';
     document.getElementById('btCategory').value = 'hindi_shorthand';
     document.getElementById('btPrice').value = 149;
     document.getElementById('btIsLatest').checked = true;
@@ -5179,6 +5257,7 @@ function saveBatchModal() {
   const id = document.getElementById('editBatchId').value;
   const name = document.getElementById('btName').value.trim();
   const desc = document.getElementById('btDesc').value.trim();
+  const notice = document.getElementById('btNotice').value.trim();
   const category = document.getElementById('btCategory').value;
   const price30 = Math.max(0, Number(document.getElementById('btPrice').value) || 0);
   const color = document.getElementById('btColor').value;
@@ -5189,9 +5268,9 @@ function saveBatchModal() {
   let bObj;
   if (id) {
     bObj = DB.batches.find(x => x.id === id);
-    if (bObj) Object.assign(bObj, { name, desc, category, price30, color, isLatest, pinned, adminOnly });
+    if (bObj) Object.assign(bObj, { name, desc, notice, category, price30, color, isLatest, pinned, adminOnly });
   } else {
-    bObj = { id: 'bt_' + Date.now(), name, desc, category, price30, color, isLatest, pinned, adminOnly, order: 0 };
+    bObj = { id: 'bt_' + Date.now(), name, desc, notice, category, price30, color, isLatest, pinned, adminOnly, order: 0 };
     DB.batches.unshift(bObj);
   }
   saveBatchDoc(bObj); closeModal('batchModal');
@@ -5762,6 +5841,64 @@ async function changeAdminMasterPassword() {
   localStorage.setItem(SESSION_KEY, JSON.stringify({ mobile: ADMIN_MOBILE, isAdmin: true, token: h }));
   document.getElementById('admNewMasterPass').value = '';
   saveConfig(); toast('🔐 Master Password Updated!', 'ok');
+}
+
+
+function admExportPortalBackupJson() {
+  if (!isAdmin()) return;
+  const payload = {
+    portal: 'STENO1137',
+    exportedAt: new Date().toISOString(),
+    adminConfig: Object.assign({}, DB.adminConfig, { passwordHash: undefined }),
+    batches: DB.batches || [],
+    folders: DB.folders || [],
+    tests: DB.tests || [],
+    coupons: DB.coupons || []
+  };
+  const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `STENO1137-Backup-${getISTDateStr(0)}.json`;
+  a.click();
+  toast('💾 Full Batches, Folders & Tests JSON Backup Downloaded!', 'ok');
+}
+
+function admImportPortalBackupJson(ev) {
+  if (!isAdmin()) return;
+  const file = ev.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = (e) => {
+    try {
+      const data = JSON.parse(e.target.result);
+      if (!Array.isArray(data.batches) || !Array.isArray(data.folders) || !Array.isArray(data.tests)) {
+        return toast('❌ Invalid STENO1137 Backup JSON file!', 'err');
+      }
+      if (!confirm(`Restore ${data.batches.length} Batches, ${data.folders.length} Folders, aur ${data.tests.length} Tests?`)) return;
+      DB.batches = data.batches;
+      DB.folders = data.folders;
+      DB.tests = data.tests;
+      if (Array.isArray(data.coupons)) DB.coupons = data.coupons;
+      if (data.adminConfig) {
+        const keepHash = DB.adminConfig.passwordHash;
+        DB.adminConfig = Object.assign(DB.adminConfig, data.adminConfig, { passwordHash: keepHash });
+      }
+      saveLocalCache();
+      DB.batches.forEach(b => saveBatchDoc(b));
+      DB.folders.forEach(f => saveFolderDoc(f));
+      DB.tests.forEach(t => saveTestDoc(t));
+      DB.coupons.forEach(c => saveCouponDoc(c));
+      saveConfig();
+      renderAdminAll();
+      renderTargetBatches();
+      renderDashboard();
+      toast('✅ Portal Backup Restored Successfully!', 'ok');
+    } catch (err) {
+      toast('❌ JSON Parse Error: ' + err.message, 'err');
+    }
+  };
+  reader.readAsText(file);
+  ev.target.value = '';
 }
 
 function exportUsersCsv() {
