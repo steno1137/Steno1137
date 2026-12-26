@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
-  <title>♦️ SHALINI SHORTHAND TELIYARGANJ PRAYAGRAJ ♦️ by MR. SURESH SIR ❇️ — Official Hindi Shorthand &amp; Typing Portal</title>
-  <meta name="description" content="♦️ SHALINI SHORTHAND TELIYARGANJ PRAYAGRAJ ♦️ by MR. SURESH SIR ❇️ — Official Hindi Shorthand Portal, Smart Hindi Vartani Engine, Live Audio/Video Exam Mode, Hindi/English/Kruti Dev Typing Studio, Batch-Wise QR.">
+  <title>♦️ SHALINI SHORTHAND TELIYARGANJ PRAYAGRAJ ♦️ by MR. DINESH SIR ❇️ — Official Hindi Shorthand &amp; Typing Portal</title>
+  <meta name="description" content="♦️ SHALINI SHORTHAND TELIYARGANJ PRAYAGRAJ ♦️ by MR. DINESH SIR ❇️ — Official Hindi Shorthand Portal, Smart Hindi Vartani Engine, Live Audio/Video Exam Mode, Hindi/English/Kruti Dev Typing Studio, Batch-Wise QR.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800;900&display=swap" rel="stylesheet">
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
@@ -632,6 +632,29 @@ th { background: var(--surface-2); font-weight: 800; color: var(--muted); }
 .admin-dp-img { width: 100%; height: 100%; object-fit: cover; object-position: center top; border-radius: 50%; display: block; }
 .guru-dp-chip img.admin-dp-img { width: 28px; height: 28px; }
 
+
+/* Soft UI Polish for Mobile & Windows */
+.card, .stat-card, .course-poster-card, .test-card {
+  border-radius: 18px !important;
+  box-shadow: 0 10px 28px rgba(15, 23, 42, 0.06) !important;
+  backdrop-filter: blur(8px);
+}
+.sidebar {
+  border-radius: 0 18px 18px 0;
+  box-shadow: 6px 0 24px rgba(15, 23, 42, 0.06);
+}
+@media print {
+  body.printing-result #appShell * { visibility: hidden !important; }
+  body.printing-result #examResultBox,
+  body.printing-result #examResultBox * { visibility: visible !important; }
+  body.printing-result #examResultBox {
+    position: absolute !important; left: 0; top: 0; width: 100% !important;
+    border: none !important; box-shadow: none !important; padding: 16px !important;
+    background: #fff !important; color: #111 !important;
+  }
+  body.printing-result .no-print { display: none !important; }
+}
+
 </style>
 </head>
 <body class="theme-tricolor accent-tomato">
@@ -645,7 +668,7 @@ th { background: var(--surface-2); font-weight: 800; color: var(--muted); }
 <div class="top-chrome" id="topChromeBar">
   <div class="marquee-bar">
     <div class="marquee-track">
-      ♦️ SHALINI SHORTHAND TELIYARGANJ PRAYAGRAJ ♦️ by MR. SURESH SIR ❇️ — "मेहनत इतनी खामोशी से करो कि सफलता शोर मचा दे!" 🔥 | 🎯 Hindi Shorthand • Allahabad High Court • SSC Steno • BSF ASI • UP ASI • UPSSSC &amp; HSSC | 💳 Direct UPI QR: 8318251137@sbi
+      ♦️ SHALINI SHORTHAND TELIYARGANJ PRAYAGRAJ ♦️ by MR. DINESH SIR ❇️ — "मेहनत इतनी खामोशी से करो कि सफलता शोर मचा दे!" 🔥 | 🎯 Hindi Shorthand • Allahabad High Court • SSC Steno • BSF ASI • UP ASI • UPSSSC &amp; HSSC | 💳 Direct UPI QR: 8318251137@sbi
     </div>
   </div>
   <div id="broadcastBar">
@@ -657,7 +680,7 @@ th { background: var(--surface-2); font-weight: 800; color: var(--muted); }
       <button class="btn btn-icon" style="background:rgba(255,255,255,0.94);color:#0f172a;" onclick="toggleSidebar()" title="Hide/Show Left Menu">☰</button>
       <button class="btn btn-sm" style="background:rgba(255,255,255,0.94);color:#0f172a;" onclick="goBackHistory()">← Back</button>
       <button class="btn btn-sm" style="background:rgba(255,255,255,0.94);color:#0f172a;" onclick="refreshCurrentView()">🔄 Refresh</button>
-      <div class="brand-logo-text" title="♦️ SHALINI SHORTHAND TELIYARGANJ PRAYAGRAJ ♦️ by MR. SURESH SIR ❇️">♦️ SHALINI SHORTHAND ♦️ by MR. SURESH SIR ❇️</div>
+      <div class="brand-logo-text" title="♦️ SHALINI SHORTHAND TELIYARGANJ PRAYAGRAJ ♦️ by MR. DINESH SIR ❇️">♦️ SHALINI SHORTHAND ♦️ by MR. DINESH SIR ❇️</div>
     </div>
     <div class="topbar-actions">
       <div id="globalZoomDock" aria-label="Zoom controls" title="Zoom (Ctrl + Mouse Wheel / Pinch Touch)">
@@ -667,8 +690,8 @@ th { background: var(--surface-2); font-weight: 800; color: var(--muted); }
         <button type="button" onclick="resetAppZoom()" title="Reset Zoom">↺</button>
       </div>
       <button type="button" class="guru-dp-chip" onclick="openModal('helpSupportModal')" title="Help &amp; Support">
-        <img class="admin-dp-img" data-admin-dp="1" alt="MR. SURESH SIR">
-        <span>MR. SURESH SIR • Help</span>
+        <img class="admin-dp-img" data-admin-dp="1" alt="MR. DINESH SIR">
+        <span>MR. DINESH SIR • Help</span>
       </button>
       <input class="input" id="globalQuickSearch" style="width:145px;padding:5px 10px;background:rgba(255,255,255,0.94);color:#0f172a;font-size:12px;" placeholder="🔍 Search batch/test..." oninput="handleGlobalSearch(this.value)">
       <button class="btn btn-sm" style="background:rgba(255,255,255,0.94);color:#0f172a;" onclick="toggleLang()" id="langToggleBtn">🌐 EN</button>
@@ -688,12 +711,12 @@ th { background: var(--surface-2); font-weight: 800; color: var(--muted); }
     <div style="text-align:center;">
       <div style="display:flex;justify-content:center;margin-bottom:8px;">
         <button type="button" class="guru-dp-chip" onclick="openModal('helpSupportModal')" title="Help &amp; Support">
-          <img class="admin-dp-img" data-admin-dp="1" alt="MR. SURESH SIR">
-          <span>MR. SURESH SIR ❇️ • Help &amp; Support</span>
+          <img class="admin-dp-img" data-admin-dp="1" alt="MR. DINESH SIR">
+          <span>MR. DINESH SIR ❇️ • Help &amp; Support</span>
         </button>
       </div>
       <span class="brand-badge">♦️ SHALINI SHORTHAND TELIYARGANJ PRAYAGRAJ ♦️</span>
-      <h1 class="auth-title">by MR. SURESH SIR ❇️</h1>
+      <h1 class="auth-title">by MR. DINESH SIR ❇️</h1>
       <p class="auth-sub">Official Hindi Shorthand &amp; Typing Portal • Smart Hindi Vartani Engine • Batch-Wise QR • Live Audio/Video Exam Mode</p>
       <div style="margin:-8px 0 14px;"><span class="badge badge-active" id="authCloudStatus">☁️ Connecting Live Cloud...</span></div>
     </div>
@@ -751,10 +774,10 @@ th { background: var(--surface-2); font-weight: 800; color: var(--muted); }
   <div class="layout-body">
     <aside class="sidebar" id="mainSidebar">
       <div style="display:flex;align-items:center;gap:10px;padding:8px 10px;background:var(--surface-2);border-radius:12px;margin-bottom:6px;cursor:pointer;" onclick="openModal('helpSupportModal')">
-        <div id="sideAvatar" class="avatar" style="padding:0;overflow:hidden;"><img class="admin-dp-img" data-admin-dp="1" alt="MR. SURESH SIR"></div>
+        <div id="sideAvatar" class="avatar" style="padding:0;overflow:hidden;"><img class="admin-dp-img" data-admin-dp="1" alt="MR. DINESH SIR"></div>
         <div style="min-width:0;flex:1;">
           <div id="sideName" style="font-weight:800;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Student</div>
-          <div id="sideRole" style="font-size:10.5px;color:var(--muted);">MR. SURESH SIR ❇️ • Streak: 1🔥</div>
+          <div id="sideRole" style="font-size:10.5px;color:var(--muted);">MR. DINESH SIR ❇️ • Streak: 1🔥</div>
         </div>
       </div>
 
@@ -763,18 +786,9 @@ th { background: var(--surface-2); font-weight: 800; color: var(--muted); }
 
       <button class="nav-item active" data-view="profile" onclick="navigate('profile')"><span>👤 My Profile</span></button>
       <button class="nav-item" data-view="purchases" onclick="navigate('purchases')"><span>🛍️ My Purchases</span><span class="badge badge-free" id="myPurchCountBadge">0</span></button>
-      <button class="nav-item" data-view="batches" onclick="navigate('batches')"><span>📚 All Launched Batches</span></button>
-      <button class="nav-item" data-view="typing" onclick="navigate('typing')"><span>⌨️ Typing Studio (HI/EN/Kruti)</span></button>
+      <button class="nav-item" data-view="batches" onclick="navigate('batches')"><span>📚 Batches</span></button>
       <button class="nav-item" data-view="leaderboard" onclick="navigate('leaderboard')"><span>🏆 Leaderboard</span></button>
-
-      <div class="nav-section-label" style="margin-top:4px;">More Sections</div>
-      <button class="nav-item" data-view="dashboard" onclick="navigate('dashboard')"><span>⊞ Portal Desk</span></button>
-      <button class="nav-item" data-view="chat" onclick="navigate('chat')"><span>💬 Batch Group Chat</span><span class="badge badge-free">Live</span></button>
-      <button class="nav-item" data-view="freebatches" onclick="navigate('freebatches')"><span>🎁 Free Hindi Batches</span></button>
-      <button class="nav-item" data-view="mysteno" onclick="navigate('mysteno')"><span>📝 My Steno &amp; Bookmarks</span></button>
-      <button class="nav-item" data-view="plans" onclick="navigate('plans')"><span>⚡ Buy Batch / Super Pass QR</span></button>
-      <button class="nav-item" data-view="hardwords" onclick="navigate('hardwords')"><span>🔤 Practice Words Lab</span></button>
-      <button class="nav-item" data-view="doubts" onclick="navigate('doubts')"><span>🙋 Exam Center &amp; Doubts</span></button>
+      <button class="nav-item" data-view="chat" onclick="navigate('chat')"><span>💬 Group Chat</span><span class="badge badge-free">Live</span></button>
     </aside>
 
     <main class="main-content">
@@ -784,11 +798,11 @@ th { background: var(--surface-2); font-weight: 800; color: var(--muted); }
         <div class="card" id="cardDashHero" style="background:linear-gradient(135deg, var(--accent-soft), var(--surface));border-color:var(--accent);">
           <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">
             <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
-              <div class="avatar avatar-lg" style="padding:0;overflow:hidden;cursor:pointer;" onclick="openModal('helpSupportModal')" title="Help &amp; Support"><img class="admin-dp-img" data-admin-dp="1" alt="MR. SURESH SIR"></div>
+              <div class="avatar avatar-lg" style="padding:0;overflow:hidden;cursor:pointer;" onclick="openModal('helpSupportModal')" title="Help &amp; Support"><img class="admin-dp-img" data-admin-dp="1" alt="MR. DINESH SIR"></div>
               <div>
                 <span class="badge badge-hindi">♦️ SHALINI SHORTHAND TELIYARGANJ PRAYAGRAJ ♦️</span>
                 <h2 id="dashWelcome" style="font-size:20px;font-weight:900;margin-top:4px;">नमस्ते, Student! 🔥</h2>
-                <p style="font-size:12.5px;color:var(--muted);margin-top:2px;">by MR. SURESH SIR ❇️ • Hindi Shorthand • Batch-Wise QR • Non-Repeating Typing Studio</p>
+                <p style="font-size:12.5px;color:var(--muted);margin-top:2px;">by MR. DINESH SIR ❇️ • Hindi Shorthand • Batch-Wise QR • Non-Repeating Typing Studio</p>
               </div>
             </div>
             <div style="display:flex;gap:7px;flex-wrap:wrap;">
@@ -849,7 +863,7 @@ th { background: var(--surface-2); font-weight: 800; color: var(--muted); }
               <button class="btn btn-sm btn-success" onclick="navigate('purchases')">🛍️ My Purchases</button>
             </div>
             <h2 style="font-size:21px;font-weight:900;letter-spacing:0.4px;">HINDI SHORTHAND BATCHES</h2>
-            <p style="font-size:12.5px;color:var(--muted);">♦️ SHALINI SHORTHAND TELIYARGANJ PRAYAGRAJ ♦️ by MR. SURESH SIR ❇️</p>
+            <p style="font-size:12.5px;color:var(--muted);">♦️ SHALINI SHORTHAND TELIYARGANJ PRAYAGRAJ ♦️ by MR. DINESH SIR ❇️</p>
             <div class="tab-bar" style="justify-content:center;margin-top:10px;" id="batchCatTabs">
               <button class="tab-btn active" onclick="filterTargetBatches('latest_pinned', this)">🔥 Latest Launch &amp; 📌 Pinned</button>
               <button class="tab-btn" onclick="filterTargetBatches('all', this)">🎯 All Batches</button>
@@ -1093,7 +1107,7 @@ th { background: var(--surface-2); font-weight: 800; color: var(--muted); }
             <button class="btn btn-sm" onclick="exitExamWorkspace()">← Back</button>
             <div style="text-align:center;">
               <h2 style="font-size:20px;font-weight:900;color:var(--nav-active);">▍ प्रतिलेखन - परिणाम</h2>
-              <div id="resTestTitle" style="font-size:12.5px;color:var(--muted);font-weight:700;">♦️ SHALINI SHORTHAND ♦️ by MR. SURESH SIR ❇️</div>
+              <div id="resTestTitle" style="font-size:12.5px;color:var(--muted);font-weight:700;">♦️ SHALINI SHORTHAND ♦️ by MR. DINESH SIR ❇️</div>
             </div>
             <div style="display:flex;gap:6px;">
               <button class="btn btn-primary btn-sm" onclick="reattemptCurrentExam()">↩️ Reattempt</button>
@@ -1359,7 +1373,7 @@ th { background: var(--surface-2); font-weight: 800; color: var(--muted); }
           </div>
           <div class="table-wrap">
             <table>
-              <thead><tr><th>Rank</th><th>Student</th><th>Test Name</th><th>Net WPM</th><th>Accuracy</th><th>Mistakes</th><th class="admin-only">Admin</th></tr></thead>
+              <thead><tr><th>Rank</th><th>Student</th><th>Passage / Test</th><th>Right / Wrong</th><th>Status</th><th>Duration</th><th>Attempt</th><th>Net WPM / Acc</th><th class="admin-only">Admin</th></tr></thead>
               <tbody id="leaderboardTbody"></tbody>
             </table>
           </div>
@@ -1429,7 +1443,7 @@ th { background: var(--surface-2); font-weight: 800; color: var(--muted); }
               <label class="form-label">Message / Topic Details</label>
               <textarea class="input" id="doubtText" rows="3" placeholder="जैसे: Sir Ramdhari Khand 2 90 WPM upload कर दीजिए..."></textarea>
             </div>
-            <button class="btn btn-primary" onclick="submitDoubt()">📩 Send to MR. SURESH SIR ❇️</button>
+            <button class="btn btn-primary" onclick="submitDoubt()">📩 Send to MR. DINESH SIR ❇️</button>
           </div>
           <div class="card">
             <div class="card-title" style="margin-bottom:12px;">📬 My Doubts &amp; Sir's Replies</div>
@@ -1486,7 +1500,7 @@ th { background: var(--surface-2); font-weight: 800; color: var(--muted); }
             <div style="display:flex;flex-direction:column;gap:8px;margin-top:12px;">
               <button type="button" class="btn btn-primary" onclick="triggerDirectUpiIntent()">📲 Open UPI App &amp; Pay Now</button>
               <button type="button" class="btn btn-accent" onclick="notifyAdminPaymentDone()">✅ Maine Payment Kar Diya (Notify Admin)</button>
-              <button type="button" class="btn btn-success" onclick="sendWhatsappPaymentVerify()">💬 Verify on WhatsApp (MR. SURESH SIR)</button>
+              <button type="button" class="btn btn-success" onclick="sendWhatsappPaymentVerify()">💬 Verify on WhatsApp (MR. DINESH SIR)</button>
               <button type="button" class="btn" onclick="openModal('helpSupportModal')">🆘 Help &amp; Support Contact</button>
             </div>
             <div id="myPaymentHistory" style="margin-top:14px;text-align:left;"></div>
@@ -1573,9 +1587,9 @@ th { background: var(--surface-2); font-weight: 800; color: var(--muted); }
         <div class="card" style="border:2px solid #eab308;background:linear-gradient(135deg, rgba(234,179,8,0.12), var(--surface));">
           <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
             <div style="display:flex;align-items:center;gap:10px;">
-              <div class="avatar" style="padding:0;overflow:hidden;"><img class="admin-dp-img" data-admin-dp="1" alt="MR. SURESH SIR"></div>
+              <div class="avatar" style="padding:0;overflow:hidden;"><img class="admin-dp-img" data-admin-dp="1" alt="MR. DINESH SIR"></div>
               <div>
-                <h2 style="font-weight:900;">👑 Admin Command Center — MR. SURESH SIR ❇️</h2>
+                <h2 style="font-weight:900;">👑 Admin Command Center — MR. DINESH SIR ❇️</h2>
                 <p style="font-size:12px;color:var(--muted);">♦️ SHALINI SHORTHAND TELIYARGANJ PRAYAGRAJ ♦️</p>
               </div>
             </div>
@@ -1788,28 +1802,28 @@ th { background: var(--surface-2); font-weight: 800; color: var(--muted); }
   </div>
 </div>
 
-<div class="subtle-wm-header" aria-hidden="true">♦️ SHALINI SHORTHAND TELIYARGANJ PRAYAGRAJ ♦️ by MR. SURESH SIR ❇️</div>
+<div class="subtle-wm-header" aria-hidden="true">♦️ SHALINI SHORTHAND TELIYARGANJ PRAYAGRAJ ♦️ by MR. DINESH SIR ❇️</div>
 <footer class="subtle-wm-footer">
-  <span>© 2026 ♦️ SHALINI SHORTHAND TELIYARGANJ PRAYAGRAJ ♦️ by MR. SURESH SIR ❇️</span>
+  <span>© 2026 ♦️ SHALINI SHORTHAND TELIYARGANJ PRAYAGRAJ ♦️ by MR. DINESH SIR ❇️</span>
 </footer>
 <div id="customPrintSheet" style="display:none;"></div>
 
 <div id="floatingDock" style="display:none;">
   <button type="button" class="dock-fab" onclick="toggleSidebar()" title="Hide/Show Sidebar">☰</button>
-  <button type="button" class="dock-fab dp-fab" onclick="openModal('helpSupportModal')" title="MR. SURESH SIR Help"><img class="admin-dp-img" data-admin-dp="1" alt="MR. SURESH SIR"></button>
+  <button type="button" class="dock-fab dp-fab" onclick="openModal('helpSupportModal')" title="MR. DINESH SIR Help"><img class="admin-dp-img" data-admin-dp="1" alt="MR. DINESH SIR"></button>
 </div>
 
 <!-- MODALS -->
 <div class="modal-backdrop" id="helpSupportModal">
   <div class="modal-box" style="text-align:center;">
-    <div class="avatar avatar-lg" style="padding:0;overflow:hidden;margin:0 auto 10px;"><img class="admin-dp-img" data-admin-dp="1" alt="MR. SURESH SIR"></div>
+    <div class="avatar avatar-lg" style="padding:0;overflow:hidden;margin:0 auto 10px;"><img class="admin-dp-img" data-admin-dp="1" alt="MR. DINESH SIR"></div>
     <span class="brand-badge">♦️ SHALINI SHORTHAND TELIYARGANJ PRAYAGRAJ ♦️</span>
-    <h3 style="margin-top:8px;">🆘 Help &amp; Student Support — MR. SURESH SIR ❇️</h3>
-    <p style="font-size:12.5px;color:var(--muted);margin:6px 0 14px;">बैच अनलॉक, QR पेमेंट, पासवर्ड रीसेट या शॉर्टहैंड गाइडेंस के लिए सीधे संपर्क करें:</p>
+    <h3 style="margin-top:8px;">🆘 Help &amp; Student Support</h3>
+    <p style="font-size:12.5px;color:var(--muted);margin:6px 0 14px;">Online Technical Support: <b>Ashish Yadav</b> | Offline &amp; Shorthand Guidance: <b>MR. DINESH SIR ❇️</b></p>
     <div style="display:flex;flex-direction:column;gap:8px;">
-      <a class="btn btn-success" href="https://wa.me/918318251137?text=Namaste%20Suresh%20Sir%2C%20mujhe%20Shalini%20Shorthand%20portal%20par%20help%20chahiye." target="_blank" rel="noopener">💬 WhatsApp Support</a>
-      <a class="btn btn-primary" href="tel:+918318251137">📞 Direct Call: +91 8318251137</a>
-      <a class="btn" style="border-color:var(--warning);" href="tel:+916394056265">📵 Offline Personal Help (MR. SURESH SIR): 63940 56265</a>
+      <a class="btn btn-primary" href="https://wa.me/918318251137?text=Namaste%20Ashish%20Yadav%20ji%2C%20mujhe%20Shalini%20Shorthand%20portal%20par%20online%20support%20chahiye." target="_blank" rel="noopener">💻 Online Support — Ashish Yadav (WhatsApp)</a>
+      <a class="btn btn-success" href="https://wa.me/916394056265?text=Namaste%20Dinesh%20Sir%2C%20mujhe%20Shalini%20Shorthand%20ke%20baare%20mein%20help%20chahiye." target="_blank" rel="noopener">💬 Offline / Dinesh Sir WhatsApp (63940 56265)</a>
+      <a class="btn" style="border-color:var(--warning);" href="tel:+916394056265">📞 Call Dinesh Sir: +91 63940 56265</a>
       <button type="button" class="btn btn-accent" onclick="closeModal('helpSupportModal');if(currentUser)navigate('doubts');">🙋 Open Doubt &amp; Demand Box</button>
       <button type="button" class="btn btn-warning" onclick="closeModal('helpSupportModal');if(currentUser)navigate('plans');">💳 Batch QR &amp; Pass Help</button>
       <button type="button" class="btn" onclick="closeModal('helpSupportModal')">Close</button>
@@ -1819,7 +1833,7 @@ th { background: var(--surface-2); font-weight: 800; color: var(--muted); }
 
 <div class="modal-backdrop" id="globalPopupModal">
   <div class="modal-box" style="text-align:center;border:2px solid var(--accent);">
-    <span class="brand-badge">📢 OFFICIAL NOTICE • MR. SURESH SIR ❇️</span>
+    <span class="brand-badge">📢 OFFICIAL NOTICE • MR. DINESH SIR ❇️</span>
     <h3 id="globalPopupTitle" style="margin-top:8px;font-size:19px;font-weight:900;">जरूरी सूचना</h3>
     <p id="globalPopupBody" style="font-size:13.5px;margin:10px 0 16px;line-height:1.6;white-space:pre-line;"></p>
     <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;">
@@ -1831,7 +1845,7 @@ th { background: var(--surface-2); font-weight: 800; color: var(--muted); }
 
 <div class="modal-backdrop" id="remoteUserAlertModal">
   <div class="modal-box" style="text-align:center;border:2px solid var(--nav-active);">
-    <span class="brand-badge">🔔 ADMIN REMOTE ALERT • MR. SURESH SIR ❇️</span>
+    <span class="brand-badge">🔔 ADMIN REMOTE ALERT • MR. DINESH SIR ❇️</span>
     <h3 style="margin-top:8px;font-size:18px;font-weight:900;">Admin Message</h3>
     <p id="remoteUserAlertText" style="font-size:13.5px;margin:12px 0 16px;line-height:1.6;white-space:pre-line;"></p>
     <button type="button" class="btn btn-primary" onclick="dismissRemoteUserAlert()">✅ OK</button>
@@ -1978,7 +1992,7 @@ th { background: var(--surface-2); font-weight: 800; color: var(--muted); }
 
 <script>
 /* =====================================================================
-   ♦️ SHALINI SHORTHAND TELIYARGANJ PRAYAGRAJ ♦️ by MR. SURESH SIR ❇️
+   ♦️ SHALINI SHORTHAND TELIYARGANJ PRAYAGRAJ ♦️ by MR. DINESH SIR ❇️
    Firebase, Security & Payment logic kept EXACTLY intact.
    ===================================================================== */
 
@@ -1986,7 +2000,7 @@ const ADMIN_MOBILE = '8318251137';
 const ADMIN_DP_URI = "data:image/jpeg;base64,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";
 function applyAdminDpImages() { document.querySelectorAll("img[data-admin-dp]").forEach(img => { img.src = ADMIN_DP_URI; }); }
 
-const BRAND_NAME = '♦️ SHALINI SHORTHAND TELIYARGANJ PRAYAGRAJ ♦️ by MR. SURESH SIR ❇️';
+const BRAND_NAME = '♦️ SHALINI SHORTHAND TELIYARGANJ PRAYAGRAJ ♦️ by MR. DINESH SIR ❇️';
 const STORE_KEY = 'steno1137_v9_db';
 const FB_CFG_KEY = 'steno1137_v9_fb_cfg';
 const DEVICE_KEY = 'steno1137_v9_device_id';
@@ -2046,13 +2060,13 @@ function getDefaultDB() {
       pinnedByRoom: {},
       broadcast: '',
       upiId: '8318251137@sbi',
-      upiName: 'SURESH SIR',
+      upiName: 'DINESH SIR',
       seededV9: false,
       customHindiPairs: [
         ['चाहिए', 'चाहिये'], ['गए', 'गये'], ['लिए', 'लिये'], ['हुए', 'हुये'], ['नई', 'नयी'], ['आए', 'आये']
       ],
       toppers: [
-        { name: 'MR. SURESH SIR ❇️ (Director)', wpm: 112, acc: 99.6, badge: '👑 Steno Master' }
+        { name: 'MR. DINESH SIR ❇️ (Director)', wpm: 112, acc: 99.6, badge: '👑 Steno Master' }
       ]
     },
     users: {},
@@ -2091,7 +2105,7 @@ function getDefaultDB() {
     payments: [],
     doubts: [],
     chat: [
-      { id: 'c_init', room: 'global', mobile: ADMIN_MOBILE, name: '👑 MR. SURESH SIR ❇️ (Admin)', text: '♦️ SHALINI SHORTHAND TELIYARGANJ PRAYAGRAJ ♦️ में आपका स्वागत है! केवल पढ़ाई व शॉर्टहैंड से जुड़े मैसेज करें। 🔥', ts: 1700000000001, isAdmin: true }
+      { id: 'c_init', room: 'global', mobile: ADMIN_MOBILE, name: '👑 MR. DINESH SIR ❇️ (Admin)', text: '♦️ SHALINI SHORTHAND TELIYARGANJ PRAYAGRAJ ♦️ में आपका स्वागत है! केवल पढ़ाई व शॉर्टहैंड से जुड़े मैसेज करें। 🔥', ts: 1700000000001, isAdmin: true }
     ],
     leaderboard: [],
     activityLogs: []
@@ -2622,7 +2636,7 @@ async function handleLogin() {
     if (h !== DB.adminConfig.passwordHash) return toast('❌ गलत Master Admin Password!', 'err');
     await ensureAdminUserRecord();
     loginSuccess(DB.users[ADMIN_MOBILE], true, h);
-    toast('👑 Welcome MR. SURESH SIR ❇️', 'ok');
+    toast('👑 Welcome MR. DINESH SIR ❇️', 'ok');
     return;
   }
 
@@ -2659,14 +2673,14 @@ async function completeAdminSetup() {
   await seedV9DefaultsIfNeeded();
   closeModal('adminSetupModal');
   loginSuccess(DB.users[ADMIN_MOBILE], true, h);
-  toast('🛡️ Master Password Locked! Welcome MR. SURESH SIR ❇️', 'ok');
+  toast('🛡️ Master Password Locked! Welcome MR. DINESH SIR ❇️', 'ok');
 }
 
 async function ensureAdminUserRecord() {
   const existing = await fetchUserByMobile(ADMIN_MOBILE);
   if (!existing) {
     saveUser({
-      mobile: ADMIN_MOBILE, name: 'MR. SURESH SIR ❇️', target: 'Director & Admin', speedGoal: 120,
+      mobile: ADMIN_MOBILE, name: 'MR. DINESH SIR ❇️', target: 'Director & Admin', speedGoal: 120,
       passHash: '', dp: '', blocked: false, chatBanned: false,
       devices: [{ id: getDeviceId(), label: getDeviceLabel(), lastSeen: Date.now() }],
       purchasedBatches: { all_batches: 9999999999999 }, typingPassExpiry: 9999999999999,
@@ -2790,7 +2804,7 @@ function refreshAllViews() {
     else sideAv.textContent = (currentUser.name || 'S').slice(0, 2).toUpperCase();
   }
   document.getElementById('sideName').textContent = currentUser.name;
-  document.getElementById('sideRole').textContent = isAdmin() ? '👑 Admin • MR. SURESH SIR ❇️' : `Streak: ${currentUser.streak || 1}🔥`;
+  document.getElementById('sideRole').textContent = isAdmin() ? '👑 Admin • MR. DINESH SIR ❇️' : `Streak: ${currentUser.streak || 1}🔥`;
   const pBadge = document.getElementById('myPurchCountBadge');
   if (pBadge) pBadge.textContent = getPurchasedBatchList().length;
 
@@ -2802,7 +2816,7 @@ function refreshAllViews() {
 
   const pop = DB.adminConfig.popupNotice;
   if (pop && pop.id && pop.text && localStorage.getItem('steno1137_seen_popup_id') !== pop.id) {
-    document.getElementById('globalPopupTitle').textContent = pop.title || 'MR. SURESH SIR ❇️ — Notice';
+    document.getElementById('globalPopupTitle').textContent = pop.title || 'MR. DINESH SIR ❇️ — Notice';
     document.getElementById('globalPopupBody').textContent = pop.text;
     openModal('globalPopupModal');
   }
@@ -2908,7 +2922,7 @@ function buildBatchCardHtml(b) {
   return `
     <div class="course-poster-card ${b.adminOnly ? 'admin-draft' : ''}" onclick="showBatchesLevel2('${b.id}')">
       <div class="poster-banner" style="background:${b.color || 'linear-gradient(135deg,#0f296d,#1d4ed8)'};">
-        <span class="poster-ribbon">♦️ SHALINI SHORTHAND ♦️ • MR. SURESH SIR ❇️</span>
+        <span class="poster-ribbon">♦️ SHALINI SHORTHAND ♦️ • MR. DINESH SIR ❇️</span>
         <div class="poster-main-title">${escapeHtml(b.name)}</div>
         <span class="poster-target-pill">${priceVal > 0 ? '₹' + priceVal + ' / 30d' : 'FREE BATCH'} 🎯</span>
         <div class="poster-mini-pills">
@@ -3042,7 +3056,7 @@ function renderTestRowHtml(t) {
           ${sanitizeUrl(t.mediaUrl) ? '<span class="badge badge-active">🎬 Media</span>' : ''}
           ${sanitizeUrl(t.drivePdf) ? '<span class="badge badge-free">📄 PDF</span>' : ''}
         </div>
-        <div style="font-size:12px;color:var(--muted);margin-top:3px;">Hindi • ${t.wpm} WPM • Dict: ${t.dictMin}m | Type: ${t.typeMin}m • Punct Cut: ${t.punctCut || 0.5}</div>
+        <div style="font-size:12px;color:var(--muted);margin-top:3px;">Hindi • ${t.wpm} WPM • Dict: ${t.dictMin}m | Type: ${t.typeMin}m • Punct Cut: ${t.punctCut || 0.5} • <span class="badge ${getTestAttemptCount(t.id)>=MAX_ATTEMPTS?'badge-locked':'badge-active'}">Attempt ${getTestAttemptCount(t.id)}/${MAX_ATTEMPTS}</span></div>
       </div>
       <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
         ${isFuture ? `<span class="countdown-pill live-countdown" data-ts="${t.scheduleTs}">Loading...</span>` : `<button class="btn btn-sm btn-primary" onclick="openDictationStage('${t.id}')">▶ Open</button>`}
@@ -3060,6 +3074,13 @@ setInterval(() => {
     const d = Math.floor(diff / 86400000), h = Math.floor((diff % 86400000) / 3600000);
     const m = Math.floor((diff % 3600000) / 60000), s = Math.floor((diff % 60000) / 1000);
     el.textContent = `⏳ ${d ? d + 'd ' : ''}${String(h).padStart(2,'0')}:${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
+  });
+  document.querySelectorAll('.batch-validity-cd').forEach(el => {
+    if (el.dataset.life === '1') { el.textContent = '👑 Lifetime VIP Active'; return; }
+    const diff = Number(el.dataset.exp) - now;
+    if (diff <= 0) { el.textContent = '🔒 Expired'; return; }
+    const d = Math.floor(diff / 86400000), h = Math.floor((diff % 86400000) / 3600000), m = Math.floor((diff % 3600000) / 60000);
+    el.textContent = `👑 ${d}d ${h}h ${m}m left`;
   });
 }, 1000);
 function toggleBookmark(testId) {
@@ -3123,6 +3144,9 @@ function openDictationStage(testId) {
     document.getElementById('lockedModalTitle').textContent = `🔒 ${bt.name} Locked!`;
     populatePayBatchSelect(); document.getElementById('payBatchSelect').value = bt.id;
     refreshDynamicQr(); openModal('lockedBatchModal'); return;
+  }
+  if (!isAdmin() && getTestAttemptCount(testId) >= MAX_ATTEMPTS) {
+    return toast(`🔒 Is passage ke ${MAX_ATTEMPTS}/${MAX_ATTEMPTS} attempts poore ho chuke hain!`, 'err');
   }
   activeStageTestId = testId; activeSubFolderId = t.folderId; if (bt) activeTargetBatchId = bt.id;
   if (activeViewName !== 'batches') navigate('batches', false);
@@ -3268,6 +3292,11 @@ function alignWordsDP(origArr, typedArr) {
 }
 
 /* ==================== LIVE EXAM ENGINE ==================== */
+const MAX_ATTEMPTS = 3;
+function getTestAttemptCount(testId) {
+  return (currentUser && currentUser.testAttempts && currentUser.testAttempts[testId]) ? Number(currentUser.testAttempts[testId]) : 0;
+}
+
 let activeExamTest = null, examTimerInt = null, examRemainingSec = 0, examStartTime = 0, examInLiveTranscription = false, lastResultMistakeWords = [], lastDiffOps = [], hallSoundOsc = null;
 function beginTranscriptionFromStage() {
   const t = DB.tests.find(x => x.id === activeStageTestId); if (!t) return;
@@ -3399,7 +3428,14 @@ function submitExamTranscription() {
   currentUser.history = currentUser.history || [];
   currentUser.history.unshift({ id: recId, date: todayIST, testId: activeExamTest.id, testTitle: activeExamTest.title, lang: 'Hindi', wpm: netWpm, grossWpm, accuracy: Number(accuracy.toFixed(2)), mistakes: Number(totalMistakes.toFixed(1)) });
   saveUser(currentUser);
-  const lbEntry = { id: recId, mobile: currentUser.mobile, name: currentUser.name, testTitle: activeExamTest.title, wpm: netWpm, accuracy: Number(accuracy.toFixed(2)), mistakes: Number(totalMistakes.toFixed(1)), ts: Date.now() };
+  currentUser.testAttempts = currentUser.testAttempts || {};
+  const attemptNo = (currentUser.testAttempts[activeExamTest.id] || 0) + 1;
+  currentUser.testAttempts[activeExamTest.id] = attemptNo;
+  const elapsedSec = Math.max(1, Math.round((Date.now() - examStartTime) / 1000));
+  const durText = `${Math.floor(elapsedSec / 60)}m ${elapsedSec % 60}s`;
+  const rightWords = Math.max(0, origWords.length - (spellingErr + missingErr));
+  const passStatus = accuracy >= 90 ? 'PASS' : 'FAIL';
+  const lbEntry = { id: recId, date: todayIST, mobile: currentUser.mobile, name: currentUser.name, testTitle: activeExamTest.title, wpm: netWpm, accuracy: Number(accuracy.toFixed(2)), mistakes: Number(totalMistakes.toFixed(1)), rightWords, wrongWords: fullMistakes + punctErr, status: passStatus, duration: durText, attempt: attemptNo, ts: Date.now() };
   DB.leaderboard.push(lbEntry); saveLeaderboardDoc(lbEntry);
   document.getElementById('examPhase2Box').style.display = 'none';
   document.getElementById('examPhase3Box').style.display = 'none';
@@ -3425,7 +3461,12 @@ function triggerCustomSheetPrint(htmlContent) {
   window.print();
   setTimeout(() => { document.body.classList.remove('printing-custom-sheet'); sheet.innerHTML = ''; }, 1500);
 }
-function printFullResultSheet() { document.body.classList.remove('printing-custom-sheet'); window.print(); }
+function printFullResultSheet() {
+  document.body.classList.remove('printing-custom-sheet', 'printing-modal');
+  document.body.classList.add('printing-result');
+  window.print();
+  setTimeout(() => document.body.classList.remove('printing-result'), 1200);
+}
 function printExamCertificate() {
   if (!activeExamTest || !currentUser) return toast('पहले टेस्ट सबमिट करें!', 'err');
   triggerCustomSheetPrint(`<div style="border:6px double #0f296d;padding:28px;border-radius:16px;text-align:center;">
@@ -3433,7 +3474,7 @@ function printExamCertificate() {
     <h1 style="color:#0f296d;margin:10px 0;">CERTIFICATE OF ACHIEVEMENT</h1>
     <p>This certifies that <b>${escapeHtml(currentUser.name)}</b> completed <b>${escapeHtml(activeExamTest.title)}</b></p>
     <p style="margin:14px 0;font-size:18px;">Speed: <b>${document.getElementById('resWpm').textContent}</b> | Accuracy: <b>${document.getElementById('resAccuracy').textContent}</b></p>
-    <p style="margin-top:26px;"><b>MR. SURESH SIR ❇️</b> • Date: ${getISTDateStr(0)}</p>
+    <p style="margin-top:26px;"><b>MR. DINESH SIR ❇️</b> • Date: ${getISTDateStr(0)}</p>
   </div>`);
 }
 function printExamPassageOnly() {
@@ -3778,9 +3819,11 @@ function renderLeaderboard() {
       <td><b>${i===0?'🥇':i===1?'🥈':i===2?'🥉':'#'+(i+1)}</b></td>
       <td><b>${escapeHtml(r.name)}</b></td>
       <td>${escapeHtml(r.testTitle)}</td>
-      <td><b>${r.wpm}</b></td>
-      <td><span class="badge badge-free">${Number(r.accuracy).toFixed(2)}%</span></td>
-      <td>${r.mistakes}</td>
+      <td><span style="color:var(--success);font-weight:700;">${r.rightWords ?? '-'}</span> / <span style="color:var(--danger);font-weight:700;">${r.wrongWords ?? r.mistakes}</span></td>
+      <td><span class="badge ${r.status==='PASS'?'badge-free':'badge-locked'}">${r.status || (Number(r.accuracy)>=90?'PASS':'FAIL')}</span></td>
+      <td>${r.duration || '-'}</td>
+      <td>${r.attempt ? '#'+r.attempt : '-'}</td>
+      <td><b>${r.wpm} WPM</b> • ${Number(r.accuracy).toFixed(2)}%</td>
       <td class="admin-only" style="white-space:nowrap;">
         <button class="btn btn-sm btn-warning" onclick="admUpdateLeaderboardEntry('${r.id}')">✏️ Update</button>
         <button class="btn btn-sm btn-danger" onclick="admDeleteLeaderboardEntry('${r.id}')">🗑️ Delete</button>
@@ -3867,7 +3910,7 @@ function sendChatMessage() {
     if (Date.now() - lastChatSentTs < 4000) return toast('⏱️ 4 सेकंड रुकें!', 'err');
   }
   lastChatSentTs = Date.now();
-  const msg = { id: 'msg_' + Date.now(), room, mobile: currentUser.mobile, name: isAdmin() ? '👑 MR. SURESH SIR ❇️ (Admin)' : currentUser.name, text: txt, replyTo: chatReplyTarget || '', likes: 0, ts: Date.now(), isAdmin: isAdmin() };
+  const msg = { id: 'msg_' + Date.now(), room, mobile: currentUser.mobile, name: isAdmin() ? '👑 MR. DINESH SIR ❇️ (Admin)' : currentUser.name, text: txt, replyTo: chatReplyTarget || '', likes: 0, ts: Date.now(), isAdmin: isAdmin() };
   DB.chat.push(msg); inp.value = ''; cancelChatReply(); saveChatDoc(msg); renderChat();
 }
 function editChatMessage(id) { const m = DB.chat.find(x => x.id === id); if (!m) return; const u = prompt('Edit:', m.text); if (u && u.trim()) { m.text = u.trim(); saveChatDoc(m); renderChat(); } }
@@ -3893,7 +3936,7 @@ function renderMyDoubts() {
     <div class="stat-card" style="margin-bottom:8px;">
       <div style="display:flex;justify-content:space-between;"><span class="badge badge-active">${d.type}</span><span style="font-size:11px;color:var(--muted);">${new Date(d.ts).toLocaleDateString()}</span></div>
       <div style="margin:5px 0;font-weight:700;">${escapeHtml(d.text)}</div>
-      ${d.reply ? `<div style="background:rgba(21,128,61,0.12);padding:8px;border-radius:8px;font-size:12.5px;color:#15803d;"><b>👑 MR. SURESH SIR ❇️:</b> ${escapeHtml(d.reply)}</div>` : `<span style="font-size:11.5px;color:var(--warning);">⏳ Waiting for reply...</span>`}
+      ${d.reply ? `<div style="background:rgba(21,128,61,0.12);padding:8px;border-radius:8px;font-size:12.5px;color:#15803d;"><b>👑 MR. DINESH SIR ❇️:</b> ${escapeHtml(d.reply)}</div>` : `<span style="font-size:11.5px;color:var(--warning);">⏳ Waiting for reply...</span>`}
     </div>
   `).join('') : `<p style="color:var(--muted);font-size:13px;">कोई डाउट नहीं है।</p>`;
 }
@@ -3923,7 +3966,7 @@ let lastGeneratedUpiUri = '';
 function refreshDynamicQr() {
   const selEl = document.getElementById('payBatchSelect'); if (!selEl || !selEl.options.length) populatePayBatchSelect();
   const batchId = selEl.value, days = Number((document.getElementById('payDurationSelect').value || '30|1').split('|')[0]);
-  const amount = getComputedPlanPrice(), upiId = DB.adminConfig.upiId || '8318251137@sbi', upiName = DB.adminConfig.upiName || 'SURESH SIR';
+  const amount = getComputedPlanPrice(), upiId = DB.adminConfig.upiId || '8318251137@sbi', upiName = DB.adminConfig.upiName || 'DINESH SIR';
   const bt = DB.batches.find(b => b.id === batchId), bLabel = batchId === 'all_batches' ? 'ALL BATCHES' : (bt ? bt.name : batchId);
   document.getElementById('payAmountDisplay').textContent = '₹' + amount;
   document.getElementById('displayUpiId').textContent = upiId;
@@ -3948,7 +3991,7 @@ function notifyAdminPaymentDone() {
 }
 function sendWhatsappPaymentVerify() {
   const batchId = document.getElementById('payBatchSelect').value, days = (document.getElementById('payDurationSelect').value||'30|1').split('|')[0], amount = getComputedPlanPrice(), bt = DB.batches.find(b => b.id === batchId);
-  const msg = `Namaste MR. SURESH SIR! Maine payment kar diya hai:%0AName: ${currentUser.name}%0AMobile: ${currentUser.mobile}%0ABatch: ${bt?bt.name:batchId}%0AAmount: ₹${amount}`;
+  const msg = `Namaste MR. DINESH SIR! Maine payment kar diya hai:%0AName: ${currentUser.name}%0AMobile: ${currentUser.mobile}%0ABatch: ${bt?bt.name:batchId}%0AAmount: ₹${amount}`;
   window.open(`https://wa.me/918318251137?text=${msg}`, '_blank');
 }
 function redeemCoupon() {
@@ -3973,7 +4016,12 @@ function renderProfile() {
   document.getElementById('profTargetInput').value = currentUser.target || '';
   document.getElementById('profSpeedGoal').value = currentUser.speedGoal || 100;
   const pBatches = getPurchasedBatchList();
-  document.getElementById('profPassesBox').innerHTML = pBatches.length ? pBatches.map(b => `<div class="stat-card" style="border-color:var(--nav-active);"><b>${escapeHtml(b.name)}</b><span class="badge badge-free" style="margin-top:4px;align-self:flex-start;">PURCHASED</span></div>`).join('') : `<div class="stat-card"><span style="font-size:12.5px;color:var(--muted);">कोई पेड बैच अभी नहीं है।</span></div>`;
+  document.getElementById('profPassesBox').innerHTML = pBatches.length ? pBatches.map(b => {
+    const pb = currentUser.purchasedBatches || {};
+    const expTs = (pb.all_batches || 0) > Date.now() ? pb.all_batches : (b.category === 'typing_batch' ? (currentUser.typingPassExpiry || 0) : (pb[b.id] || 0));
+    const isLife = expTs > Date.now() + 365 * 5 * 86400000;
+    return `<div class="stat-card" style="border:1.5px solid #eab308;background:linear-gradient(135deg,rgba(234,179,8,0.08),var(--surface));"><div style="font-weight:900;font-size:14px;">👑 ${escapeHtml(b.name)}</div><div class="batch-validity-cd" data-exp="${expTs}" data-life="${isLife?'1':'0'}" style="font-size:12px;font-weight:800;color:var(--nav-active);margin-top:5px;">${isLife?'👑 Lifetime VIP Active':'Calculating...'}</div></div>`;
+  }).join('') : `<div class="stat-card"><span style="font-size:12.5px;color:var(--muted);">कोई पेड बैच अभी नहीं है।</span></div>`;
   document.getElementById('profDevicesBox').innerHTML = `<div style="font-size:12px;color:var(--muted);">📱 Devices (${(currentUser.devices||[]).length}/3)</div>`;
   renderProfileHistoryCards();
 }
@@ -4051,7 +4099,7 @@ function renderAdminOverviewCounts() {
 function sendBroadcastNotice() { const txt = document.getElementById('admBroadcastInput').value.trim(); if (!txt) return; DB.adminConfig.broadcast = txt; saveConfig(); refreshAllViews(); toast('📢 Sent!', 'ok'); }
 function sendAllUsersPopup() {
   const txt = document.getElementById('admBroadcastInput').value.trim(); if (!txt) return;
-  DB.adminConfig.popupNotice = { id: 'pop_' + Date.now(), title: 'MR. SURESH SIR ❇️ — Important Notice', text: txt, ts: Date.now() };
+  DB.adminConfig.popupNotice = { id: 'pop_' + Date.now(), title: 'MR. DINESH SIR ❇️ — Important Notice', text: txt, ts: Date.now() };
   saveConfig(); refreshAllViews(); toast('🪟 Popup Sent!', 'ok');
 }
 function dismissGlobalPopup() { if (DB.adminConfig.popupNotice?.id) localStorage.setItem('steno1137_seen_popup_id', DB.adminConfig.popupNotice.id); closeModal('globalPopupModal'); }
@@ -4199,7 +4247,7 @@ async function admSendRemoteCommandAlert() {
   const id = 'ral_' + Date.now(); u.remoteAlert = { id, message: msg, ts: Date.now() }; saveUser(u); toast('📡 Sent!', 'ok');
 }
 function dismissRemoteUserAlert() { if (currentUser?.remoteAlert?.id) localStorage.setItem('steno1137_seen_remote_alert', currentUser.remoteAlert.id); closeModal('remoteUserAlertModal'); }
-function saveUpiSettings() { DB.adminConfig.upiId = document.getElementById('admUpiIdInput').value.trim() || '8318251137@sbi'; DB.adminConfig.upiName = document.getElementById('admUpiNameInput').value.trim() || 'SURESH SIR'; saveConfig(); toast('💳 Updated!', 'ok'); }
+function saveUpiSettings() { DB.adminConfig.upiId = document.getElementById('admUpiIdInput').value.trim() || '8318251137@sbi'; DB.adminConfig.upiName = document.getElementById('admUpiNameInput').value.trim() || 'DINESH SIR'; saveConfig(); toast('💳 Updated!', 'ok'); }
 function admSaveSingleBatchPrice(bId, inpId) { const bt = DB.batches.find(b => b.id === bId); if (bt) { bt.price30 = Math.max(0, Number(document.getElementById(inpId).value)||0); saveBatchDoc(bt); populatePayBatchSelect(); toast('💰 Saved!', 'ok'); } }
 function renderAdminPaymentsAndCoupons() {
   const paidBatches = DB.batches.filter(b => !b.adminOnly && b.category !== 'demo');
