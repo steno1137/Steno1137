@@ -655,6 +655,19 @@ th { background: var(--surface-2); font-weight: 800; color: var(--muted); }
   body.printing-result .no-print { display: none !important; }
 }
 
+
+body.home-all-sections .sidebar .nav-item { display: flex !important; }
+body.home-all-sections .sidebar .nav-section-label { display: block !important; }
+
+
+/* Ultra Smooth 60fps Polish */
+* { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+.section-view.active { animation: ultraFadeUp 0.22s cubic-bezier(0.22, 1, 0.36, 1); will-change: opacity, transform; }
+@keyframes ultraFadeUp { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+.card, .stat-card, .course-poster-card, .test-card, .btn, .nav-item {
+  transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.16s ease, background-color 0.16s ease, border-color 0.16s ease;
+}
+
 </style>
 </head>
 <body class="theme-tricolor accent-tomato">
@@ -679,6 +692,7 @@ th { background: var(--surface-2); font-weight: 800; color: var(--muted); }
     <div class="topbar-left">
       <button class="btn btn-icon" style="background:rgba(255,255,255,0.94);color:#0f172a;" onclick="toggleSidebar()" title="Hide/Show Left Menu">☰</button>
       <button class="btn btn-sm" style="background:rgba(255,255,255,0.94);color:#0f172a;" onclick="goBackHistory()">← Back</button>
+      <button class="btn btn-sm" style="background:rgba(255,255,255,0.94);color:#0f172a;" onclick="openHomeAllSections()">🏠 Home</button>
       <button class="btn btn-sm" style="background:rgba(255,255,255,0.94);color:#0f172a;" onclick="refreshCurrentView()">🔄 Refresh</button>
       <div class="brand-logo-text" title="♦️ SHALINI SHORTHAND TELIYARGANJ PRAYAGRAJ ♦️ by MR. DINESH SIR ❇️">♦️ SHALINI SHORTHAND ♦️ by MR. DINESH SIR ❇️</div>
     </div>
@@ -1093,13 +1107,17 @@ th { background: var(--surface-2); font-weight: 800; color: var(--muted); }
               <button class="btn btn-sm" onclick="peekActivePassage()">👁️ Passage</button>
               <span class="badge badge-free" id="examAutoSaveBadge">💾 Auto-Saved</span>
             </div>
-            <div style="display:flex;gap:6px;">
-              <button class="btn btn-warning btn-sm" onclick="resetExamTextOnly()">🔄 Reset</button>
-              <button class="btn btn-primary" style="padding:9px 18px;font-weight:900;" onclick="submitExamTranscription()">✅ Submit &amp; Check Result</button>
-            </div>
+            <span class="badge badge-active">Buttons नीचे हैं ↓</span>
           </div>
 
           <textarea id="examTextarea" class="exam-textarea" placeholder="यहाँ अपना हिंदी ट्रांसक्रिप्शन टाइप करें... (हिंदी/हिन्दी व चांद/चाँद स्मार्ट वर्तनी इंजन सक्रिय है)" spellcheck="false" autocomplete="off"></textarea>
+          <div id="examBottomActions" style="display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end;margin-top:12px;">
+            <button type="button" class="btn btn-sm" onclick="peekActivePassage()">👁️ Passage</button>
+            <button type="button" class="btn btn-sm" onclick="toggleFocusFullscreen()">⛶ Full Screen</button>
+            <button type="button" class="btn btn-warning btn-sm" onclick="resetExamTextOnly()">🔄 Reset</button>
+            <button type="button" class="btn btn-accent btn-sm" onclick="restartExamFresh()">🔁 Restart</button>
+            <button type="button" class="btn btn-primary" style="padding:10px 20px;font-weight:900;" onclick="submitExamTranscription()">✅ Submit &amp; Check Result</button>
+          </div>
         </div>
 
         <div class="card" id="examResultBox" style="display:none;">
@@ -1373,7 +1391,7 @@ th { background: var(--surface-2); font-weight: 800; color: var(--muted); }
           </div>
           <div class="table-wrap">
             <table>
-              <thead><tr><th>Rank</th><th>Student</th><th>Passage / Test</th><th>Right / Wrong</th><th>Status</th><th>Duration</th><th>Attempt</th><th>Net WPM / Acc</th><th class="admin-only">Admin</th></tr></thead>
+              <thead><tr><th>Rank</th><th>Date</th><th>Student</th><th>Passage / Test</th><th>Right / Wrong</th><th>Status</th><th>Duration</th><th>Attempt</th><th>Net WPM / Acc</th><th class="admin-only">Admin</th></tr></thead>
               <tbody id="leaderboardTbody"></tbody>
             </table>
           </div>
@@ -2690,7 +2708,23 @@ async function ensureAdminUserRecord() {
   }
 }
 
+
+function grantDefault7DayEditorialsGift(user) {
+  if (!user || user.mobile === ADMIN_MOBILE) return;
+  if (user.editorialGiftGranted) return;
+  user.editorialGiftGranted = true;
+  grantBatchDaysToUser(user, 'bt_ssc_hi', 7);
+  user.alerts = user.alerts || [];
+  user.alerts.unshift({
+    id: 'gift_ed_' + Date.now(),
+    text: '🎁 Welcome Gift: Aapko 7 din ka Daily Editorials batch free unlock mila hai!',
+    ts: Date.now(),
+    read: false
+  });
+}
+
 function loginSuccess(user, adminFlag, tokenHash) {
+  if (!adminFlag) { grantDefault7DayEditorialsGift(user); saveUser(user); }
   currentUser = user;
   currentUser.isAdminVerified = !!adminFlag;
   localStorage.setItem(SESSION_KEY, JSON.stringify({ mobile: user.mobile, isAdmin: !!adminFlag, token: tokenHash }));
@@ -2729,6 +2763,15 @@ function stopAllBackgroundActivity() {
   clearInterval(examTimerInt);
   clearInterval(tpTimerInt);
   examInLiveTranscription = false;
+}
+
+
+let allSectionsRevealedByHome = false;
+function openHomeAllSections() {
+  allSectionsRevealedByHome = true;
+  document.body.classList.add('home-all-sections');
+  navigate('dashboard');
+  toast('🏠 Home: Sabhi sections open kar diye gaye hain!', 'ok');
 }
 
 function navigate(viewName, pushHist = true) {
@@ -3300,12 +3343,21 @@ function getTestAttemptCount(testId) {
 let activeExamTest = null, examTimerInt = null, examRemainingSec = 0, examStartTime = 0, examInLiveTranscription = false, lastResultMistakeWords = [], lastDiffOps = [], hallSoundOsc = null;
 function beginTranscriptionFromStage() {
   const t = DB.tests.find(x => x.id === activeStageTestId); if (!t) return;
+  if (!isAdmin() && getTestAttemptCount(t.id) >= MAX_ATTEMPTS) {
+    return toast(`🔒 Is passage ke ${MAX_ATTEMPTS}/${MAX_ATTEMPTS} attempts poore ho chuke hain!`, 'err');
+  }
   stopStageTts(); activeExamTest = t; examInLiveTranscription = false;
   document.getElementById('examHeaderTitle').textContent = t.title;
   document.getElementById('examLangIndicator').textContent = `Hindi • ${t.wpm} WPM`;
   document.getElementById('examRuleIndicator').textContent = `Punctuation Cut: ${Number(t.punctCut || 0.5)}`;
   document.getElementById('examTextarea').value = ''; updateExamLiveCounters('');
   navigate('exam');
+  try {
+    if (!document.fullscreenElement && document.documentElement.requestFullscreen) {
+      document.documentElement.requestFullscreen().catch(() => {});
+    }
+  } catch (e) {}
+  ensureExitFullscreenCutButton();
   if (selectedSimMode === 'official') {
     document.getElementById('examPhase2Box').style.display = 'block';
     document.getElementById('examPhase3Box').style.display = 'none';
@@ -3383,6 +3435,25 @@ function changeExamFontSize(delta) {
   const ta = document.getElementById('examTextarea');
   ta.style.fontSize = Math.min(32, Math.max(13, (parseFloat(getComputedStyle(ta).fontSize) || 18) + delta)) + 'px';
 }
+
+function ensureExitFullscreenCutButton() {
+  if (document.getElementById('autoFsCutBtn')) return;
+  const btn = document.createElement('button');
+  btn.id = 'autoFsCutBtn';
+  btn.type = 'button';
+  btn.className = 'btn btn-danger btn-sm no-print';
+  btn.textContent = '✕ Exit Full Screen';
+  btn.style.cssText = 'position:fixed;top:12px;right:12px;z-index:10000;box-shadow:0 6px 18px rgba(0,0,0,0.3);';
+  btn.onclick = () => {
+    if (document.fullscreenElement && document.exitFullscreen) document.exitFullscreen().catch(() => {});
+    btn.remove();
+  };
+  document.body.appendChild(btn);
+}
+document.addEventListener('fullscreenchange', () => {
+  if (!document.fullscreenElement) document.getElementById('autoFsCutBtn')?.remove();
+});
+
 function submitExamTranscription() {
   clearInterval(examTimerInt); localStorage.removeItem(EXAM_DRAFT_KEY); stopExamHallSound(); examInLiveTranscription = false;
   const passage = (activeExamTest.passage || '').trim();
@@ -3420,14 +3491,30 @@ function submitExamTranscription() {
   document.getElementById('brkMissing').textContent = missingErr;
   document.getElementById('brkExtra').textContent = extraErr;
   document.getElementById('brkPunct').textContent = punctErr;
+  const totalOpsErr = spellingErr + missingErr + extraErr + punctErr;
+  const patText = document.getElementById('mistakePatternText');
+  const patBadge = document.getElementById('mistakeTopFocusBadge');
+  if (patText && patBadge) {
+    if (!totalOpsErr) {
+      patText.textContent = 'शानदार! कोई वर्तनी, मात्रा या विराम चिह्न की त्रुटि नहीं मिली।';
+      patBadge.textContent = 'Perfect ✅';
+    } else {
+      const pairs = [
+        ['Spelling/Matra', spellingErr],
+        ['Missing Words', missingErr],
+        ['Extra Words', extraErr],
+        ['Punctuation', punctErr]
+      ].sort((a,b) => b[1] - a[1]);
+      patText.textContent = `Spelling: ${spellingErr} | Missing: ${missingErr} | Extra: ${extraErr} | Punctuation: ${punctErr}`;
+      patBadge.textContent = `Focus: ${pairs[0][0]} (${pairs[0][1]})`;
+    }
+  }
   filterDiffView('all');
   const safePdf = sanitizeUrl(activeExamTest.drivePdf);
   document.getElementById('resOriginalBox').innerHTML = `<div>${escapeHtml(passage)}</div>${safePdf ? `<div style="margin-top:10px;"><a class="btn btn-sm btn-success" href="${safePdf}" target="_blank" rel="noopener">📄 Outline / Matter PDF</a></div>` : ''}`;
   const todayIST = getISTDateStr(0);
   const recId = 'res_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6);
   currentUser.history = currentUser.history || [];
-  currentUser.history.unshift({ id: recId, date: todayIST, testId: activeExamTest.id, testTitle: activeExamTest.title, lang: 'Hindi', wpm: netWpm, grossWpm, accuracy: Number(accuracy.toFixed(2)), mistakes: Number(totalMistakes.toFixed(1)) });
-  saveUser(currentUser);
   currentUser.testAttempts = currentUser.testAttempts || {};
   const attemptNo = (currentUser.testAttempts[activeExamTest.id] || 0) + 1;
   currentUser.testAttempts[activeExamTest.id] = attemptNo;
@@ -3435,11 +3522,19 @@ function submitExamTranscription() {
   const durText = `${Math.floor(elapsedSec / 60)}m ${elapsedSec % 60}s`;
   const rightWords = Math.max(0, origWords.length - (spellingErr + missingErr));
   const passStatus = accuracy >= 90 ? 'PASS' : 'FAIL';
+  currentUser.history.unshift({ id: recId, date: todayIST, testId: activeExamTest.id, testTitle: activeExamTest.title, lang: 'Hindi', wpm: netWpm, grossWpm, accuracy: Number(accuracy.toFixed(2)), mistakes: Number(totalMistakes.toFixed(1)), attempt: attemptNo, duration: durText, status: passStatus, passage: passage, typedText: typedRaw });
+  saveUser(currentUser);
   const lbEntry = { id: recId, date: todayIST, mobile: currentUser.mobile, name: currentUser.name, testTitle: activeExamTest.title, wpm: netWpm, accuracy: Number(accuracy.toFixed(2)), mistakes: Number(totalMistakes.toFixed(1)), rightWords, wrongWords: fullMistakes + punctErr, status: passStatus, duration: durText, attempt: attemptNo, ts: Date.now() };
   DB.leaderboard.push(lbEntry); saveLeaderboardDoc(lbEntry);
   document.getElementById('examPhase2Box').style.display = 'none';
   document.getElementById('examPhase3Box').style.display = 'none';
   document.getElementById('examResultBox').style.display = 'block';
+  document.getElementById('autoFsCutBtn')?.remove();
+  if (document.fullscreenElement && document.exitFullscreen) document.exitFullscreen().catch(() => {});
+  // Auto-reset exam timer display & state after submit
+  clearInterval(examTimerInt);
+  examRemainingSec = (activeExamTest.typeMin || 35) * 60;
+  document.getElementById('examTimerDisplay').textContent = `${String(Math.floor(examRemainingSec/60)).padStart(2,'0')}:00`;
   if (accuracy >= 93) launchConfetti();
 }
 function filterDiffView(filterType, cardEl) {
@@ -3785,7 +3880,12 @@ function peekActivePassage() {
   showPassageInModal(activeExamTest.passage);
 }
 function peekTypingPassage() { showPassageInModal(tpWords.slice(0, 100).join(' ')); }
-function reattemptCurrentExam() { localStorage.removeItem(EXAM_DRAFT_KEY); document.getElementById('examTextarea').value = ''; updateExamLiveCounters(''); startTranscriptionPhase(); }
+function reattemptCurrentExam() {
+  if (activeExamTest && !isAdmin() && getTestAttemptCount(activeExamTest.id) >= MAX_ATTEMPTS) {
+    return toast(`🔒 ${MAX_ATTEMPTS}/${MAX_ATTEMPTS} attempts poore ho chuke hain!`, 'err');
+  }
+  localStorage.removeItem(EXAM_DRAFT_KEY); document.getElementById('examTextarea').value = ''; updateExamLiveCounters(''); startTranscriptionPhase();
+}
 function saveExamDraftNow() {
   if (!activeExamTest || !currentUser) return;
   try { localStorage.setItem(EXAM_DRAFT_KEY, JSON.stringify({ testId: activeExamTest.id, mobile: currentUser.mobile, text: document.getElementById('examTextarea').value, remSec: examRemainingSec, ts: Date.now() })); } catch (e) {}
@@ -3817,6 +3917,7 @@ function renderLeaderboard() {
   document.getElementById('leaderboardTbody').innerHTML = normalized.length ? normalized.slice(0, 100).map((r, i) => `
     <tr>
       <td><b>${i===0?'🥇':i===1?'🥈':i===2?'🥉':'#'+(i+1)}</b></td>
+      <td style="white-space:nowrap;font-size:11.5px;">${escapeHtml(r.date || getISTDateStr(0))}</td>
       <td><b>${escapeHtml(r.name)}</b></td>
       <td>${escapeHtml(r.testTitle)}</td>
       <td><span style="color:var(--success);font-weight:700;">${r.rightWords ?? '-'}</span> / <span style="color:var(--danger);font-weight:700;">${r.wrongWords ?? r.mistakes}</span></td>
@@ -3829,7 +3930,7 @@ function renderLeaderboard() {
         <button class="btn btn-sm btn-danger" onclick="admDeleteLeaderboardEntry('${r.id}')">🗑️ Delete</button>
       </td>
     </tr>
-  `).join('') : `<tr><td colspan="${adminFlag?7:6}" style="text-align:center;color:var(--muted);">अभी कोई रिजल्ट नहीं है।</td></tr>`;
+  `).join('') : `<tr><td colspan="${adminFlag?10:9}" style="text-align:center;color:var(--muted);">अभी कोई रिजल्ट नहीं है।</td></tr>`;
 }
 function admAddLeaderboardEntry() {
   if (!isAdmin()) return;
@@ -4041,7 +4142,21 @@ function printModalResult() { document.body.classList.add('printing-modal'); win
 function openPastResultModal(recId) {
   const h = (currentUser.history || []).find(x => x.id === recId); if (!h) return;
   document.getElementById('prModalTitle').textContent = `▍ ${h.testTitle}`;
-  document.getElementById('prModalBody').innerHTML = `<div class="grid-4"><div class="stat-card"><span class="stat-lbl">Acc</span><span class="stat-val">${h.accuracy}%</span></div><div class="stat-card"><span class="stat-lbl">WPM</span><span class="stat-val">${h.wpm}</span></div><div class="stat-card"><span class="stat-lbl">Mistakes</span><span class="stat-val">${h.mistakes}</span></div><div class="stat-card"><span class="stat-lbl">Date</span><span class="stat-val" style="font-size:14px;">${h.date}</span></div></div>`;
+  const tObj = DB.tests.find(t => t.id === h.testId);
+  const fullPassage = h.passage || (tObj ? tObj.passage : '') || 'Passage text unavailable.';
+  document.getElementById('prModalBody').innerHTML = `
+    <div class="grid-4" style="margin-bottom:12px;">
+      <div class="stat-card"><span class="stat-lbl">Acc</span><span class="stat-val">${h.accuracy}%</span></div>
+      <div class="stat-card"><span class="stat-lbl">WPM</span><span class="stat-val">${h.wpm}</span></div>
+      <div class="stat-card"><span class="stat-lbl">Mistakes</span><span class="stat-val">${h.mistakes}</span></div>
+      <div class="stat-card"><span class="stat-lbl">Date</span><span class="stat-val" style="font-size:14px;">${h.date}</span></div>
+    </div>
+    <div style="background:var(--surface-2);border:1px solid var(--border);border-radius:12px;padding:12px;margin-bottom:10px;">
+      <div style="font-weight:800;font-size:13px;margin-bottom:6px;">📖 Full Passage</div>
+      <div style="font-size:14.5px;line-height:1.9;white-space:pre-line;">${escapeHtml(fullPassage)}</div>
+    </div>
+    ${h.typedText ? `<div style="background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:12px;"><div style="font-weight:800;font-size:13px;margin-bottom:6px;">⌨️ Your Typed Transcription</div><div style="font-size:14px;line-height:1.8;white-space:pre-line;">${escapeHtml(h.typedText)}</div></div>` : ''}
+  `;
   openModal('pastResultModal');
 }
 function handleDpUpload(ev) {
@@ -4203,7 +4318,22 @@ function savePublishedTest() {
   const data = { folderId, title, lang: 'Hindi', wpm: Number(document.getElementById('pubWpm').value)||80, mediaUrl: document.getElementById('pubMediaUrl').value.trim(), drivePdf: document.getElementById('pubDrivePdf').value.trim(), dictMin: Number(document.getElementById('pubDictMin').value)||5, typeMin: Number(document.getElementById('pubTypeMin').value)||35, punctCut: Number(document.getElementById('pubPunctCut').value)||0.5, scheduleTs: document.getElementById('pubSchedule').value ? new Date(document.getElementById('pubSchedule').value).getTime() : 0, passage: document.getElementById('pubPassage').value.trim(), lockPassage: document.getElementById('pubLockPassage').checked, isLiveMock: document.getElementById('pubIsLiveMock').checked };
   let tObj = editId ? DB.tests.find(x => x.id === editId) : null;
   if (tObj) Object.assign(tObj, data); else { tObj = Object.assign({ id: 'tst_' + Date.now(), ts: Date.now() }, data); DB.tests.unshift(tObj); }
-  saveTestDoc(tObj); resetPublisherForm(); renderAdminTreeAndDropdowns(); renderDashboard(); toast('🚀 Published!', 'ok');
+  saveTestDoc(tObj); resetPublisherForm(); renderAdminTreeAndDropdowns(); renderDashboard(); DB.adminConfig.popupNotice = {
+    id: 'new_dict_' + tObj.id + '_' + Date.now(),
+    title: '🎙️ New Dictation Uploaded!',
+    text: `नया डिक्टेशन "${tObj.title}" (${tObj.wpm} WPM) अपलोड हो गया है!`,
+    ts: Date.now()
+  };
+  saveConfig();
+  Object.values(DB.users || {}).forEach(u => {
+    if (u && u.mobile && u.mobile !== ADMIN_MOBILE) {
+      u.alerts = u.alerts || [];
+      u.alerts.unshift({ id: 'al_' + Date.now() + '_' + u.mobile, text: `🎙️ New Dictation: ${tObj.title} (${tObj.wpm} WPM)`, ts: Date.now(), read: false });
+      saveUser(u);
+    }
+  });
+  refreshAllViews();
+  toast('🚀 Published & Notified All Users!', 'ok');
 }
 function deleteTest(id) { if (!isAdmin() || !confirm('Delete test?')) return; DB.tests = DB.tests.filter(t => t.id !== id); removeTestDoc(id); if (activeSubFolderId) renderSubFolderTests(activeSubFolderId); renderAdminTreeAndDropdowns(); }
 function renderAdminUsers() {
@@ -4224,6 +4354,8 @@ function renderAdminUsers() {
         ${paidBatches.map(b => `<button class="btn btn-sm btn-primary" onclick="admGrantBatch('${u.mobile}','${b.id}',30)">+30d ${escapeHtml(b.name.split(' ')[0])}</button>`).join('')}
         <button class="btn btn-sm btn-success" onclick="admGrantBatch('${u.mobile}','all_batches',3650)">👑 All Lifetime</button>
         <button class="btn btn-sm btn-danger" onclick="admRevokeAll('${u.mobile}')">🔒 Lock All</button>
+        ${paidBatches.map(b => `<button class="btn btn-sm" style="border-color:var(--danger);color:var(--danger);" onclick="admRemoveBatch('${u.mobile}','${b.id}')">✕ ${escapeHtml(b.name.split(' ')[0])}</button>`).join('')}
+        <button class="btn btn-sm btn-warning" onclick="admResetStudentAttempts('${u.mobile}')">🔁 Reset 3-Attempts</button>
       </div>
     </div>
   `).join('') : `<p style="color:var(--muted);">No users found.</p>`;
@@ -4232,6 +4364,20 @@ function admResetDevices(m) { if (DB.users[m]) { DB.users[m].devices = []; saveU
 async function admResetUserPassword(m) { const u = DB.users[m]; if (!u) return; const np = prompt('New password:'); if (np && np.length >= 4) { u.passHash = await sha256Hex(np); saveUser(u); toast('🔑 Updated!', 'ok'); } }
 function admToggleBlock(m) { if (DB.users[m]) { DB.users[m].blocked = !DB.users[m].blocked; saveUser(DB.users[m]); renderAdminUsers(); } }
 function admGrantBatch(m, bId, days) { const u = DB.users[m]; if (!u) return; grantBatchDaysToUser(u, bId, days); saveUser(u); renderAdminUsers(); toast('✅ Unlocked!', 'ok'); }
+
+function admRemoveBatch(m, bId) {
+  const u = DB.users[m]; if (!u) return;
+  u.purchasedBatches = u.purchasedBatches || {};
+  delete u.purchasedBatches[bId];
+  if (bId === 'bt_typing') u.typingPassExpiry = 0;
+  saveUser(u); renderAdminUsers(); toast('🗑️ Batch Removed!', 'ok');
+}
+function admResetStudentAttempts(m) {
+  const u = DB.users[m]; if (!u) return;
+  u.testAttempts = {};
+  saveUser(u); renderAdminUsers(); toast('🔁 3-Attempt Counter Reset!', 'ok');
+}
+
 function admRevokeAll(m) { const u = DB.users[m]; if (u) { u.purchasedBatches = {}; u.typingPassExpiry = 0; saveUser(u); renderAdminUsers(); } }
 async function admManipulateStudentResult() {
   const m = document.getElementById('admResStudentMobile').value.trim(), wpm = Number(document.getElementById('admResNewWpm').value), acc = Number(document.getElementById('admResNewAcc').value);
