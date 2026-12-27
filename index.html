@@ -3,6 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="theme-color" content="#ff9933">
+  <link rel="apple-touch-icon" href="icon-192.png">
   <title>♦️ SHALINI SHORTHAND TELIYARGANJ PRAYAGRAJ ♦️ by MR. DINESH SIR ❇️ — Official Hindi Shorthand &amp; Typing Portal</title>
   <meta name="description" content="♦️ SHALINI SHORTHAND TELIYARGANJ PRAYAGRAJ ♦️ by MR. DINESH SIR ❇️ — Official Hindi Shorthand Portal, Smart Hindi Vartani Engine, Live Audio/Video Exam Mode, Hindi/English/Kruti Dev Typing Studio, Batch-Wise QR.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -668,6 +671,35 @@ body.home-all-sections .sidebar .nav-section-label { display: block !important; 
   transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.16s ease, background-color 0.16s ease, border-color 0.16s ease;
 }
 
+
+.topbar{border-bottom:2px solid #c9a24b}.marquee-bar{background:#0a1128;border-bottom:0}
+.card,.stat-card,.test-card,.course-poster-card,.auth-card{border-radius:14px!important;box-shadow:0 1px 2px rgba(14,24,52,.06),0 10px 26px -14px rgba(14,24,52,.22)!important}
+.auth-card{border-top:4px solid #c9a24b!important}
+.btn{min-height:36px}.btn-sm{min-height:30px}
+:focus-visible{outline:3px solid #c9a24b;outline-offset:2px}
+.subtle-wm-header,#bubblesCanvas{display:none}
+body.is-admin #view-admin:not(.active){display:none!important}
+body.is-admin th.admin-only,body.is-admin td.admin-only{display:table-cell!important}
+#bottomNav{display:none;position:fixed;left:0;right:0;bottom:0;z-index:60;background:var(--surface);border-top:1px solid var(--border);padding:4px 4px calc(4px + env(safe-area-inset-bottom,0px))}
+#bottomNav .nav-item{justify-content:center;text-align:center;font-size:11px;padding:6px 2px}
+@media(max-width:900px){
+#appShell{z-index:auto}.sidebar{top:0!important;z-index:70}
+.topbar-actions{flex-wrap:nowrap;overflow-x:auto;max-width:100%}.topbar-actions>*{flex:none}
+#floatingDock{display:none!important}
+#appShell[style*="block"]~#bottomNav{display:flex}body.focus-mode #bottomNav{display:none!important}
+.main-content{padding-bottom:90px}#toastWrap{bottom:80px}.input,select{font-size:16px}}
+
+.topbar{position:relative;flex-wrap:nowrap}.topbar-left{flex:1;flex-wrap:nowrap}.topbar-actions{flex-wrap:nowrap}
+.topbar-actions #globalQuickSearch{width:min(34vw,220px)!important}.brand-logo-text{max-width:100%}
+#moreMenu{display:none;position:absolute;right:8px;top:100%;z-index:80;width:230px;max-height:70vh;overflow:auto;padding:10px;gap:6px;flex-direction:column;background:var(--surface);color:var(--text);border:1px solid var(--border);border-radius:14px;box-shadow:0 16px 40px rgba(0,0,0,.22)}
+#moreMenu.open{display:flex}
+@media(max-width:900px){.topbar-actions{overflow:visible}}
+.card,.stat-card,.course-poster-card,.test-card{backdrop-filter:none!important}
+.section-view.active{animation:fadeIn .15s ease;will-change:auto}.btn:hover,.course-poster-card:hover{transform:none}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.row{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:7px 0;border-bottom:1px solid var(--border);font-size:13px}
+progress{width:100%;height:12px;accent-color:#138808}.cal{display:grid;grid-template-columns:repeat(7,18px);gap:4px;margin:6px 0}.cal i{height:18px;border-radius:4px;background:var(--border)}.cal i.on{background:#138808}
+@media print{#bottomNav,#moreMenu{display:none!important}}
 </style>
 </head>
 <body class="theme-tricolor accent-tomato">
@@ -798,11 +830,18 @@ body.home-all-sections .sidebar .nav-section-label { display: block !important; 
       <div class="nav-section-label admin-only block-admin" style="color:#d97706;padding-top:2px;">👑 Admin Control</div>
       <button class="nav-item admin-only flex-admin" data-view="admin" style="border:1.5px solid #eab308;" onclick="navigate('admin')"><span>🛡️ Admin Command Center</span></button>
 
-      <button class="nav-item active" data-view="profile" onclick="navigate('profile')"><span>👤 My Profile</span></button>
+      <button class="nav-item" data-view="dashboard" onclick="navigate('dashboard')"><span>🏠 Home</span></button>
+<button class="nav-item active" data-view="profile" onclick="navigate('profile')"><span>👤 My Profile</span></button>
       <button class="nav-item" data-view="purchases" onclick="navigate('purchases')"><span>🛍️ My Purchases</span><span class="badge badge-free" id="myPurchCountBadge">0</span></button>
       <button class="nav-item" data-view="batches" onclick="navigate('batches')"><span>📚 Batches</span></button>
       <button class="nav-item" data-view="leaderboard" onclick="navigate('leaderboard')"><span>🏆 Leaderboard</span></button>
       <button class="nav-item" data-view="chat" onclick="navigate('chat')"><span>💬 Group Chat</span><span class="badge badge-free">Live</span></button>
+<button class="nav-item" data-view="typing" onclick="navigate('typing')"><span>⌨️ Typing Studio</span></button>
+<button class="nav-item" data-view="hardwords" onclick="navigate('hardwords')"><span>🔤 Practice Words</span></button>
+<button class="nav-item" data-view="mysteno" onclick="navigate('mysteno')"><span>⭐ Bookmarks</span></button>
+<button class="nav-item" data-view="freebatches" onclick="navigate('freebatches')"><span>🎁 Free Tests</span></button>
+<button class="nav-item" data-view="plans" onclick="navigate('plans')"><span>💳 Buy / QR</span></button>
+<button class="nav-item" data-view="doubts" onclick="navigate('doubts')"><span>🙋 Doubts</span></button>
     </aside>
 
     <main class="main-content">
@@ -1831,6 +1870,12 @@ body.home-all-sections .sidebar .nav-section-label { display: block !important; 
   <button type="button" class="dock-fab dp-fab" onclick="openModal('helpSupportModal')" title="MR. DINESH SIR Help"><img class="admin-dp-img" data-admin-dp="1" alt="MR. DINESH SIR"></button>
 </div>
 
+<nav id="bottomNav"><button class="nav-item" data-view="dashboard" onclick="navigate('dashboard')"><span>🏠<br>Home</span></button>
+<button class="nav-item" data-view="batches" onclick="navigate('batches')"><span>📚<br>Batches</span></button>
+<button class="nav-item" data-view="typing" onclick="navigate('typing')"><span>⌨️<br>Typing</span></button>
+<button class="nav-item" data-view="leaderboard" onclick="navigate('leaderboard')"><span>🏆<br>Rank</span></button>
+<button class="nav-item" data-view="profile" onclick="navigate('profile')"><span>👤<br>Profile</span></button>
+</nav>
 <!-- MODALS -->
 <div class="modal-backdrop" id="helpSupportModal">
   <div class="modal-box" style="text-align:center;">
@@ -2142,7 +2187,7 @@ let activeStageTestId = null;
 let selectedSimMode = 'quick';
 let appliedDiscountCoupon = loadSavedDiscount();
 let uiLang = 'en';
-let bubblesEnabled = true;
+let bubblesEnabled = false;
 let keySoundEnabled = true;
 let examBackspaceEnabled = true;
 let tpBackspaceEnabled = true;
@@ -2443,22 +2488,7 @@ window.addEventListener('keydown', (e) => {
   }
 });
 
-let pinchStartDist = 0, pinchStartZoom = 100;
-window.addEventListener('touchstart', (e) => {
-  if (e.touches.length === 2) {
-    pinchStartDist = Math.hypot(e.touches[0].clientX - e.touches[1].clientX, e.touches[0].clientY - e.touches[1].clientY);
-    pinchStartZoom = appZoomLevel;
-  }
-}, { passive: true });
-window.addEventListener('touchmove', (e) => {
-  if (e.touches.length === 2 && pinchStartDist > 10) {
-    const dist = Math.hypot(e.touches[0].clientX - e.touches[1].clientX, e.touches[0].clientY - e.touches[1].clientY);
-    const scale = dist / pinchStartDist;
-    appZoomLevel = Math.min(180, Math.max(70, Math.round((pinchStartZoom * scale) / 5) * 5));
-    applyAppZoom();
-  }
-}, { passive: true });
-window.addEventListener('touchend', () => { pinchStartDist = 0; }, { passive: true });
+
 
 /* ==================== UI HELPERS & CONFETTI ==================== */
 function toast(msg, type = 'info') {
@@ -2590,7 +2620,7 @@ function launchConfetti() {
     }
     requestAnimationFrame(loop);
   }
-  loop();
+  if (bubblesEnabled) loop();
 })();
 
 /* ==================== AUTH + 3-DEVICE LOCK ==================== */
@@ -2648,6 +2678,10 @@ async function handleLogin() {
   if (!/^\d{10}$/.test(mobile)) return toast('10-digit मोबाइल नंबर डालें!', 'err');
 
   if (mobile === ADMIN_MOBILE) {
+    if (firebaseDb) {
+      try { const d = await fbConfigDoc().get({ source: 'server' }); if (d.exists) Object.assign(DB.adminConfig, d.data()); }
+      catch (e) { return toast('Cloud se check nahi hua, internet dekhkar dobara try karein', 'err'); }
+    }
     if (!DB.adminConfig.passwordHash) { openModal('adminSetupModal'); return; }
     if (!pass) return toast('Master Admin Password डालें!', 'err');
     const h = await sha256Hex(pass);
@@ -2747,7 +2781,7 @@ function handleLogout() {
   localStorage.removeItem(STORE_KEY);
   localStorage.removeItem(DISCOUNT_KEY);
   currentUser = null;
-  DB = getDefaultDB();
+  const keepCfg = DB.adminConfig; DB = getDefaultDB(); DB.adminConfig = keepCfg;
   document.body.classList.remove('is-admin', 'focus-mode', 'sidebar-hidden', 'topbar-hidden', 'admin-fullscreen');
   document.getElementById('appShell').style.display = 'none';
   document.getElementById('mainTopbar').style.display = 'none';
@@ -2779,6 +2813,7 @@ function navigate(viewName, pushHist = true) {
   if (activeViewName === 'exam' && viewName !== 'exam') stopAllBackgroundActivity();
   if (activeViewName === 'typing' && viewName !== 'typing') clearInterval(tpTimerInt);
 
+  if (activeViewName === 'batches' && viewName !== 'batches') stopStageTts();
   activeViewName = viewName;
   if (pushHist && navStack[navStack.length - 1] !== viewName) navStack.push(viewName);
 
@@ -2830,7 +2865,7 @@ function handleGlobalSearch(q) {
   q = q.trim().toLowerCase();
   if (!q) return;
   if (activeViewName !== 'batches') navigate('batches');
-  const matchedTest = DB.tests.find(t => t.title.toLowerCase().includes(q));
+  const matchedTest = DB.tests.find(t => { const f = DB.folders.find(x => x.id === t.folderId); return f && isBatchPurchased(f.batchId) && (isAdmin() || !DB.batches.find(b => b.id === f.batchId)?.adminOnly) && t.title.toLowerCase().includes(q); });
   if (matchedTest) {
     const sf = DB.folders.find(f => f.id === matchedTest.folderId);
     if (sf) { showBatchesLevel3(sf.id); return; }
@@ -3408,8 +3443,10 @@ function toggleExamHallSound() {
   }
 }
 function stopExamHallSound() { if (hallSoundOsc) { try { hallSoundOsc.stop(); } catch (e) {} hallSoundOsc = null; } }
-const INSCRIPT_MAP = { 'a':'ो','b':'व','c':'म','d':'्','e':'ा','f':'ि','g':'ु','h':'प','i':'ग','j':'र','k':'क','l':'त','m':'स','n':'ल','o':'द','p':'ज','q':'ौ','r':'ी','s':'े','t':'ू','u':'ह','v':'न','w':'ै','x':'ं','y':'ब','z':'्र','A':'ओ','B':'झ','C':'ण','D':'अ','E':'आ','F':'इ','G':'उ','H':'फ','I':'घ','K':'ख','L':'थ','M':'श','N':'ळ','O':'ध','P':'झ','Q':'औ','R':'ई','S':'ए','T':'ऊ','U':'ङ','W':'ऐ','X':'ँ','Y':'भ','Z':'र्','[':'ड',']':'़','{':'ढ','}':'ञ',';':'च',':':'छ',"'":'ट','"':'ठ',',':',','.':'।','/':'य' };
+const INSCRIPT_MAP = { 'a':'ो','b':'व','c':'म','d':'्','e':'ा','f':'ि','g':'ु','h':'प','i':'ग','j':'र','k':'क','l':'त','m':'स','n':'ल','o':'द','p':'ज','q':'ौ','r':'ी','s':'े','t':'ू','u':'ह','v':'न','w':'ै','x':'ं','y':'ब','z':'्र','A':'ओ','B':'झ','C':'ण','D':'अ','E':'आ','F':'इ','G':'उ','H':'फ','I':'घ','K':'ख','L':'थ','M':'श','N':'ळ','O':'ध','P':'झ','Q':'औ','R':'ई','S':'ए','T':'ऊ','U':'ङ','W':'ऐ','X':'ँ','Y':'भ','Z':'र्','[':'ड',']':'़','{':'ढ','}':'ञ',';':'च',':':'छ',"'":'ट','"':'ठ',',':',','.':'।','/':'य','<':'ष','>':'।','#':'्र','$':'र्','%':'ज्ञ','^':'त्र','&':'क्ष','*':'श्र','=':'ृ','+':'ऋ','_':'ः' };
 function attachInscriptHandler(el, layoutGetter, bsGetter) {
+  el.addEventListener('beforeinput', e => { if (!bsGetter() && e.inputType.startsWith('delete')) e.preventDefault(); });
+  if (el.id !== 'hwDrillInput') ['paste', 'drop'].forEach(n => el.addEventListener(n, e => { if (!isAdmin()) { e.preventDefault(); toast('🚫 Exam me paste band hai', 'err'); } }));
   el.addEventListener('keydown', (e) => {
     playKeyClick();
     if (e.key === 'Backspace' && !bsGetter()) { e.preventDefault(); toast('⌫ Backspace LOCKED!', 'err'); return; }
@@ -3523,7 +3560,7 @@ function submitExamTranscription() {
   const rightWords = Math.max(0, origWords.length - (spellingErr + missingErr));
   const passStatus = accuracy >= 90 ? 'PASS' : 'FAIL';
   currentUser.history.unshift({ id: recId, date: todayIST, testId: activeExamTest.id, testTitle: activeExamTest.title, lang: 'Hindi', wpm: netWpm, grossWpm, accuracy: Number(accuracy.toFixed(2)), mistakes: Number(totalMistakes.toFixed(1)), attempt: attemptNo, duration: durText, status: passStatus, passage: passage, typedText: typedRaw });
-  saveUser(currentUser);
+  bumpStreak(); saveUser(currentUser);
   const lbEntry = { id: recId, date: todayIST, mobile: currentUser.mobile, name: currentUser.name, testTitle: activeExamTest.title, wpm: netWpm, accuracy: Number(accuracy.toFixed(2)), mistakes: Number(totalMistakes.toFixed(1)), rightWords, wrongWords: fullMistakes + punctErr, status: passStatus, duration: durText, attempt: attemptNo, ts: Date.now() };
   DB.leaderboard.push(lbEntry); saveLeaderboardDoc(lbEntry);
   document.getElementById('examPhase2Box').style.display = 'none';
@@ -3659,7 +3696,8 @@ let tpUsedPassageKeys = new Set((() => { try { return JSON.parse(localStorage.ge
 let tpCurrentPassageKey = '', tpLastPassageKey = '';
 
 function pickUniquePassage(langKey, diff) {
-  const list = TYPING_PASSAGE_POOLS[langKey]?.[diff] || TYPING_PASSAGE_POOLS.hindi_inscript.medium;
+  let list = TYPING_PASSAGE_POOLS[langKey]?.[diff] || TYPING_PASSAGE_POOLS.hindi_inscript.medium;
+  const extra = (DB.adminConfig.typingPassages || []).filter(p => p.lang === langKey && p.diff === diff).map(p => p.text); list = list.concat(extra);
   const allKeys = list.map((_, i) => `${langKey}:${diff}:${i}`);
   let avail = allKeys.filter(k => !tpUsedPassageKeys.has(k) && k !== tpLastPassageKey);
   if (!avail.length) {
@@ -3788,9 +3826,11 @@ function leaveTypingStudio() { clearInterval(tpTimerInt); navigate('dashboard');
 function finishTypingTest(autoEnded) {
   clearInterval(tpTimerInt);
   const inp = document.getElementById('tpInput');
+  if (inp.disabled) return;
   const typed = inp.value.trim() ? inp.value.trim().split(/\s+/) : [];
   if (!typed.length) { tpStarted = false; return toast('पहले कुछ शब्द टाइप करें!', 'err'); }
   inp.disabled = true;
+  localStorage.removeItem(TP_DRAFT_KEY);
   let correct = 0, wrong = 0;
   const diffHtml = typed.map((tw, i) => {
     const ow = tpWords[i] || '';
@@ -3807,7 +3847,7 @@ function finishTypingTest(autoEnded) {
   document.getElementById('tpResultCard').style.display = 'block';
   currentUser.history = currentUser.history || [];
   currentUser.history.unshift({ id: 'tp_' + Date.now(), date: getISTDateStr(0), testTitle: `Typing (${document.getElementById('tpLang').value})`, lang: 'Typing', wpm: net, grossWpm: gross, accuracy: acc, mistakes: wrong });
-  saveUser(currentUser);
+  bumpStreak(); saveUser(currentUser);
   if (acc >= 94 && net >= 30) launchConfetti();
   toast(autoEnded ? '⏱️ Time Over!' : '✅ Typing Result Ready!', 'ok');
 }
@@ -3895,18 +3935,20 @@ function restoreExamDraftIfAny(testObj) {
     const d = JSON.parse(localStorage.getItem(EXAM_DRAFT_KEY) || 'null');
     if (d && d.testId === testObj.id && d.mobile === currentUser?.mobile && d.text) {
       document.getElementById('examTextarea').value = d.text; updateExamLiveCounters(d.text);
+      if (d.remSec > 0) { examStartTime = Date.now() - ((testObj.typeMin || 35) * 60 - d.remSec) * 1000; startCountdownTimer(d.remSec, () => submitExamTranscription()); }
       toast('💾 पिछला एग्जाम डेटा Auto-Restore हो गया!', 'ok');
     }
   } catch (e) {}
 }
 function saveTypingDraftNow() {
   if (!currentUser) return;
-  try { localStorage.setItem(TP_DRAFT_KEY, JSON.stringify({ mobile: currentUser.mobile, text: document.getElementById('tpInput').value, ts: Date.now() })); } catch (e) {}
+  try { localStorage.setItem(TP_DRAFT_KEY, JSON.stringify({ mobile: currentUser.mobile, text: document.getElementById('tpInput').value, words: tpWords, lang: document.getElementById('tpLang').value, ts: Date.now() })); } catch (e) {}
 }
 function restoreTypingDraftIfAny() {
   try {
     const d = JSON.parse(localStorage.getItem(TP_DRAFT_KEY) || 'null');
     if (d && d.mobile === currentUser?.mobile && d.text && !document.getElementById('tpInput').value) {
+      if (d.words && d.lang === document.getElementById('tpLang').value) tpWords = d.words;
       document.getElementById('tpInput').value = d.text; updateTpStatsAndHighlight();
     }
   } catch (e) {}
@@ -3921,8 +3963,8 @@ function renderLeaderboard() {
       <td><b>${escapeHtml(r.name)}</b></td>
       <td>${escapeHtml(r.testTitle)}</td>
       <td><span style="color:var(--success);font-weight:700;">${r.rightWords ?? '-'}</span> / <span style="color:var(--danger);font-weight:700;">${r.wrongWords ?? r.mistakes}</span></td>
-      <td><span class="badge ${r.status==='PASS'?'badge-free':'badge-locked'}">${r.status || (Number(r.accuracy)>=90?'PASS':'FAIL')}</span></td>
-      <td>${r.duration || '-'}</td>
+      <td><span class="badge ${r.status==='PASS'?'badge-free':'badge-locked'}">${escapeHtml(r.status || (Number(r.accuracy)>=90?'PASS':'FAIL'))}</span></td>
+      <td>${escapeHtml(r.duration || '-')}</td>
       <td>${r.attempt ? '#'+r.attempt : '-'}</td>
       <td><b>${r.wpm} WPM</b> • ${Number(r.accuracy).toFixed(2)}%</td>
       <td class="admin-only" style="white-space:nowrap;">
@@ -4035,7 +4077,7 @@ function renderMyDoubts() {
   const mine = DB.doubts.filter(d => d.mobile === currentUser.mobile);
   document.getElementById('myDoubtsList').innerHTML = mine.length ? mine.map(d => `
     <div class="stat-card" style="margin-bottom:8px;">
-      <div style="display:flex;justify-content:space-between;"><span class="badge badge-active">${d.type}</span><span style="font-size:11px;color:var(--muted);">${new Date(d.ts).toLocaleDateString()}</span></div>
+      <div style="display:flex;justify-content:space-between;"><span class="badge badge-active">${escapeHtml(d.type)}</span><span style="font-size:11px;color:var(--muted);">${new Date(d.ts).toLocaleDateString()}</span></div>
       <div style="margin:5px 0;font-weight:700;">${escapeHtml(d.text)}</div>
       ${d.reply ? `<div style="background:rgba(21,128,61,0.12);padding:8px;border-radius:8px;font-size:12.5px;color:#15803d;"><b>👑 MR. DINESH SIR ❇️:</b> ${escapeHtml(d.reply)}</div>` : `<span style="font-size:11.5px;color:var(--warning);">⏳ Waiting for reply...</span>`}
     </div>
@@ -4088,17 +4130,20 @@ function renderPlansPage() {
 function notifyAdminPaymentDone() {
   const batchId = document.getElementById('payBatchSelect').value, days = Number((document.getElementById('payDurationSelect').value||'30|1').split('|')[0]), amount = getComputedPlanPrice(), bt = DB.batches.find(b => b.id === batchId);
   const payObj = { id: 'pay_' + Date.now(), mobile: currentUser.mobile, name: currentUser.name, batch: batchId, batchName: bt ? bt.name : batchId, days, amount, status: 'pending', ts: Date.now() };
+  if (DB.payments.some(p => p.mobile === currentUser.mobile && p.batch === batchId && p.status === 'pending')) return toast('Request pehle se pending hai', 'err');
   DB.payments.unshift(payObj); savePaymentDoc(payObj); renderPlansPage(); toast('✅ Admin को सूचना भेज दी गई है!', 'ok');
 }
 function sendWhatsappPaymentVerify() {
   const batchId = document.getElementById('payBatchSelect').value, days = (document.getElementById('payDurationSelect').value||'30|1').split('|')[0], amount = getComputedPlanPrice(), bt = DB.batches.find(b => b.id === batchId);
   const msg = `Namaste MR. DINESH SIR! Maine payment kar diya hai:%0AName: ${currentUser.name}%0AMobile: ${currentUser.mobile}%0ABatch: ${bt?bt.name:batchId}%0AAmount: ₹${amount}`;
-  window.open(`https://wa.me/918318251137?text=${msg}`, '_blank');
+  window.open(`https://wa.me/918318251137?text=${encodeURIComponent(msg.replace(/%0A/g, '\n'))}`, '_blank');
 }
 function redeemCoupon() {
   const code = document.getElementById('couponApplyInput').value.trim().toUpperCase(); if (!code) return toast('कोड डालें!', 'err');
   const cp = (DB.coupons || []).find(c => c.code === code); if (!cp) return toast('❌ गलत Coupon Code!', 'err');
   cp.usedBy = cp.usedBy || [];
+  if (cp.expiry && cp.expiry < getISTDateStr(0)) return toast('⌛ Coupon expire ho chuka hai!', 'err');
+  if (!cp.usedBy.includes(currentUser.mobile) && cp.maxUses && cp.usedBy.length >= cp.maxUses) return toast('Coupon ki limit poori ho gayi!', 'err');
   if (cp.usedBy.includes(currentUser.mobile)) return toast('पहले उपयोग कर चुके हैं!', 'err');
   cp.usedBy.push(currentUser.mobile); saveCouponDoc(cp);
   if (cp.type === 'free_days') { grantBatchDaysToUser(currentUser, cp.batch, Number(cp.value)); saveUser(currentUser); closeModal('couponModal'); launchConfetti(); toast(`🎉 ${cp.value} Days Unlocked!`, 'ok'); refreshAllViews(); }
@@ -4176,7 +4221,7 @@ function handleDpUpload(ev) {
 }
 async function saveUserProfile() {
   const name = document.getElementById('profNameInput').value.trim(), target = document.getElementById('profTargetInput').value.trim(), np = document.getElementById('profNewPass').value;
-  if (name) currentUser.name = name; currentUser.target = target;
+  if (name) currentUser.name = name; currentUser.target = target; currentUser.speedGoal = Number(document.getElementById('profSpeedGoal').value) || 100;
   if (np && np.length >= 4 && !isAdmin()) { const nh = await sha256Hex(np); currentUser.passHash = nh; localStorage.setItem(SESSION_KEY, JSON.stringify({ mobile: currentUser.mobile, isAdmin: false, token: nh })); }
   saveUser(currentUser); refreshAllViews(); renderProfile(); toast('💾 Saved!', 'ok');
 }
@@ -4234,6 +4279,7 @@ function openBatchModal(editId) {
     document.getElementById('btName').value = b.name; document.getElementById('btDesc').value = b.desc || ''; document.getElementById('btNotice').value = b.notice || '';
     document.getElementById('btCategory').value = b.category || 'hindi_shorthand'; document.getElementById('btPrice').value = Number(b.price30 ?? 149);
     document.getElementById('btIsLatest').checked = b.isLatest !== false; document.getElementById('btPinned').checked = !!b.pinned; document.getElementById('btAdminOnly').checked = !!b.adminOnly;
+    const cs = document.getElementById('btColor'); if (b.color && ![...cs.options].some(o => o.value === b.color)) cs.add(new Option('Current colour', b.color)); cs.value = b.color || cs.options[0].value;
   } else {
     document.getElementById('batchModalTitle').textContent = '🎯 Create New Hindi Batch';
     document.getElementById('btName').value = ''; document.getElementById('btDesc').value = ''; document.getElementById('btNotice').value = ''; document.getElementById('btPrice').value = 149;
@@ -4309,6 +4355,11 @@ function admEditTest(testId) {
   document.getElementById('pubTitle').value = t.title; document.getElementById('pubWpm').value = t.wpm;
   document.getElementById('pubMediaUrl').value = t.mediaUrl || ''; document.getElementById('pubDrivePdf').value = t.drivePdf || '';
   document.getElementById('pubPassage').value = t.passage || ''; updatePubWordCount();
+  const g = id => document.getElementById(id);
+  g('pubDictMin').value = t.dictMin || 5; g('pubTypeMin').value = t.typeMin || 35;
+  g('pubPunctCut').value = Number(t.punctCut) === 1 ? '1.0' : '0.5';
+  g('pubLockPassage').checked = t.lockPassage !== false; g('pubIsLiveMock').checked = !!t.isLiveMock;
+  g('pubSchedule').value = t.scheduleTs ? new Date(t.scheduleTs - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 16) : '';
 }
 function resetPublisherForm() { document.getElementById('pubEditTestId').value = ''; document.getElementById('pubTitle').value = ''; document.getElementById('pubMediaUrl').value = ''; document.getElementById('pubDrivePdf').value = ''; document.getElementById('pubPassage').value = ''; updatePubWordCount(); }
 function savePublishedTest() {
@@ -4318,7 +4369,7 @@ function savePublishedTest() {
   const data = { folderId, title, lang: 'Hindi', wpm: Number(document.getElementById('pubWpm').value)||80, mediaUrl: document.getElementById('pubMediaUrl').value.trim(), drivePdf: document.getElementById('pubDrivePdf').value.trim(), dictMin: Number(document.getElementById('pubDictMin').value)||5, typeMin: Number(document.getElementById('pubTypeMin').value)||35, punctCut: Number(document.getElementById('pubPunctCut').value)||0.5, scheduleTs: document.getElementById('pubSchedule').value ? new Date(document.getElementById('pubSchedule').value).getTime() : 0, passage: document.getElementById('pubPassage').value.trim(), lockPassage: document.getElementById('pubLockPassage').checked, isLiveMock: document.getElementById('pubIsLiveMock').checked };
   let tObj = editId ? DB.tests.find(x => x.id === editId) : null;
   if (tObj) Object.assign(tObj, data); else { tObj = Object.assign({ id: 'tst_' + Date.now(), ts: Date.now() }, data); DB.tests.unshift(tObj); }
-  saveTestDoc(tObj); resetPublisherForm(); renderAdminTreeAndDropdowns(); renderDashboard(); DB.adminConfig.popupNotice = {
+  saveTestDoc(tObj); resetPublisherForm(); renderAdminTreeAndDropdowns(); renderDashboard(); if (editId) return toast('✅ Test Updated!', 'ok'); DB.adminConfig.popupNotice = {
     id: 'new_dict_' + tObj.id + '_' + Date.now(),
     title: '🎙️ New Dictation Uploaded!',
     text: `नया डिक्टेशन "${tObj.title}" (${tObj.wpm} WPM) अपलोड हो गया है!`,
@@ -4343,10 +4394,11 @@ function renderAdminUsers() {
   document.getElementById('admUsersList').innerHTML = list.length ? list.map(u => `
     <div class="stat-card" style="margin-bottom:10px;">
       <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;">
-        <div><b>${escapeHtml(u.name)}</b> (${u.mobile}) ${u.blocked?'<span class="badge badge-locked">BLOCKED</span>':''}</div>
+        <div><input type="checkbox" class="bulkU" value="${u.mobile}" style="width:auto"> <b>${escapeHtml(u.name)}</b> (${u.mobile}) ${u.blocked?'<span class="badge badge-locked">BLOCKED</span>':''}</div>
         <div style="display:flex;gap:5px;flex-wrap:wrap;">
           <button class="btn btn-sm btn-warning" onclick="admResetDevices('${u.mobile}')">🔄 Devices</button>
           <button class="btn btn-sm btn-primary" onclick="admResetUserPassword('${u.mobile}')">🔑 Pass</button>
+          <button class="btn btn-sm" onclick="adminToggleChatBan('${u.mobile}');renderAdminUsers()">${u.chatBanned?'Chat Unban':'Chat Ban'}</button>
           <button class="btn btn-sm ${u.blocked?'btn-success':'btn-danger'}" onclick="admToggleBlock('${u.mobile}')">${u.blocked?'Unblock':'Block'}</button>
         </div>
       </div>
@@ -4399,10 +4451,10 @@ function renderAdminPaymentsAndCoupons() {
   const paidBatches = DB.batches.filter(b => !b.adminOnly && b.category !== 'demo');
   document.getElementById('admBatchPricesEditor').innerHTML = paidBatches.map((b, i) => `<div style="display:flex;gap:8px;align-items:center;margin-bottom:6px;font-size:12.5px;"><strong style="flex:1;">${escapeHtml(b.name)}</strong><input class="input" id="bP_${i}" type="number" value="${Number(b.price30??149)}" style="width:80px;padding:4px;"><button class="btn btn-sm btn-primary" onclick="admSaveSingleBatchPrice('${b.id}','bP_${i}')">Save</button></div>`).join('');
   const cpB = document.getElementById('cpBatch'); if (cpB) cpB.innerHTML = `<option value="all">All Batches</option>` + paidBatches.map(b => `<option value="${b.id}">${escapeHtml(b.name)}</option>`).join('');
-  document.getElementById('admPaymentsList').innerHTML = DB.payments.length ? DB.payments.map(p => `<div class="stat-card" style="margin-bottom:8px;"><b>${escapeHtml(p.name)}</b> (${p.mobile}) — ₹${p.amount} • ${escapeHtml(p.batchName||p.batch)}<div style="margin-top:6px;display:flex;gap:6px;"><span class="badge badge-active">${p.status.toUpperCase()}</span>${p.status==='pending'?`<button class="btn btn-sm btn-success" onclick="admApprovePayment('${p.id}')">✅ Approve</button><button class="btn btn-sm btn-danger" onclick="admRejectPayment('${p.id}')">❌ Reject</button>`:''}</div></div>`).join('') : `<p style="color:var(--muted);">No requests.</p>`;
+  document.getElementById('admPaymentsList').innerHTML = DB.payments.length ? DB.payments.map(p => `<div class="stat-card" style="margin-bottom:8px;"><b>${escapeHtml(p.name)}</b> (${p.mobile}) — ₹${p.amount} • ${escapeHtml(p.batchName||p.batch)}<br>UTR: ${escapeHtml(p.utr||'-')}${p.utr&&DB.payments.some(x=>x!==p&&x.utr===p.utr)?' ⚠️ Duplicate':''}<div style="margin-top:6px;display:flex;gap:6px;"><span class="badge badge-active">${p.status.toUpperCase()}</span>${p.status==='pending'?`<button class="btn btn-sm btn-success" onclick="admApprovePayment('${p.id}')">✅ Approve</button><button class="btn btn-sm btn-danger" onclick="admRejectPayment('${p.id}')">❌ Reject</button>`:''}</div></div>`).join('') : `<p style="color:var(--muted);">No requests.</p>`;
   document.getElementById('admCouponsList').innerHTML = (DB.coupons || []).map(c => `<div style="display:flex;justify-content:space-between;padding:7px;background:var(--surface-2);border-radius:8px;margin-bottom:5px;font-size:12px;"><span><b>${escapeHtml(c.code)}</b> (${c.type}: ${c.value})</span><div><button class="btn btn-sm" onclick="copyText('${c.code}')">📋</button> <button class="btn btn-sm btn-danger" onclick="deleteCoupon('${c.id}')">🗑️</button></div></div>`).join('');
 }
-async function admApprovePayment(id) { const p = DB.payments.find(x => x.id === id); if (!p) return; p.status = 'approved'; savePaymentDoc(p); const u = await fetchUserByMobile(p.mobile); if (u) { grantBatchDaysToUser(u, p.batch, p.days); saveUser(u); } renderAdminAll(); toast('✅ Approved!', 'ok'); }
+async function admApprovePayment(id) { const p = DB.payments.find(x => x.id === id); if (!p || p.status !== 'pending') return; p.status = 'approved'; savePaymentDoc(p); const u = await fetchUserByMobile(p.mobile); if (u) { grantBatchDaysToUser(u, p.batch, p.days); saveUser(u); } renderAdminAll(); toast('✅ Approved!', 'ok'); }
 function admRejectPayment(id) { const p = DB.payments.find(x => x.id === id); if (p) { p.status = 'rejected'; savePaymentDoc(p); renderAdminAll(); } }
 function saveCouponAdmin() {
   const editId = document.getElementById('cpEditId').value, code = document.getElementById('cpCode').value.trim().toUpperCase();
@@ -4438,8 +4490,26 @@ function admImportPortalBackupJson(ev) { const f = ev.target.files[0]; if (!f) r
 function exportUsersCsv() {
   const rows = [['Name', 'Mobile', 'Target', 'Blocked']];
   Object.values(DB.users || {}).forEach(u => { if (u.mobile !== ADMIN_MOBILE) rows.push([u.name, u.mobile, u.target || '', !!u.blocked]); });
-  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([rows.map(r => r.join(',')).join('\n')], { type: 'text/csv' })); a.download = `shalini_users_${getISTDateStr(0)}.csv`; a.click();
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(['\ufeff' + rows.map(r => r.map(v => '"' + String(v).replace(/^[=+\-@]/, "'$&").replace(/"/g, '""') + '"').join(',')).join('\n')], { type: 'text/csv' })); a.download = `shalini_users_${getISTDateStr(0)}.csv`; a.click();
 }
+
+function bumpStreak() {
+  const t = getISTDateStr(0); if (currentUser.lastStreakDate === t) return;
+  currentUser.streak = currentUser.lastStreakDate === getISTDateStr(-1) ? (currentUser.streak || 0) + 1 : 1;
+  currentUser.lastStreakDate = t;
+}
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') document.querySelectorAll('.modal-backdrop.open').forEach(m => m.classList.remove('open'));
+  if (!e.ctrlKey || !currentUser) return;
+  if (e.key.toLowerCase() === 'k') { e.preventDefault(); document.getElementById('globalQuickSearch').focus(); }
+  if (e.key === 'Enter' && activeViewName === 'exam' && examInLiveTranscription) submitExamTranscription();
+  if (e.key === 'Enter' && activeViewName === 'typing') finishTypingTest(false);
+});
+document.addEventListener('click', e => {
+  if (innerWidth <= 900 && !e.target.closest('#mainSidebar, [onclick*="toggleSidebar"]')) document.body.classList.add('sidebar-hidden');
+});
+addEventListener('offline', () => toast('📴 Internet band hai', 'err'));
+addEventListener('online', () => toast('📶 Internet wapas aa gaya', 'ok'));
 
 /* ==================== STARTUP INIT ==================== */
 window.addEventListener('DOMContentLoaded', async () => {
@@ -4461,6 +4531,67 @@ window.addEventListener('DOMContentLoaded', async () => {
     }
   } catch (e) {}
 });
+</script>
+<script>
+const $=id=>document.getElementById(id), mk=h=>{const t=document.createElement('template');t.innerHTML=h.trim();return t.content.firstChild}, E=escapeHtml;
+const students=()=>Object.values(DB.users).filter(u=>u.mobile!==ADMIN_MOBILE);
+const bName=k=>k==='all_batches'?'All Batches':(DB.batches.find(b=>b.id===k)?.name||k);
+const csv=(name,rows)=>{const a=mk('<a></a>');a.href=URL.createObjectURL(new Blob(['\ufeff'+rows.map(r=>r.map(v=>'"'+String(v??'').replace(/^[=+\-@]/,"'$&").replace(/"/g,'""')+'"').join(',')).join('\n')],{type:'text/csv'}));a.download=name;a.click();};
+/* clean header */
+{const bar=document.querySelector('.topbar-actions'),menu=mk('<div id="moreMenu"></div>');
+[...document.querySelectorAll('.topbar-left button')].slice(1).forEach(b=>menu.append(b));
+[...bar.children].forEach(c=>{if(c.id!=='globalQuickSearch'&&!c.querySelector('#alertBadge'))menu.append(c)});
+menu.querySelector('[onclick="toggleTopChrome()"]')?.remove();
+menu.append(mk('<button class="btn btn-sm" id="installBtn" hidden>📲 App install karein</button>'));
+const more=mk('<button class="btn btn-icon" aria-label="Menu">⋮</button>');bar.append(more);$('mainTopbar').append(menu);
+document.addEventListener('click',e=>{if(more.contains(e.target))menu.classList.toggle('open');else if(!menu.contains(e.target))menu.classList.remove('open')});}
+/* PWA */
+let dip;addEventListener('beforeinstallprompt',e=>{e.preventDefault();dip=e;$('installBtn').hidden=false});
+$('installBtn').onclick=()=>{dip?.prompt();$('installBtn').hidden=true};
+if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{});
+/* Sir ke typing passages */
+const tpMine=()=>DB.adminConfig.typingPassages||[];
+$('tpDiff').after(mk('<select id="tpAdminSel" style="width:auto;max-width:160px"></select>'));
+const fillTp=()=>{const s=$('tpAdminSel'),v=s.value;s.innerHTML='<option value="">Sir ka matter</option>'+tpMine().filter(p=>p.lang===$('tpLang').value).map(p=>`<option value="${p.id}">${E(p.title)}</option>`).join('');s.value=v;};
+const _it=initTypingPassage;initTypingPassage=f=>{_it(f);fillTp()};
+$('tpAdminSel').onchange=e=>{const p=tpMine().find(x=>x.id===e.target.value);if(!p)return;tpWords=p.text.trim().split(/\s+/);$('tpPassageIdBadge').textContent=p.title;localStorage.removeItem(TP_DRAFT_KEY);resetTypingTest()};
+$('adminTab-publish').append(mk(`<div class="card"><div class="card-title">⌨️ Typing Passage jodein</div><div class="grid-3"><input class="input" id="atTitle" placeholder="Title"><select class="input" id="atLang"><option value="hindi_inscript">Hindi Mangal</option><option value="english">English</option><option value="hindi_kruti">Kruti Dev</option></select><select class="input" id="atDiff"><option>easy</option><option selected>medium</option><option>hard</option></select></div><textarea class="input" id="atText" rows="4" placeholder="Passage"></textarea><button class="btn btn-primary" onclick="addTp()">Save passage</button><div id="atList"></div></div>`));
+const tpAdm=()=>$('atList').innerHTML=tpMine().map(p=>`<div class="row">${E(p.title)} (${p.lang}, ${p.diff})<button class="btn btn-sm" onclick="delTp('${p.id}')">🗑️</button></div>`).join('');
+function addTp(){const title=$('atTitle').value.trim(),text=$('atText').value.trim();if(!isAdmin()||!title||!text)return toast('Title aur passage likhein','err');DB.adminConfig.typingPassages=[...tpMine(),{id:'tpa_'+Date.now(),title,text,lang:$('atLang').value,diff:$('atDiff').value}];saveConfig();$('atTitle').value=$('atText').value='';tpAdm();toast('Passage save ho gaya','ok')}
+function delTp(id){DB.adminConfig.typingPassages=tpMine().filter(p=>p.id!==id);saveConfig();tpAdm()}
+/* admin: kamai, expiry, report */
+$('adminTab-overview').prepend(mk('<div class="card"><div class="card-title">💰 Kamai</div><div id="admRevenue"></div></div>'));
+const report=()=>students().flatMap(u=>(u.history?.length?u.history:[{testTitle:'Koi test nahi diya'}]).map(h=>[h.date,u.name,u.mobile,h.testTitle,h.wpm,h.accuracy,h.mistakes,+String(h.id||'').split('_')[1]||0])).sort((a,b)=>b[7]-a[7]);
+function reportCsv(){csv('test_report.csv',[['Date','Name','Mobile','Test','WPM','Accuracy','Mistakes'],...report().map(r=>r.slice(0,7))])}
+document.querySelector('[onclick="admClearActivityLogs()"]').replaceWith(mk('<button class="btn btn-sm btn-success" onclick="reportCsv()">📥 Test Report</button>'));
+const logs=()=>$('admActivityLogsList').innerHTML=report().filter(r=>r[7]).slice(0,30).map(r=>`<div class="row">${r[0]} • ${E(r[1])} • ${E(r[3])} • ${r[4]} WPM, ${r[5]}%</div>`).join('')||'Abhi koi test nahi';
+const _dl=renderAdminDoubtsAndLogs;renderAdminDoubtsAndLogs=()=>{_dl();logs()};
+const _oc=renderAdminOverviewCounts;renderAdminOverviewCounts=()=>{_oc();tpAdm();logs();
+const now=Date.now(),day=t=>new Date(t+198e5).toISOString().slice(0,10),ok=DB.payments.filter(p=>p.status==='approved'),sum=a=>a.reduce((s,p)=>s+Number(p.amount||0),0),by={};
+ok.forEach(p=>by[p.batch]=(by[p.batch]||0)+Number(p.amount||0));
+$('admRevenue').innerHTML=`<b>Aaj ₹${sum(ok.filter(p=>day(p.ts)===day(now)))} • Is mahine ₹${sum(ok.filter(p=>day(p.ts).slice(0,7)===day(now).slice(0,7)))} • Total ₹${sum(ok)}</b>`+Object.entries(by).map(([k,v])=>`<div class="row">${E(bName(k))}<b>₹${v}</b></div>`).join('');
+$('admExpiringList').innerHTML=students().flatMap(u=>Object.entries(u.purchasedBatches||{}).filter(([,t])=>t>now&&t<now+2592e5).map(([k,t])=>`<div class="row">${E(u.name)} • ${E(bName(k))} • ${Math.ceil((t-now)/864e5)} din<a class="btn btn-sm btn-success" target="_blank" href="https://wa.me/91${u.mobile}?text=${encodeURIComponent(`Namaste ${u.name}, aapka ${bName(k)} pass ${day(t)} ko khatam ho raha hai. Renew kar lein.`)}">WhatsApp</a></div>`)).join('')||'3 din mein koi pass khatam nahi ho raha'};
+/* admin: bulk + custom din */
+$('admUsersList').before(mk('<div class="row" style="flex-wrap:wrap"><label><input type="checkbox" onchange="document.querySelectorAll(\'.bulkU\').forEach(c=>c.checked=this.checked)"> Sab</label><select id="bkBatch" style="width:auto"></select><input class="input" id="bkDays" type="number" value="30" style="width:80px"><button class="btn btn-primary" onclick="bulk(1)">Din do</button><input class="input" id="bkMsg" placeholder="Message" style="flex:1;min-width:150px"><button class="btn" onclick="bulk(0)">Bhejo</button></div>'));
+const _au=renderAdminUsers;renderAdminUsers=()=>{_au();const s=$('bkBatch'),v=s.value;s.innerHTML=['all_batches',...DB.batches.filter(b=>!b.adminOnly&&b.category!=='demo').map(b=>b.id)].map(k=>`<option value="${k}">${E(bName(k))}</option>`).join('');if(v)s.value=v};
+function bulk(grant){const ids=[...document.querySelectorAll('.bulkU:checked')].map(c=>c.value),d=Number($('bkDays').value),msg=$('bkMsg').value.trim();if(!isAdmin()||!ids.length||(grant?!(d>0):!msg))return toast('Student chunein aur din/message bharein','err');ids.forEach(m=>{const u=DB.users[m];if(grant)grantBatchDaysToUser(u,$('bkBatch').value,d);else(u.alerts=u.alerts||[]).unshift({id:'al_'+Date.now()+m,text:msg,ts:Date.now(),read:false});saveUser(u)});renderAdminUsers();toast(ids.length+' students update ho gaye','ok')}
+/* UTR */
+document.querySelector('[onclick="notifyAdminPaymentDone()"]').before(mk('<input class="input" id="utrInp" inputmode="numeric" maxlength="12" placeholder="12-digit UTR number">'));
+const _np=notifyAdminPaymentDone;notifyAdminPaymentDone=()=>{const u=$('utrInp').value.trim();if(!/^\d{12}$/.test(u))return toast('12-digit UTR daalein','err');const n=DB.payments.length;_np();if(DB.payments.length>n){DB.payments[0].utr=u;savePaymentDoc(DB.payments[0]);$('utrInp').value=''}};
+/* student profile */
+document.querySelector('#view-profile .card').after(mk('<div class="card" id="plusCard"></div>'));
+const _rp=renderProfile;renderProfile=()=>{_rp();const h=currentUser.history||[],goal=currentUser.speedGoal||100,last=h[0]?.wpm||0,best=Math.max(0,...h.map(x=>x.wpm||0)),ex=currentUser.examDate,days=new Set(h.map(x=>x.date)),g={};
+h.filter(x=>x.lang==='Hindi').forEach(x=>(g[x.testTitle]=g[x.testTitle]||[]).push(x));
+$('plusCard').innerHTML=`<div class="card-title">🎯 Goal: ${last} / ${goal} WPM</div><progress max="${goal}" value="${last}"></progress>
+<div class="row">📅 Exam date<input type="date" value="${E(ex||'')}" style="width:auto" onchange="currentUser.examDate=this.value;saveUser(currentUser);renderProfile()"><b>${ex?Math.max(0,Math.ceil((new Date(ex)-Date.now())/864e5))+' din baaki':''}</b></div>
+<b>Pichhle 35 din</b><div class="cal">${Array.from({length:35},(_,i)=>{const d=getISTDateStr(i-34);return`<i title="${d}" class="${days.has(d)?'on':''}"></i>`}).join('')}</div>
+<div class="row" style="justify-content:flex-start;flex-wrap:wrap">${[['80 WPM',best>=80],['95% accuracy',h.some(x=>x.accuracy>=95)],['7 din streak',currentUser.streak>=7],['10 tests',h.length>=10]].map(([n,y])=>`<span class="badge ${y?'badge-free':'badge-active'}">${y?'🏅':'🔒'} ${n}</span>`).join('')}</div>
+${Object.entries(g).filter(([,a])=>a.length>1).map(([t,a])=>`<div class="row">${E(t)}<b>${a[a.length-1].wpm} → ${a[0].wpm} WPM, ${a[a.length-1].accuracy}% → ${a[0].accuracy}%</b></div>`).join('')}
+${DB.payments.filter(p=>p.mobile===currentUser.mobile&&p.status==='approved').map(p=>`<div class="row">${E(p.batchName)} ₹${p.amount}<button class="btn btn-sm" onclick="receipt('${p.id}')">🧾 Receipt</button></div>`).join('')}
+<div class="row"><button class="btn btn-primary" onclick="reportCard()">📄 Report card PDF</button><button class="btn btn-success" onclick="shareCard()">WhatsApp share</button></div>`};
+function receipt(id){const p=DB.payments.find(x=>x.id===id);triggerCustomSheetPrint(`<h2>${BRAND_NAME}</h2><h3>Payment Receipt</h3><p>${E(p.name)} (${p.mobile})<br>${E(p.batchName)} • ${p.days} din<br>₹${p.amount}<br>UTR: ${E(p.utr||'-')}<br>Date: ${new Date(p.ts).toLocaleDateString('en-IN')}</p>`)}
+function reportCard(){triggerCustomSheetPrint(`<h2>${BRAND_NAME}</h2><h3>Report Card: ${E(currentUser.name)}</h3><table><tr><th>Date</th><th>Test</th><th>WPM</th><th>Accuracy</th></tr>${(currentUser.history||[]).map(h=>`<tr><td>${h.date}</td><td>${E(h.testTitle)}</td><td>${h.wpm}</td><td>${h.accuracy}%</td></tr>`).join('')}</table>`)}
+function shareCard(){const h=currentUser.history||[];window.open('https://wa.me/?text='+encodeURIComponent(`${currentUser.name}: ${h.length} tests, best ${Math.max(0,...h.map(x=>x.wpm||0))} WPM, streak ${currentUser.streak||1}`),'_blank')}
 </script>
 </body>
 </html>
