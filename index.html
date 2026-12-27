@@ -672,7 +672,6 @@ body.home-all-sections .sidebar .nav-section-label { display: block !important; 
 }
 
 
-.topbar{border-bottom:2px solid #c9a24b}.marquee-bar{background:#0a1128;border-bottom:0}
 .card,.stat-card,.test-card,.course-poster-card,.auth-card{border-radius:14px!important;box-shadow:0 1px 2px rgba(14,24,52,.06),0 10px 26px -14px rgba(14,24,52,.22)!important}
 .auth-card{border-top:4px solid #c9a24b!important}
 .btn{min-height:36px}.btn-sm{min-height:30px}
@@ -684,22 +683,23 @@ body.is-admin th.admin-only,body.is-admin td.admin-only{display:table-cell!impor
 #bottomNav .nav-item{justify-content:center;text-align:center;font-size:11px;padding:6px 2px}
 @media(max-width:900px){
 #appShell{z-index:auto}.sidebar{top:0!important;z-index:70}
-.topbar-actions{flex-wrap:nowrap;overflow-x:auto;max-width:100%}.topbar-actions>*{flex:none}
-#floatingDock{display:none!important}
+#floatingDock{bottom:72px}
 #appShell[style*="block"]~#bottomNav{display:flex}body.focus-mode #bottomNav{display:none!important}
 .main-content{padding-bottom:90px}#toastWrap{bottom:80px}.input,select{font-size:16px}}
 
-.topbar{position:relative;flex-wrap:nowrap}.topbar-left{flex:1;flex-wrap:nowrap}.topbar-actions{flex-wrap:nowrap}
-.topbar-actions #globalQuickSearch{width:min(34vw,220px)!important}.brand-logo-text{max-width:100%}
-#moreMenu{display:none;position:absolute;right:8px;top:100%;z-index:80;width:230px;max-height:70vh;overflow:auto;padding:10px;gap:6px;flex-direction:column;background:var(--surface);color:var(--text);border:1px solid var(--border);border-radius:14px;box-shadow:0 16px 40px rgba(0,0,0,.22)}
-#moreMenu.open{display:flex}
-@media(max-width:900px){.topbar-actions{overflow:visible}}
 .card,.stat-card,.course-poster-card,.test-card{backdrop-filter:none!important}
 .section-view.active{animation:fadeIn .15s ease;will-change:auto}.btn:hover,.course-poster-card:hover{transform:none}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 .row{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:7px 0;border-bottom:1px solid var(--border);font-size:13px}
 progress{width:100%;height:12px;accent-color:#138808}.cal{display:grid;grid-template-columns:repeat(7,18px);gap:4px;margin:6px 0}.cal i{height:18px;border-radius:4px;background:var(--border)}.cal i.on{background:#138808}
 @media print{#bottomNav,#moreMenu{display:none!important}}
+
+.card.vip{border:2px solid #c9a24b!important;background:linear-gradient(145deg,#fff8e1,var(--surface) 55%)}
+body.theme-navy .card.vip,body.theme-dark .card.vip,body.theme-neon .card.vip{background:var(--surface)}
+#profileAvatarWrap{outline:3px solid #d4a534;outline-offset:3px}
+.hub{display:grid;grid-template-columns:repeat(auto-fill,minmax(70px,1fr));gap:12px;margin-top:16px}
+.hub button{background:none;border:0;cursor:pointer;color:var(--text);font-family:inherit;font-weight:700;font-size:11px;display:flex;flex-direction:column;align-items:center;gap:5px}
+.hub i{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:23px;border:3px solid transparent;background:linear-gradient(135deg,#1b2a63,#3a1c5c) padding-box,conic-gradient(#f7d774,#a8741a,#fff0b3,#a8741a,#f7d774) border-box}
 </style>
 </head>
 <body class="theme-tricolor accent-tomato">
@@ -1326,7 +1326,7 @@ progress{width:100%;height:12px;accent-color:#138808}.cal{display:grid;grid-temp
             <div class="card-title">📋 Custom Typing Matter Paste / Upload</div>
             <span class="badge badge-active" id="tpCustomWordCountBadge">Words: 0 | Chars: 0</span>
           </div>
-          <input type="file" accept=".txt" style="margin-bottom:6px;font-size:12px;" onchange="loadTxtToElement(event, 'tpCustomTextarea', updateTpCustomWordCount)">
+          <input type="file" accept=".txt" style="margin-bottom:6px;font-size:12px;" onchange="loadTxtToElement(event, 'tpCustomTextarea', () => { updateTpCustomWordCount(); applyCustomTypingText(); })">
           <textarea class="input" id="tpCustomTextarea" rows="3" placeholder="यहाँ अपना पैराग्राफ पेस्ट करें या .txt फ़ाइल अपलोड करें..." oninput="updateTpCustomWordCount()"></textarea>
           <button class="btn btn-primary btn-sm" style="margin-top:8px;" onclick="applyCustomTypingText()">🚀 Load Custom Passage</button>
         </div>
@@ -2352,7 +2352,7 @@ function startUserCloudListeners(mobile, adminFlag) {
     fbSessionUnsubs.push(fbCol('users').onSnapshot(snap => {
       const map = {};
       snap.docs.forEach(d => { const u = d.data(); if (u && u.mobile) map[u.mobile] = u; });
-      DB.users = Object.assign(DB.users, map);
+      DB.users = snap.metadata.fromCache ? Object.assign(DB.users, map) : map;
       if (DB.users[ADMIN_MOBILE]) { currentUser = DB.users[ADMIN_MOBILE]; currentUser.isAdminVerified = true; }
       saveLocalCache();
       if (activeViewName === 'admin') { renderAdminOverviewCounts(); renderAdminUsers(); }
@@ -2369,7 +2369,7 @@ function startUserCloudListeners(mobile, adminFlag) {
     }));
   } else {
     fbSessionUnsubs.push(fbCol('users').doc(mobile).onSnapshot(doc => {
-      if (!doc.exists) return;
+      if (!doc.exists) { if (!doc.metadata.fromCache) handleLogout(); return; }
       const fresh = doc.data();
       DB.users[mobile] = fresh;
       currentUser = fresh;
@@ -2636,6 +2636,7 @@ async function fetchUserByMobile(mobile) {
     try {
       const snap = await fbCol('users').doc(mobile).get();
       if (snap.exists) { const u = snap.data(); DB.users[mobile] = u; return u; }
+      if (!snap.metadata.fromCache && mobile !== ADMIN_MOBILE) { delete DB.users[mobile]; return null; }
     } catch (e) { handleFirestoreErr(e, 'fetchUser'); }
   }
   return DB.users[mobile] || null;
@@ -3729,7 +3730,7 @@ function initTypingPassage(forceNew = false) {
   document.getElementById('tpPassageBox').classList.toggle('font-kruti', langKey === 'hindi_kruti');
 
   if (langKey === 'custom') {
-    const base = tpCustomPassage || TYPING_PASSAGE_POOLS.hindi_inscript.medium[0];
+    const base = tpCustomPassage || (DB.adminConfig.typingPassages || []).filter(p => p.lang !== 'hindi_kruti').slice(-1)[0]?.text || TYPING_PASSAGE_POOLS.hindi_inscript.medium[0];
     tpWords = base.trim().split(/\s+/);
     const badge = document.getElementById('tpPassageIdBadge'); if (badge) badge.textContent = 'Custom';
   } else if (forceNew || !tpWords.length) {
@@ -3814,7 +3815,7 @@ document.getElementById('tpInput').addEventListener('input', () => {
   }
   updateTpStatsAndHighlight(); saveTypingDraftNow();
 });
-attachInscriptHandler(document.getElementById('tpInput'), () => document.getElementById('tpLang').value === 'hindi_inscript' ? 'inscript' : 'normal', () => tpBackspaceEnabled);
+attachInscriptHandler(document.getElementById('tpInput'), () => (document.getElementById('tpLang').value === 'hindi_inscript' || (document.getElementById('tpLang').value === 'custom' && /[\u0900-\u097F]/.test(tpWords.join('')))) ? 'inscript' : 'normal', () => tpBackspaceEnabled);
 function toggleTpBackspace() { tpBackspaceEnabled = !tpBackspaceEnabled; document.getElementById('tpBsBtn').textContent = tpBackspaceEnabled ? '⌫ ON' : '⌫ OFF'; }
 function toggleTpHighlight() { tpHighlightEnabled = !tpHighlightEnabled; document.getElementById('tpHlBtn').textContent = tpHighlightEnabled ? '🔆 HL: ON' : '🔆 HL: OFF'; updateTpStatsAndHighlight(); }
 function changeTpFont(d) {
@@ -3846,9 +3847,10 @@ function finishTypingTest(autoEnded) {
   document.getElementById('tpResDiffBox').innerHTML = diffHtml;
   document.getElementById('tpResultCard').style.display = 'block';
   currentUser.history = currentUser.history || [];
-  currentUser.history.unshift({ id: 'tp_' + Date.now(), date: getISTDateStr(0), testTitle: `Typing (${document.getElementById('tpLang').value})`, lang: 'Typing', wpm: net, grossWpm: gross, accuracy: acc, mistakes: wrong });
+  currentUser.history.unshift({ id: 'tp_' + Date.now(), date: getISTDateStr(0), testTitle: `Typing (${document.getElementById('tpLang').value})`, lang: 'Typing', wpm: net, grossWpm: gross, accuracy: acc, mistakes: wrong, passage: tpWords.slice(0, typed.length).join(' '), typedText: inp.value });
   bumpStreak(); saveUser(currentUser);
   if (acc >= 94 && net >= 30) launchConfetti();
+  tpStarted = false; tpSecLeft = Number(document.getElementById('tpDuration').value); document.getElementById('tpTimer').textContent = tpSecLeft ? String(tpSecLeft / 60).padStart(2, '0') + ':00' : '∞'; renderProfileHistoryCards();
   toast(autoEnded ? '⏱️ Time Over!' : '✅ Typing Result Ready!', 'ok');
 }
 
@@ -4537,28 +4539,23 @@ const $=id=>document.getElementById(id), mk=h=>{const t=document.createElement('
 const students=()=>Object.values(DB.users).filter(u=>u.mobile!==ADMIN_MOBILE);
 const bName=k=>k==='all_batches'?'All Batches':(DB.batches.find(b=>b.id===k)?.name||k);
 const csv=(name,rows)=>{const a=mk('<a></a>');a.href=URL.createObjectURL(new Blob(['\ufeff'+rows.map(r=>r.map(v=>'"'+String(v??'').replace(/^[=+\-@]/,"'$&").replace(/"/g,'""')+'"').join(',')).join('\n')],{type:'text/csv'}));a.download=name;a.click();};
-/* clean header */
-{const bar=document.querySelector('.topbar-actions'),menu=mk('<div id="moreMenu"></div>');
-[...document.querySelectorAll('.topbar-left button')].slice(1).forEach(b=>menu.append(b));
-[...bar.children].forEach(c=>{if(c.id!=='globalQuickSearch'&&!c.querySelector('#alertBadge'))menu.append(c)});
-menu.querySelector('[onclick="toggleTopChrome()"]')?.remove();
-menu.append(mk('<button class="btn btn-sm" id="installBtn" hidden>📲 App install karein</button>'));
-const more=mk('<button class="btn btn-icon" aria-label="Menu">⋮</button>');bar.append(more);$('mainTopbar').append(menu);
-document.addEventListener('click',e=>{if(more.contains(e.target))menu.classList.toggle('open');else if(!menu.contains(e.target))menu.classList.remove('open')});}
+document.querySelector('.topbar-actions').append(mk('<button class="btn btn-sm" id="installBtn">📲 Install</button>'));
 /* PWA */
-let dip;addEventListener('beforeinstallprompt',e=>{e.preventDefault();dip=e;$('installBtn').hidden=false});
-$('installBtn').onclick=()=>{dip?.prompt();$('installBtn').hidden=true};
+let dip;addEventListener('beforeinstallprompt',e=>{e.preventDefault();dip=e});
+addEventListener('appinstalled',()=>$('installBtn').hidden=true);
+if(matchMedia('(display-mode: standalone)').matches)$('installBtn').hidden=true;
+$('installBtn').onclick=()=>{if(dip){dip.prompt();dip=null}else alert(location.protocol!=='https:'?'Install ke liye zip ki saari files HTTPS hosting par daalein.':'Browser menu mein "Install app" ya "Add to Home screen" dabayein.')};
 if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{});
 /* Sir ke typing passages */
 const tpMine=()=>DB.adminConfig.typingPassages||[];
 $('tpDiff').after(mk('<select id="tpAdminSel" style="width:auto;max-width:160px"></select>'));
-const fillTp=()=>{const s=$('tpAdminSel'),v=s.value;s.innerHTML='<option value="">Sir ka matter</option>'+tpMine().filter(p=>p.lang===$('tpLang').value).map(p=>`<option value="${p.id}">${E(p.title)}</option>`).join('');s.value=v;};
+const fillTp=()=>{const s=$('tpAdminSel'),v=s.value;s.innerHTML='<option value="">Sir ka matter</option>'+tpMine().filter(p=>($('tpLang').value==='custom'?p.lang!=='hindi_kruti':p.lang===$('tpLang').value)).map(p=>`<option value="${p.id}">${E(p.title)}</option>`).join('');s.value=v;};
 const _it=initTypingPassage;initTypingPassage=f=>{_it(f);fillTp()};
 $('tpAdminSel').onchange=e=>{const p=tpMine().find(x=>x.id===e.target.value);if(!p)return;tpWords=p.text.trim().split(/\s+/);$('tpPassageIdBadge').textContent=p.title;localStorage.removeItem(TP_DRAFT_KEY);resetTypingTest()};
 $('adminTab-publish').append(mk(`<div class="card"><div class="card-title">⌨️ Typing Passage jodein</div><div class="grid-3"><input class="input" id="atTitle" placeholder="Title"><select class="input" id="atLang"><option value="hindi_inscript">Hindi Mangal</option><option value="english">English</option><option value="hindi_kruti">Kruti Dev</option></select><select class="input" id="atDiff"><option>easy</option><option selected>medium</option><option>hard</option></select></div><textarea class="input" id="atText" rows="4" placeholder="Passage"></textarea><button class="btn btn-primary" onclick="addTp()">Save passage</button><div id="atList"></div></div>`));
-const tpAdm=()=>$('atList').innerHTML=tpMine().map(p=>`<div class="row">${E(p.title)} (${p.lang}, ${p.diff})<button class="btn btn-sm" onclick="delTp('${p.id}')">🗑️</button></div>`).join('');
+const tpAdm=()=>$('atList').innerHTML=tpMine().map(p=>`<div class="row">${E(p.title)} (${p.lang}, ${p.diff})<button class="btn btn-sm" onclick="delTp('${p.id}')">🗑️</button><button class="btn btn-sm" onclick="edTp('${p.id}')">✏️</button></div>`).join('');
 function addTp(){const title=$('atTitle').value.trim(),text=$('atText').value.trim();if(!isAdmin()||!title||!text)return toast('Title aur passage likhein','err');DB.adminConfig.typingPassages=[...tpMine(),{id:'tpa_'+Date.now(),title,text,lang:$('atLang').value,diff:$('atDiff').value}];saveConfig();$('atTitle').value=$('atText').value='';tpAdm();toast('Passage save ho gaya','ok')}
-function delTp(id){DB.adminConfig.typingPassages=tpMine().filter(p=>p.id!==id);saveConfig();tpAdm()}
+function delTp(id){if(!confirm('Permanent delete?'))return;DB.adminConfig.typingPassages=tpMine().filter(p=>p.id!==id);saveConfig();tpAdm()}
 /* admin: kamai, expiry, report */
 $('adminTab-overview').prepend(mk('<div class="card"><div class="card-title">💰 Kamai</div><div id="admRevenue"></div></div>'));
 const report=()=>students().flatMap(u=>(u.history?.length?u.history:[{testTitle:'Koi test nahi diya'}]).map(h=>[h.date,u.name,u.mobile,h.testTitle,h.wpm,h.accuracy,h.mistakes,+String(h.id||'').split('_')[1]||0])).sort((a,b)=>b[7]-a[7]);
@@ -4592,6 +4589,62 @@ ${DB.payments.filter(p=>p.mobile===currentUser.mobile&&p.status==='approved').ma
 function receipt(id){const p=DB.payments.find(x=>x.id===id);triggerCustomSheetPrint(`<h2>${BRAND_NAME}</h2><h3>Payment Receipt</h3><p>${E(p.name)} (${p.mobile})<br>${E(p.batchName)} • ${p.days} din<br>₹${p.amount}<br>UTR: ${E(p.utr||'-')}<br>Date: ${new Date(p.ts).toLocaleDateString('en-IN')}</p>`)}
 function reportCard(){triggerCustomSheetPrint(`<h2>${BRAND_NAME}</h2><h3>Report Card: ${E(currentUser.name)}</h3><table><tr><th>Date</th><th>Test</th><th>WPM</th><th>Accuracy</th></tr>${(currentUser.history||[]).map(h=>`<tr><td>${h.date}</td><td>${E(h.testTitle)}</td><td>${h.wpm}</td><td>${h.accuracy}%</td></tr>`).join('')}</table>`)}
 function shareCard(){const h=currentUser.history||[];window.open('https://wa.me/?text='+encodeURIComponent(`${currentUser.name}: ${h.length} tests, best ${Math.max(0,...h.map(x=>x.wpm||0))} WPM, streak ${currentUser.streak||1}`),'_blank')}
+</script>
+<script>
+const wipe=(col,id)=>firebaseDb&&fbCol(col).doc(id).delete().catch(()=>toast('Cloud se delete nahi hua','err'));
+const note=(m,text)=>{const u=DB.users[m];if(!u||m===ADMIN_MOBILE)return;(u.alerts=u.alerts||[]).unshift({id:'al_'+Date.now()+Math.random().toString(36).slice(2,6),text,ts:Date.now(),read:false});u.alerts.splice(50);saveUser(u)};
+/* alerts + popup */
+renderAlertsModal=()=>{$('alertsListBox').innerHTML=(currentUser?.alerts||[]).map((a,i)=>`<div class="row"><span><b>${E(a.text)}</b><br><small>${new Date(a.ts).toLocaleString('en-IN')}</small></span><button class="btn btn-sm" onclick="delAlert(${i})">🗑️</button></div>`).join('')||'<p>Koi alert nahi.</p>'};
+function delAlert(i){currentUser.alerts.splice(i,1);saveUser(currentUser);refreshAllViews()}
+function clearAlerts(){currentUser.alerts=[];saveUser(currentUser);refreshAllViews()}
+document.querySelector('[onclick="markAlertsRead()"]').after(mk('<button class="btn btn-sm btn-danger" onclick="clearAlerts()">Clear all</button>'));
+document.body.append(mk('<div class="modal-backdrop" id="alPop"><div class="modal-box" style="text-align:center;border:2px solid #c9a24b"><h3>👑 Nayi soochna</h3><p id="alPopBody" style="white-space:pre-line;margin:12px 0"></p><button class="btn btn-primary" onclick="closeModal(\'alPop\')">OK</button></div></div>'));
+const _rv=refreshAllViews;refreshAllViews=()=>{_rv();if(!currentUser||isAdmin())return;const seen=JSON.parse(localStorage.getItem('seenAl')||'[]'),n=(currentUser.alerts||[]).filter(a=>!a.read&&!seen.includes(a.id)&&!a.text.startsWith('🎙️'));if(!n.length)return;$('alPopBody').textContent=n.map(a=>a.text).join('\n\n');openModal('alPop');localStorage.setItem('seenAl',JSON.stringify([...seen,...n.map(a=>a.id)].slice(-200)))};
+/* har admin action par alert */
+const tell=(name,who,text)=>{const f=window[name];window[name]=async(...a)=>{await f(...a);const m=who(...a);if(m&&isAdmin())note(m,text)}};
+const first=m=>m;
+[['admGrantBatch','👑 Aapka batch access update hua'],['admRemoveBatch','Ek batch access hataya gaya'],['admRevokeAll','Aapka batch access band kiya gaya'],['admResetDevices','Aapke devices reset hue'],['admToggleBlock','Aapke account ka status badla'],['admResetStudentAttempts','🔁 Test attempts reset hue'],['adminToggleChatBan','💬 Chat permission badli']].forEach(([n,t])=>tell(n,first,t));
+tell('admApprovePayment',id=>DB.payments.find(p=>p.id===id)?.mobile,'✅ Payment approve ho gayi');
+tell('admRejectPayment',id=>DB.payments.find(p=>p.id===id)?.mobile,'❌ Payment reject hui, Sir se baat karein');
+tell('admReplyDoubt',id=>DB.doubts.find(d=>d.id===id)?.mobile,'📩 Sir ne aapke doubt ka jawab diya');
+tell('admManipulateStudentResult',()=>$('admResStudentMobile').value.trim(),'⚖️ Aapka result update hua');
+const _rp2=admResetUserPassword;admResetUserPassword=async m=>{const h=DB.users[m]?.passHash;await _rp2(m);if(DB.users[m]?.passHash!==h)note(m,'🔑 Aapka password badla gaya')};
+const _bk=bulk;bulk=g=>{const ids=[...document.querySelectorAll('.bulkU:checked')].map(c=>c.value),ok=Number($('bkDays').value)>0;_bk(g);if(g&&ok)ids.forEach(m=>note(m,'👑 Aapko batch access mila'))};
+/* map se hataya data cloud se bhi hate */
+['admRemoveBatch','admRevokeAll'].forEach(n=>{const f=window[n];window[n]=async m=>{await f(m);if(firebaseDb&&DB.users[m])fbCol('users').doc(m).set(cleanUserForCloud(DB.users[m]))}});
+const _un=adminUnpinChat;adminUnpinChat=()=>{_un();if(firebaseDb)fbConfigDoc().set(DB.adminConfig)};
+/* notification bhejna */
+$('adminTab-overview').prepend(mk('<div class="card"><div class="card-title">👑 Popup notification bhejein</div><select class="input" id="ntWho"></select><textarea class="input" id="ntMsg" rows="2" placeholder="Message"></textarea><button class="btn btn-primary" onclick="sendNote()">Bhejein</button></div>'));
+function sendNote(){const t=$('ntMsg').value.trim();if(!isAdmin()||!t)return toast('Message likhein','err');const w=$('ntWho').value,l=w?[w]:students().map(u=>u.mobile);l.forEach(m=>note(m,'📢 '+t));$('ntMsg').value='';toast(l.length+' students ko bheja','ok')}
+/* edit + permanent delete */
+function del(key,col,id){if(!confirm('Permanent delete karein?'))return;DB[key]=DB[key].filter(x=>x.id!==id);saveLocalCache();wipe(col,id);renderAdminAll()}
+function clr(key,col){if(!confirm('Sab permanent delete karein?'))return;DB[key].forEach(x=>wipe(col,x.id));DB[key]=[];saveLocalCache();renderAdminAll()}
+const btn=(label,js)=>mk(`<button class="btn btn-sm" onclick="${js}">${label}</button>`);
+$('admPaymentsList').before(btn('🗑️ Sab payments delete',"clr('payments','payments')"));
+$('admDoubtsList').before(btn('🗑️ Sab doubts delete',"clr('doubts','doubts')"));
+const _pc=renderAdminPaymentsAndCoupons;renderAdminPaymentsAndCoupons=()=>{_pc();DB.payments.forEach((p,i)=>$('admPaymentsList').children[i]?.append(btn('🗑️ Delete',`del('payments','payments','${p.id}')`)));(DB.coupons||[]).forEach((c,i)=>$('admCouponsList').children[i]?.append(btn('✏️',`edCp('${c.id}')`)))};
+function edCp(id){const c=DB.coupons.find(x=>x.id===id);[['cpEditId',c.id],['cpCode',c.code],['cpType',c.type],['cpValue',c.value],['cpBatch',c.batch],['cpMaxUses',c.maxUses],['cpExpiry',c.expiry]].forEach(([k,v])=>$(k).value=v);$('cpCode').focus()}
+const _dd=renderAdminDoubtsAndLogs;renderAdminDoubtsAndLogs=()=>{_dd();DB.doubts.forEach((d,i)=>$('admDoubtsList').children[i]?.append(btn('🗑️ Delete',`del('doubts','doubts','${d.id}')`)))};
+const _tr=renderAdminTreeAndDropdowns;renderAdminTreeAndDropdowns=()=>{_tr();DB.batches.forEach((b,i)=>{const box=$('admTreeManagerList').children[i];DB.folders.filter(f=>f.batchId===b.id).forEach((f,j)=>{const d=box.children[j+1];d.append(btn('✏️',`openSubFolderModal('${f.id}')`),btn('🗑️',`deleteSubFolderById('${f.id}')`));DB.tests.filter(t=>t.folderId===f.id).forEach(t=>d.append(mk(`<div class="row">${E(t.title)}<span><button class="btn btn-sm" onclick="admEditTest('${t.id}')">✏️</button><button class="btn btn-sm" onclick="deleteTest('${t.id}')">🗑️</button></span></div>`)))})})};
+const _o2=renderAdminOverviewCounts;renderAdminOverviewCounts=()=>{_o2();const s=$('ntWho'),v=s.value;s.innerHTML='<option value="">Sabhi students</option>'+students().map(u=>`<option value="${u.mobile}">${E(u.name)} (${u.mobile})</option>`).join('');s.value=v;(DB.adminConfig.toppers||[]).forEach((t,i)=>$('admToppersList').children[i]?.append(btn('✏️',`edTop(${i})`)))};
+function edTop(i){const t=DB.adminConfig.toppers[i],n=prompt('Naam',t.name);if(!n)return;t.name=n;t.wpm=Number(prompt('WPM',t.wpm))||t.wpm;t.acc=Number(prompt('Accuracy',t.acc))||t.acc;saveConfig();renderAdminOverviewCounts()}
+const _u2=renderAdminUsers;renderAdminUsers=()=>{_u2();document.querySelectorAll('.bulkU').forEach(c=>{const m=c.value;c.closest('.stat-card').append(mk(`<div class="row" style="justify-content:flex-start;flex-wrap:wrap"><button class="btn btn-sm" onclick="edUser('${m}')">✏️ Edit</button><button class="btn btn-sm btn-warning" onclick="clrHist('${m}')">🧹 History clear</button><button class="btn btn-sm btn-danger" onclick="delUser('${m}')">❌ Permanent delete</button></div>`))})};
+function edUser(m){const u=DB.users[m],n=prompt('Naam',u.name);if(!n)return;u.name=n;u.target=prompt('Target exam',u.target||'')??u.target;note(m,'✏️ Aapki profile update hui');renderAdminUsers()}
+function clrHist(m){if(!confirm('History permanent delete karein?'))return;DB.users[m].history=[];note(m,'🧹 Aapki test history clear hui');renderAdminUsers()}
+function delUser(m){if(!confirm('Student ko permanent delete karein? Wapas nahi aayega.'))return;delete DB.users[m];saveLocalCache();wipe('users',m);renderAdminAll()}
+let tpEdit=null;
+function edTp(id){const p=tpMine().find(x=>x.id===id);tpEdit=id;$('atTitle').value=p.title;$('atText').value=p.text;$('atLang').value=p.lang;$('atDiff').value=p.diff;$('atTitle').focus()}
+const _ad=addTp;addTp=()=>{const n=tpMine().length;_ad();if(tpEdit&&tpMine().length>n){DB.adminConfig.typingPassages=tpMine().filter(p=>p.id!==tpEdit);tpEdit=null;saveConfig();renderAdminOverviewCounts()}};
+/* sidebar: baaki sections chhupe */
+{const more=mk('<div id="moreNav" hidden></div>'),t=mk('<button class="nav-item"><span>👑 Aur sections ▾</span></button>'),it=['hardwords','mysteno','freebatches','plans','doubts'].map(v=>document.querySelector(`#mainSidebar [data-view="${v}"]`));it[0].before(t,more);more.append(...it);t.onclick=()=>more.hidden=!more.hidden}
+/* typing: upload matter default */
+$('tpLang').value='custom';tpCustomPassage=localStorage.getItem('tpOwn')||'';
+const _ac=applyCustomTypingText;applyCustomTypingText=()=>{_ac();if(tpCustomPassage)localStorage.setItem('tpOwn',tpCustomPassage)};
+$('tpInput').addEventListener('input',e=>{const v=e.target.value;if($('tpLang').value==='custom'&&/\s$/.test(v)&&v.trim().split(/\s+/).length>=tpWords.length)finishTypingTest(false)});
+/* profile: history upar, phir goal, ring buttons */
+{const v=$('view-profile'),top=v.querySelector('.card'),h=$('profHistoryCards').closest('.card');top.after(h);h.after($('plusCard'));top.classList.add('vip');
+const hub=[['🕒','Tests',"$('profHistoryCards').scrollIntoView()"],['🎯','Goal/Report',"$('plusCard').scrollIntoView()"],['⌨️','Typing',"navigate('typing')"],['📚','Batches',"navigate('batches')"],['🛍️','Purchases',"navigate('purchases')"],['🔔','Alerts',"openModal('alertsModal')"],['🏆','Rank',"navigate('leaderboard')"],['💬','Chat',"navigate('chat')"],['🔤','Words',"navigate('hardwords')"],['⭐','Bookmarks',"navigate('mysteno')"],['🎁','Free',"navigate('freebatches')"],['👑','Buy',"navigate('plans')"],['🙋','Doubts',"navigate('doubts')"],['🔑','Password',"toggleCardCollapse('profileEditCard');$('profileEditCard').scrollIntoView()"]];
+top.append(mk('<div class="hub">'+hub.map(([e,l,j])=>`<button onclick="${j}"><i>${e}</i>${l}</button>`).join('')+'</div>'))}
 </script>
 </body>
 </html>
